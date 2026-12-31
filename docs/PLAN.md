@@ -80,8 +80,8 @@ Writing it exposed a costly trap: **முட்டை (egg) and மூட்ட
 **Principle: the slip is the app.** It opens on a blank ruled slip, ready to write. No dashboard, no menu grid. The owner signs in once with a mobile number and OTP, then stays signed in, so every later opening goes straight to the slip.
 
 - **The one memorable thing:** while you speak, a pen line runs along the next empty row and your words appear there, then settle into quantity, item and amount.
-- **Layout from the real slip:** quantity left of the red margin, item in the middle, amount on the right.
-- **Colour carries meaning.** Blue ink is what you wrote and what you can press. Yellow means check this. Red means money owed or removal.
+- **Layout from the real slip:** quantity left of the margin line, item in the middle, amount on the right.
+- **Colour carries meaning.** Blue ink is what you wrote and what you can press. Yellow means this needs attention. No red.
 - **Type:** Anek Tamil, which has a condensed width, so long Tamil names fit without being cut. Smallest text is 15 px in the prototype; raise it if testers squint. Colours and rules are in [DESIGN.md](DESIGN.md).
 - **Words:** shop Tamil, not dictionary Tamil: பில், பாக்கி, ரொக்கம், மூட்டை. A native speaker who runs a shop must review every label.
 - **Thumb reach:** speak, scan, type and finish sit at the bottom. Main buttons are 52 to 64 px.

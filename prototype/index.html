@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Vaaikanakku billing prototype</title>
-<meta name="claude:search" content="Clickable phone prototype of a Tamil voice billing app for grocery, supermarket and wholesale shops. Press the mic to write a spoken order onto a ruled slip, scan items, take payment, note credit and preview a thermal receipt. Opens on a mobile number and OTP sign-in. White ruled paper and blue ink on a ledger-red ground. A mobile POS, kirana billing or khata app mock-up.">
+<meta name="claude:search" content="Clickable phone prototype of a Tamil voice billing app for grocery, supermarket and wholesale shops. Press the mic to write a spoken order onto a ruled slip, scan items, take payment, note credit and preview a thermal receipt. Opens on a mobile number and OTP sign-in. White ruled paper, blue ink and yellow highlights on a pale blue ground. A mobile POS, kirana billing or khata app mock-up.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Tamil:wdth,wght@75..125,400..700&display=swap">
 <style>
-:root{--red:#b5202c;--ink:#1c3f94;--text:#15192b;--soft:#575d74;--rule:#c9d6ee;--paper:#fff;--mark:#ffe45c;--wash:#eef3fc}
+:root{--ink:#1c3f94;--text:#15192b;--soft:#575d74;--rule:#c9d6ee;--paper:#fff;--mark:#ffe45c;--wash:#eef3fc}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
-body{margin:0;background:var(--red);color:#fff;color-scheme:light;font:17px/1.5 "Anek Tamil","Noto Sans Tamil",sans-serif;overflow-x:clip}
+body{margin:0;background:#dbe6f8;color:var(--text);color-scheme:light;font:17px/1.5 "Anek Tamil","Noto Sans Tamil",sans-serif;overflow-x:clip}
 button,input{font:inherit;color:inherit}button{border:0;background:none;padding:0;cursor:pointer;touch-action:manipulation}
 :focus-visible{outline:3px solid #15192b;outline-offset:2px}
 svg{display:block;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;width:26px;height:26px}
@@ -18,16 +18,16 @@ main{max-width:1080px;margin:auto;padding:16px;display:grid;gap:18px;justify-ite
 h1{font-size:34px;line-height:1.1;margin:0;font-weight:650}
 .about p{margin:8px 0 0;max-width:34em}
 .shops{display:flex;gap:6px;margin-top:14px}
-.shops button{flex:1;min-height:48px;padding:6px 10px;border:2px solid #fff;border-radius:6px;line-height:1.2;font-weight:600;font-stretch:85%}
-.shops [aria-pressed=true]{background:#fff;color:var(--red)}
+.shops button{flex:1;min-height:48px;padding:6px 10px;border:2px solid var(--ink);color:var(--ink);border-radius:6px;line-height:1.2;font-weight:600;font-stretch:85%}
+.shops [aria-pressed=true]{background:var(--ink);color:#fff}
 .try{display:grid;gap:8px;align-content:start;width:100%;max-width:420px}
 .try h2{font-size:19px;margin:0;font-weight:650}
 .try ul{list-style:none;margin:0;padding:0}
-.try li button{width:100%;text-align:start;padding:11px 0;border-bottom:1px solid #ffffff66;line-height:1.35}
-.try li button:hover{border-color:#fff}
+.try li button{width:100%;text-align:start;padding:11px 0;border-bottom:1px solid #1c3f9455;line-height:1.35}
+.try li button:hover{border-color:var(--ink)}
 .try form{display:flex;gap:8px}
-.try input{flex:1;min-height:48px;background:#fff;color:var(--text);border:0;border-radius:6px;padding:0 12px}
-.try form button{padding:0 16px;border-radius:6px;background:var(--text);font-weight:600}
+.try input{flex:1;min-height:48px;background:#fff;color:var(--text);border:2px solid var(--ink);border-radius:6px;padding:0 12px}
+.try form button{padding:0 16px;border-radius:6px;background:var(--text);color:#fff;font-weight:600}
 .note{font-size:15px;margin:0}
 /* the phone */
 .phone{position:relative;width:100%;max-width:400px;height:min(800px,calc(100svh - 24px));min-height:600px;background:var(--paper);color:var(--text);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
@@ -36,7 +36,7 @@ h1{font-size:34px;line-height:1.1;margin:0;font-weight:650}
 .who small{font-size:15px;font-weight:400;color:var(--soft)}
 .ib{min-width:48px;height:48px;display:grid;place-items:center;border-radius:6px;font-weight:600;color:var(--ink)}
 /* the slip: quantity sits left of the red margin, as on a hand-written list */
-.slip{--row:58px;flex:1;overflow-y:auto;position:relative;background:linear-gradient(90deg,transparent 98px,#e0525e 98px,#e0525e 100px,transparent 100px),repeating-linear-gradient(var(--paper) 0 57px,var(--rule) 57px 58px);background-attachment:local;padding-bottom:76px}
+.slip{--row:58px;flex:1;overflow-y:auto;position:relative;background:linear-gradient(90deg,transparent 98px,#8fb0e8 98px,#8fb0e8 100px,transparent 100px),repeating-linear-gradient(var(--paper) 0 57px,var(--rule) 57px 58px);background-attachment:local;padding-bottom:76px}
 .ln{display:grid;grid-template-columns:100px 1fr auto;width:100%;min-height:58px;align-items:center;text-align:start;color:var(--ink);font-size:19px;line-height:1.2}
 .ln>*{padding:0 10px}.ln .q{font-weight:600;padding-inline:12px 4px;font-size:18px;font-stretch:85%}
 .ln .a{font-weight:600;font-variant-numeric:tabular-nums;padding-right:14px;color:var(--text)}
@@ -79,7 +79,8 @@ h1{font-size:34px;line-height:1.1;margin:0;font-weight:650}
 .plate label{font-size:22px;font-weight:650;line-height:1.2}.plate p{margin:4px 0 12px;color:var(--soft);line-height:1.35}
 .plate .recv{font-size:27px;margin:0;gap:12px}.plate .recv input{letter-spacing:.02em}
 .digits{width:100%;height:68px;border:2px solid var(--ink);border-radius:6px;text-align:center;font-size:34px;font-weight:650;letter-spacing:.32em;padding-left:.32em}
-.plate .err{color:var(--red);min-height:24px;margin:6px 0 10px;font-weight:600}.plate .big{width:100%}
+.plate .err:not(:empty){background:var(--mark);padding:6px 10px;border-radius:4px}
+.plate .err{color:var(--text);min-height:24px;margin:6px 0 10px;font-weight:600}.plate .big{width:100%}
 .two{display:flex;justify-content:space-between;margin-top:6px;gap:12px}.two button{min-height:48px;color:var(--ink);font-weight:600}.two button:disabled{color:var(--soft);font-weight:400;cursor:default}
 .cover .demo{margin:22px 0 0}
 /* sheets and pages */
@@ -91,18 +92,18 @@ h1{font-size:34px;line-height:1.1;margin:0;font-weight:650}
 .qs [aria-pressed=true]{background:var(--ink);color:#fff}
 .fld{display:grid;grid-template-columns:1fr 130px;align-items:center;margin:14px 0}
 .fld input,.find{height:54px;border:2px solid var(--ink);border-radius:6px;padding:0 12px;font-size:20px;font-weight:600;width:100%;background:#fff}
-.row2{display:grid;grid-template-columns:1fr 2fr;gap:8px}.row2 .big{color:#fff;background:var(--ink)}.row2 .del{color:var(--red);background:#fff;border:2px solid var(--red)}
+.row2{display:grid;grid-template-columns:1fr 2fr;gap:8px}.row2 .big{color:#fff;background:var(--ink)}.row2 .del{color:var(--text);background:#fff;border:2px solid var(--text)}
 .page{flex:1;overflow-y:auto;padding:16px 14px}
 .amt{font-size:54px;line-height:1.05;font-weight:700;margin:0 0 14px;font-variant-numeric:tabular-nums}
 .pay{display:grid;gap:8px}
 .pay>button{min-height:66px;border:2px solid var(--ink);border-radius:8px;color:var(--ink);font-size:21px;font-weight:650;text-align:start;padding:6px 16px;line-height:1.2}
 .pay small{display:block;font-weight:400;font-size:15px;color:var(--soft)}
-.pay .due{border-color:var(--red);color:var(--red)}
+.pay .due{border-color:var(--text);color:var(--text)}
 .give{margin:14px 0;font-size:19px;min-height:52px;display:flex;align-items:center;justify-content:space-between;gap:10px}.give b{font-size:38px;line-height:1.1}
-.r2{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}.r2 b{font-size:28px}.recv{display:flex;align-items:center;gap:8px;border:2px solid var(--ink);border-radius:6px;padding:0 14px;margin:6px 0 10px;font-size:32px;font-weight:650}.recv input{width:100%;height:64px;border:0;outline:0;background:none}.recv:focus-within{outline:3px solid #9db4ea}[hidden]{display:none!important}#rest p{margin:0 0 8px;font-weight:600}.rest{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.rest button{min-height:64px;border:2px solid var(--ink);border-radius:8px;color:var(--ink);font-size:20px;font-weight:650}.rest .due{border-color:var(--red);color:var(--red)}.big:disabled{background:#e3e6ee;color:#6a7086;cursor:default}
+.r2{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}.r2 b{font-size:28px}.recv{display:flex;align-items:center;gap:8px;border:2px solid var(--ink);border-radius:6px;padding:0 14px;margin:6px 0 10px;font-size:32px;font-weight:650}.recv input{width:100%;height:64px;border:0;outline:0;background:none}.recv:focus-within{outline:3px solid #9db4ea}[hidden]{display:none!important}#rest p{margin:0 0 8px;font-weight:600}.rest{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.rest button{min-height:64px;border:2px solid var(--ink);border-radius:8px;color:var(--ink);font-size:20px;font-weight:650}.rest .due{border-color:var(--text);color:var(--text)}.big:disabled{background:#e3e6ee;color:#6a7086;cursor:default}
 .lst{list-style:none;margin:0;padding:0}
 .lst button,.lst div.r{display:flex;width:100%;min-height:58px;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--rule);text-align:start;line-height:1.2;font-size:18px}
-.lst small{display:block;color:var(--soft);font-size:15px}.lst b{font-variant-numeric:tabular-nums}.owe{color:var(--red)}
+.lst small{display:block;color:var(--soft);font-size:15px}.lst b{font-variant-numeric:tabular-nums}.owe{color:var(--text)}.give.owe b{background:var(--mark);padding:2px 10px;border-radius:4px}
 .paper{background:#fff;color:#000;border:1px solid #cfd3dd;width:290px;margin:0 auto 14px;padding:14px 12px;font-size:15px;line-height:1.35}
 .paper h4{margin:0;text-align:center;font-size:21px;line-height:1.2}.paper p{margin:0;text-align:center}
 .paper hr{border:0;border-top:1px dashed #000;margin:8px 0}.paper .r{display:flex;justify-content:space-between;gap:8px}.paper .t{font-size:24px;font-weight:700}
