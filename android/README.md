@@ -16,6 +16,7 @@ Needs JDK 21, the Android SDK (platform 36, NDK 28.2.13676358) and Rust:
 rustup target add aarch64-linux-android thumbv7neon-linux-androideabi
 export ANDROID_HOME=/path/to/sdk
 ./gradlew :app:assembleDebug        # app/build/outputs/apk/debug/app-debug.apk
+./gradlew -Pemulator :app:assembleDebug  # x86_64 emulator; also: rustup target add x86_64-linux-android
 ./gradlew :core:test :app:testDebugUnitTest
 ```
 

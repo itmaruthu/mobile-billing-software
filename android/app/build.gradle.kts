@@ -10,6 +10,10 @@ plugins {
 
 val speechCommit = "c2e03f26442ab2e4b9e14c3919a85eede2f86d84"
 
+/** Rust target for each kind of phone. For the emulator: ./gradlew -Pemulator :app:assembleDebug */
+val rustTargets = if (providers.gradleProperty("emulator").isPresent) mapOf("x86_64" to "x86_64-linux-android")
+    else mapOf("arm64-v8a" to "aarch64-linux-android", "armeabi-v7a" to "thumbv7neon-linux-androideabi")
+
 android {
     namespace = "com.vaaikanakku.app"
     compileSdk = 36
@@ -21,7 +25,7 @@ android {
         versionCode = 1
         versionName = "0.1"
         buildConfigField("String", "SPEECH_VERSION", "\"${speechCommit.take(8)}\"")
-        ndk { abiFilters += listOf("arm64-v8a", "armeabi-v7a") }
+        ndk { abiFilters += rustTargets.keys }
     }
     // Public on purpose: only signs test builds, so that a new one installs over the old and keeps the shop's data.
     signingConfigs.getByName("debug").storeFile = file("debug.keystore")
@@ -37,7 +41,7 @@ android {
     compileOptions { sourceCompatibility = JavaVersion.VERSION_17; targetCompatibility = JavaVersion.VERSION_17 }
     sourceSets["main"].kotlin.srcDir("src/main/kotlin")
     sourceSets["main"].assets.srcDir(layout.buildDirectory.dir("speech-assets"))
-    sourceSets["main"].jniLibs.srcDir(layout.buildDirectory.dir("speech-libs"))
+    sourceSets["main"].jniLibs.srcDir(layout.buildDirectory.dir("speech-libs${if ("x86_64" in rustTargets) "-emulator" else ""}"))
     testOptions { unitTests {
         isIncludeAndroidResources = true
         all { it.maxHeapSize = "2g"
@@ -70,12 +74,10 @@ val fetchSpeechModel by tasks.registering {
     }
 }
 
-/** Needs Rust with the Android targets (see README). */
-val rustTargets = mapOf("arm64-v8a" to "aarch64-linux-android", "armeabi-v7a" to "thumbv7neon-linux-androideabi")
 val buildSpeechEngine = rustTargets.map { (abi, target) ->
     tasks.register<Exec>("buildSpeechEngine_$abi") {
         val crate = rootDir.resolve("native")
-        val out = layout.buildDirectory.dir("speech-libs/$abi")
+        val out = layout.buildDirectory.dir("speech-libs${if (abi == "x86_64") "-emulator" else ""}/$abi")
         val cc = target.replace("thumbv7neon-", "armv7a-") + "26-clang"
         val bin = androidComponents.sdkComponents.ndkDirectory.map { it.dir("toolchains/llvm/prebuilt/${if (System.getProperty("os.name").startsWith("Mac")) "darwin" else "linux"}-x86_64/bin").asFile }
         inputs.files(crate.resolve("Cargo.toml"), crate.resolve("Cargo.lock"), crate.resolve("src/lib.rs"))
