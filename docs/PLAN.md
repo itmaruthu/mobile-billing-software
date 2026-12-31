@@ -95,7 +95,7 @@ Writing it exposed a costly trap: **முட்டை (egg) and மூட்ட
 |---|---|
 | Slip | Speak, scan or type items; see the total |
 | Pack (wholesale) | Tick what is loaded; the rest stays on the order |
-| Pay | Cash, UPI QR with the amount, or credit. For cash the owner must enter the amount received; the app then shows the change to give, or what is still to pay, which can go on credit |
+| Pay | Cash, UPI QR with the amount, card, or credit. For cash the owner must enter the amount received; the app then shows the change to give, or what is still to pay, and the owner chooses UPI, card or credit for that part |
 | Receipt | Print, WhatsApp, next bill |
 | Account book | Today's sales, who owes what |
 
@@ -110,6 +110,7 @@ Writing it exposed a costly trap: **முட்டை (egg) and மூட்ட
 | Printing | 58 mm Bluetooth printer. Draw the bill as a picture, because these printers generally have no Tamil letters | Cheap printers vary. Buy and test five common models |
 | No printer | Send the bill picture through WhatsApp's share screen | Needs no paid API |
 | UPI | Make the QR on the phone from the shop's UPI ID and the amount | The app **cannot** confirm the money arrived. The owner checks their UPI app or soundbox |
+| Card | The shop swipes on its own card machine; the app shows the amount and records it | The app cannot charge a card or confirm the payment |
 | Phone lost | Encrypted backup to the owner's Google Drive | Must exist before we ask anyone to drop the notebook |
 
 **Technology:** Android only, Kotlin with Jetpack Compose, SQLite on the phone, and TinyASR called through its C interface. I recommend this over Flutter because the hard parts (audio, camera, Bluetooth, the speech library) are all native. No server in version 1, which also means nearly no running cost.
