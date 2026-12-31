@@ -61,9 +61,10 @@ One website lists TinyASR as GPL. The project's own licence file says Apache 2.0
 2. **TinyASR** turns it into text, on the phone, offline.
 3. **Order grammar** splits the text into item, quantity, unit and price.
 4. **Item matching** compares each name with the shop's list, treating sounds that get confused (ல/ள/ழ, ன/ண/ந, ர/ற) as equal.
-5. **Decide:** clear match, write it. Two close matches, or a vague word like "எண்ணெய்", write it in yellow and ask which. No match, write it as a new item and ask the price once.
+5. **Price.** No price spoken: use the shop's saved price and work out the amount. Price spoken: use it for this bill only, and leave the saved price alone. "ரெண்டு கிலோ தொண்ணூறு ரூபாய்" can mean ₹90 for all or per kilo; take the reading nearer the saved price. Every line shows the rate it used.
+6. **Decide:** clear match, write it. Two close matches, or a vague word like "எண்ணெய்", write it in yellow and ask which. No match, write it as a new item, ask the price once and save it.
 
-The grammar already exists in `prototype/parser.js` with 19 passing examples. It handles:
+The grammar already exists in `prototype/parser.js` with 26 passing checks. It handles:
 
 - both orders: "சர்க்கரை ரெண்டு கிலோ" and "ரெண்டு கிலோ சர்க்கரை"
 - spoken numbers: ரெண்டு, ஒன்றரை, இரண்டே கால், இருநூற்று ஐம்பது
@@ -94,7 +95,7 @@ Writing it exposed a costly trap: **முட்டை (egg) and மூட்ட
 |---|---|
 | Slip | Speak, scan or type items; see the total |
 | Pack (wholesale) | Tick what is loaded; the rest stays on the order |
-| Pay | Cash with change worked out, UPI QR with the amount, or credit |
+| Pay | Cash, UPI QR with the amount, or credit. For cash the owner must enter the amount received; the app then shows the change to give, or what is still to pay, which can go on credit |
 | Receipt | Print, WhatsApp, next bill |
 | Account book | Today's sales, who owes what |
 
@@ -162,9 +163,10 @@ The weeks are a planning guess for a small human team, to be redone after step 1
 
 ## 10. Decisions needed from you
 
-1. **Grocery first?** I recommend yes: it is where voice helps most.
-2. **Can you reach 8 to 10 shops** for step 1? This matters more than any code.
-3. **Free or paid?** BillZap is free. I suggest a free grocery version and a paid wholesale one.
+Decided: grocery first.
+
+1. **Can you reach 8 to 10 shops** for step 1? This matters more than any code.
+2. **Free or paid?** BillZap is free. I suggest a free grocery version and a paid wholesale one.
 
 ## Sources
 

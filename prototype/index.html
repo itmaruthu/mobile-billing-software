@@ -88,7 +88,8 @@ h1{font-size:34px;line-height:1.1;margin:0;font-weight:650}
 .pay>button{min-height:66px;border:2px solid var(--ink);border-radius:8px;color:var(--ink);font-size:21px;font-weight:650;text-align:start;padding:6px 16px;line-height:1.2}
 .pay small{display:block;font-weight:400;font-size:15px;color:var(--soft)}
 .pay .due{border-color:var(--red);color:var(--red)}
-.give{margin:16px 0;font-size:19px}.give b{font-size:34px}
+.give{margin:14px 0;font-size:19px;min-height:52px;display:flex;align-items:center;justify-content:space-between;gap:10px}.give b{font-size:38px;line-height:1.1}
+.r2{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}.r2 b{font-size:28px}.recv{display:flex;align-items:center;gap:8px;border:2px solid var(--ink);border-radius:6px;padding:0 14px;margin:6px 0 10px;font-size:32px;font-weight:650}.recv input{width:100%;height:64px;border:0;outline:0;background:none}.recv:focus-within{outline:3px solid #9db4ea}.big:disabled{background:#e3e6ee;color:#6a7086;cursor:default}
 .lst{list-style:none;margin:0;padding:0}
 .lst button,.lst div.r{display:flex;width:100%;min-height:58px;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--rule);text-align:start;line-height:1.2;font-size:18px}
 .lst small{display:block;color:var(--soft);font-size:14px}.lst b{font-variant-numeric:tabular-nums}.owe{color:var(--red)}
@@ -125,27 +126,31 @@ const W={ // shop Tamil, not dictionary Tamil
  finish:['பில் போடு','Make bill'],pack:['எடுத்து வை','Pack order'],items:['பொருள்','items'],hint:['பேசுங்க, இங்கே எழுதிக்கிறேன்.<br>உதா: “சர்க்கரை ரெண்டு கிலோ”','Speak and I will write it here.<br>Try: “சர்க்கரை ரெண்டு கிலோ”'],
  added:['சேர்த்தாச்சு','added'],undo:['திருப்பு','Undo'],which:['எது?','Which one?'],price:['விலை?','Price?'],rate:['விலை','Price'],qty:['அளவு','Quantity'],del:['எடுத்துடு','Remove'],save:['சரி, மாத்து','Save'],
  cash:['ரொக்கம்','Cash'],cashS:['மீதி எவ்வளவு தரணும்னு காட்டும்','Shows the change to give'],upi:['UPI','UPI'],upiS:['தொகையோட QR காட்டும்','Shows a QR with the amount filled in'],due:['பாக்கி','On credit'],dueS:['கணக்கு நோட்டில் எழுதும்','Writes it in the account book'],
- got:['வாங்கியது','Received'],change:['மீதி கொடுக்க','Change to give'],whose:['யார் கணக்கில்?','Whose account?'],old:['பழைய பாக்கி','Old balance'],print:['அச்சிடு','Print'],wa:['WhatsApp அனுப்பு','Send on WhatsApp'],next:['அடுத்த பில்','Next bill'],
+ got:['வாங்கிய தொகை','Amount received'],change:['மீதி கொடுக்க','Change to give'],short:['இன்னும் வர வேண்டியது','Still to pay'],exact:['சரியான தொகை, மீதி இல்லை','Exact amount, no change'],enter:['வாங்கிய தொகையை எழுதுங்க','Enter the amount received'],rest:['மீதியை பாக்கியில் எழுது','Put the rest on credit'],said:['சொன்ன விலை','price you said'],wholeP:['மொத்தமும்','for all'],eachP:['ஒன்றுக்கு','for each'],whose:['யார் கணக்கில்?','Whose account?'],old:['பழைய பாக்கி','Old balance'],print:['அச்சிடு','Print'],wa:['WhatsApp அனுப்பு','Send on WhatsApp'],next:['அடுத்த பில்','Next bill'],
  total:['மொத்தம்','Total'],book:['கணக்கு நோட்டு','Account book'],today:['இன்னைக்கு வியாபாரம்','Sales today'],toget:['வர வேண்டிய பாக்கி','To collect'],point:['பார்கோடை காட்டுங்க. பில் கீழேயே இருக்கும்.','Point at a barcode. The bill stays in view.'],
  find:['பொருள் பெயர்','Item name'],add:['பொருள் சேர்','Add an item'],removed:['எடுத்தாச்சு','removed'],taken:['எடுத்தது','packed'],notyet:['எடுக்காதது ஆர்டரில் இருக்கும்','Unpacked items stay on the order'],thanks:['நன்றி, மீண்டும் வருக','Thank you, come again'],proto:['மாதிரி: போன் ஆப்பில் இது வேலை செய்யும்','Prototype: this works in the phone app'],fix:['மஞ்சளைச் சரி பாருங்க','Check the yellow first'],scan:['ஸ்கேன்','Scan']};
 const SHOPS={
- grocery:{n:['மளிகை','Grocery'],name:'முருகன் மளிகை',say:['சர்க்கரை ரெண்டு கிலோ துவரம் பருப்பு அரை கிலோ கடுகு நூறு கிராம்','எண்ணெய் ஒரு லிட்டர் முட்டை ஒரு டஜன்','இருபது ரூபாய்க்கு டீ தூள் பால் மூணு பாக்கெட்','அப்பளம் ரெண்டு பாக்கெட்','சர்க்கரை வேண்டாம்'],start:['பொன்னி அரிசி அஞ்சு கிலோ உளுந்து ஒரு கிலோ']},
+ grocery:{n:['மளிகை','Grocery'],name:'முருகன் மளிகை',say:['சர்க்கரை ரெண்டு கிலோ துவரம் பருப்பு அரை கிலோ கடுகு நூறு கிராம்','எண்ணெய் ஒரு லிட்டர் முட்டை ஒரு டஜன்','இருபது ரூபாய்க்கு டீ தூள் பால் மூணு பாக்கெட்','சர்க்கரை ரெண்டு கிலோ தொண்ணூறு ரூபாய்','அப்பளம் ரெண்டு பாக்கெட் நாற்பது ரூபாய்','சர்க்கரை வேண்டாம்'],start:['பொன்னி அரிசி அஞ்சு கிலோ உளுந்து ஒரு கிலோ']},
  super:{n:['சூப்பர் மார்க்கெட்','Supermarket'],name:'ஸ்ரீ சூப்பர் மார்க்கெட்',say:['துவரம் பருப்பு முக்கால் கிலோ வெல்லம் கால் கிலோ','இட்லி அரிசி ரெண்டரை கிலோ','சோப்பு ரெண்டு'],start:['colgate 1 ஹமாம் 3 பிஸ்கட் 4'],scan:1},
  whole:{n:['மொத்த வியாபாரம்','Wholesale'],name:'அன்னை டிரேடர்ஸ்',say:['சர்க்கரை மூணு மூட்டை துவரம் பருப்பு ஒரு மூட்டை','ஹமாம் ரெண்டு பெட்டி கோல்கேட் ஒரு பெட்டி','முட்டை ஒரு பெட்டி சன்ஃப்ளவர் எண்ணெய் நாலு பெட்டி'],start:['பொன்னி அரிசி அஞ்சு மூட்டை ரின் ரெண்டு பெட்டி'],cust:2}};
 const by=k=>CAT.find(c=>c.key===k);
-let S={shop:'grocery',lang:0,scr:'bill',lines:[],undo:null,say:0,no:48,sales:6240,cust:null,custs:[{n:'லட்சுமி அக்கா',e:'Lakshmi',d:640},{n:'செல்வம், டீக்கடை',e:'Selvam tea stall',d:1875},{n:'ராஜா ஸ்டோர்ஸ்',e:'Raja Stores',d:18400}],prices:{},id:1};
-let live=null,sheet=null,toast=null,tm=null,got=null;
+let S={shop:'grocery',lang:0,scr:'bill',lines:[],undo:null,say:0,no:48,sales:6240,cust:null,custs:[{n:'லட்சுமி அக்கா',e:'Lakshmi',d:640},{n:'செல்வம், டீக்கடை',e:'Selvam tea stall',d:1875},{n:'ராஜா ஸ்டோர்ஸ்',e:'Raja Stores',d:18400}],id:1};
+let live=null,sheet=null,toast=null,tm=null;
+// Stands in for the app's price table: kept on this device, separately for each shop type.
+let DB={};try{DB=JSON.parse(localStorage.getItem('vk-prices'))||{}}catch{}
+const pid=l=>S.shop+':'+(l.key||l.raw), saved=l=>DB[pid(l)]??(l.key?by(l.key)[S.shop==='whole'?'wprice':'price']:null);
+const keep=(l,v)=>{DB[pid(l)]=v;try{localStorage.setItem('vk-prices',JSON.stringify(DB))}catch{}};
 const t=k=>W[k][S.lang], sh=()=>SHOPS[S.shop], nm=l=>l.key?by(l.key)[S.lang?'en':'ta']:l.raw;
 const money=n=>'₹'+(Math.round(n*100)/100).toLocaleString('en-IN',{maximumFractionDigits:n%1?2:0});
 const pk=l=>l.key?by(l.key):{base:'pc',pack:{},gst:0};
-const pr=l=>l.price??S.prices[l.key||l.raw]??(l.key?by(l.key)[S.shop==='whole'?'wprice':'price']:null);
+const pr=l=>l.price??saved(l);
 const fac=l=>({g:.001,ml:.001,dz:12,bag:pk(l).pack.bag||1,box:pk(l).pack.box||1}[l.unit]||1);
-const amt=l=>l.ask?0:l.worth||(pr(l)==null?0:Math.round(l.qty*fac(l)*pr(l)));
+const amt=l=>l.ask||l.askp?0:l.worth||(pr(l)==null?0:Math.round(l.qty*fac(l)*pr(l)));
 const U={kg:['கிலோ','kg'],g:['கிராம்','g'],l:['லிட்டர்','litre'],ml:['மில்லி','ml'],pc:['',''],dz:['டஜன்','dozen'],bag:['மூட்டை','sack'],box:['பெட்டி','case']};
 const fr=n=>{const w=Math.floor(n),f={.25:'¼',.5:'½',.75:'¾'}[Math.round((n-w)*1000)/1000];return f?(w||'')+f:String(Math.round(n*1000)/1000)};
 const q=l=>{let n=l.qty,u=l.unit;if(l.worth){n=l.worth/pr(l);u=pk(l).base;if(u==='kg'){n=Math.round(n*1000);u='g'}else if(u==='l'){n=Math.round(n*1000);u='ml'}}return `${fr(n)} ${U[u][S.lang]}`};
 const total=()=>S.lines.filter(l=>S.shop!=='whole'||S.scr==='bill'||S.scr==='pack'||l.ok).reduce((a,l)=>a+amt(l),0);
-const open_=()=>S.lines.some(l=>l.ask||pr(l)==null);
+const open_=()=>S.lines.some(l=>l.ask||l.askp||pr(l)==null);
 const say=(m,u)=>{toast={m,u};clearTimeout(tm);tm=setTimeout(()=>{toast=null;draw()},4500)};
 function put(text){
   const before=JSON.stringify(S.lines),got=parse(text);let add=0,rem=0;
@@ -154,9 +159,9 @@ function put(text){
     if(g.remove){const i=S.lines.findLastIndex(l=>l.key===g.key);if(i>-1){S.lines.splice(i,1);rem++}continue}
     const c=g.key?by(g.key):{base:'pc'};
     const l={id:S.id++,key:g.key,raw:g.raw,ask:g.ask||null,said:g.said,qty:g.qty??1,unit:g.unit||c.base,worth:g.worth,fresh:1};
-    if(g.price!=null){l.price=g.price;S.prices[g.key||g.raw]=g.price}
-    const same=S.lines.find(x=>!l.ask&&!x.ask&&!x.worth&&!l.worth&&(x.key||x.raw)===(l.key||l.raw)&&x.unit===l.unit);
-    if(same){same.qty+=l.qty;same.fresh=1;if(l.price!=null)same.price=l.price}else S.lines.push(l);add++;
+    if(g.price!=null){const old=l.ask?null:saved(l),v=unitPrice(g.price,l.qty*fac(l),old,g.each);if(v==null)l.askp=g.price;else{l.price=v;if(old==null&&!l.ask)keep(l,v)}}
+    const same=S.lines.find(x=>!l.ask&&!x.ask&&!x.worth&&!l.worth&&x.price==null&&l.price==null&&!x.askp&&!l.askp&&(x.key||x.raw)===(l.key||l.raw)&&x.unit===l.unit);
+    if(same){same.qty+=l.qty;same.fresh=1}else S.lines.push(l);add++;
   }
   S.undo=before;return [add,rem];
 }
@@ -169,9 +174,10 @@ function speak(text){
 }
 const go=(shop)=>{S.shop=shop;S.lines=[];S.sales={grocery:6240,super:41870,whole:86300}[shop];S.say=0;S.scr='bill';S.cust=sh().cust??null;live=null;sheet=null;toast=null;sh().start.forEach(put);S.lines.forEach(l=>l.fresh=0);draw()};
 /* views */
-const row=l=>`<button class="ln ${l.fresh?'new':''}" data-a="edit" data-id="${l.id}"><span class="q">${q(l)}</span><span>${l.ask?`<mark>${esc(l.said||nm(l))} ${t('which')}</mark>`:esc(nm(l))}${!l.ask&&S.shop==='whole'&&pk(l).pack[l.unit]?`<small>${pk(l).pack[l.unit]} ${l.unit==='bag'?U.kg[S.lang]:'pcs'} × ${money(pr(l))}</small>`:''}</span><span class="a">${l.ask?'':pr(l)==null?`<mark>${t('price')}</mark>`:money(amt(l))}</span></button>`+
-  (l.ask?`<div class="ask">${l.ask.map(k=>`<button data-a="pick" data-id="${l.id}" data-k="${k}">${l.said&&by(k).ta.includes(' ')?by(k)[S.lang?'en':'ta'].split(' ')[0]:by(k)[S.lang?'en':'ta']} ${money(S.shop==='whole'?by(k).wprice:by(k).price)}</button>`).join('')}</div>`:'');
-const top_=(a,b,back)=>`<header class="top">${back?`<button class="ib" data-a="${back}" aria-label="Back">${I.back}</button>`:''}<button class="who" data-a="${back?'':'cust'}"><span>${a}</span><small>${b}</small></button><button class="ib" data-a="lang">${S.lang?'தமிழ்':'EN'}</button><button class="ib" data-a="book" aria-label="${t('book')}">${I.book}</button></header>`;
+const row=l=>`<button class="ln ${l.fresh?'new':''}" data-a="edit" data-id="${l.id}"><span class="q">${q(l)}</span><span>${l.ask?`<mark>${esc(l.said||nm(l))} ${t('which')}</mark>`:esc(nm(l))}${!l.ask&&S.shop==='whole'&&pk(l).pack[l.unit]?`<small>${pk(l).pack[l.unit]} ${l.unit==='bag'?U.kg[S.lang]:'pcs'} × ${money(pr(l))}</small>`:!l.ask&&!l.askp&&pr(l)!=null?`<small>${money(pr(l))} / ${U[pk(l).base][S.lang]||(S.lang?'piece':'ஒன்று')}${l.price!=null?`, ${t('said')}`:''}</small>`:''}</span><span class="a">${l.ask?'':l.askp?`<mark>${money(l.askp)}?</mark>`:pr(l)==null?`<mark>${t('price')}</mark>`:money(amt(l))}</span></button>`+
+  (!l.ask&&l.askp?`<div class="ask"><button data-a="askp" data-id="${l.id}" data-k="all">${t('wholeP')} ${money(l.askp)}</button><button data-a="askp" data-id="${l.id}" data-k="each">${t('eachP')} ${money(l.askp)}</button></div>`:'')+
+  (l.ask?`<div class="ask">${l.ask.map(k=>`<button data-a="pick" data-id="${l.id}" data-k="${k}">${l.said&&by(k).ta.includes(' ')?by(k)[S.lang?'en':'ta'].split(' ')[0]:by(k)[S.lang?'en':'ta']} ${money(saved({key:k}))}</button>`).join('')}</div>`:'');
+const top_=(a,b,back)=>`<header class="top">${back?`<button class="ib" data-a="${back}" aria-label="Back">${I.back}</button>`:''}<button class="who" data-a="${back||back===0?'':'cust'}"><span>${a}</span><small>${b}</small></button><button class="ib" data-a="lang">${S.lang?'தமிழ்':'EN'}</button><button class="ib" data-a="book" aria-label="${t('book')}">${I.book}</button></header>`;
 const V={
  bill(){const c=S.custs[S.cust],whole=S.shop==='whole',n=S.lines.length;
   return top_(c?(S.lang?c.e:c.n):t('walk'),`${t(whole?'order':'bill')} ${S.no}${c&&c.d?`, ${t('old')} ${money(c.d)}`:''}`)+
@@ -185,45 +191,54 @@ const V={
  pay(){return top_(`${t('bill')} ${S.no}`,`${S.lines.filter(l=>S.shop!=='whole'||l.ok).length} ${t('items')}`,S.shop==='whole'?'topack':'tobill')+`<div class="page"><p class="amt">${money(total())}</p><div class="pay">
   <button data-a="cash">${t('cash')}<small>${t('cashS')}</small></button><button data-a="upi">${t('upi')}<small>${t('upiS')}</small></button><button class="due" data-a="due">${t('due')}<small>${t('dueS')}</small></button></div></div>`},
  receipt(){const L=S.lines.filter(l=>S.shop!=='whole'||l.ok),T=total(),tax=L.reduce((a,l)=>a+amt(l)*pk(l).gst/(100+pk(l).gst),0),c=S.custs[S.cust];
-  return top_(`${t('bill')} ${S.no}`,S.paid,'topay')+`<div class="page"><div class="paper"><h4>${sh().name}</h4><p>மதுரை</p>${S.shop!=='grocery'?'<p>GSTIN 33ABCDE1234F1Z5</p>':''}<hr><div class="r"><span>${t('bill')} ${S.no}</span><span>${new Date().toLocaleDateString('en-IN')}</span></div>${c?`<div>${S.lang?c.e:c.n}</div>`:''}<hr>
-  ${L.map(l=>`<div>${esc(nm(l))}</div><div class="r"><span>${q(l)}</span><span>${money(amt(l))}</span></div>`).join('')}<hr>${S.shop!=='grocery'?`<div class="r"><span>CGST</span><span>${money(tax/2)}</span></div><div class="r"><span>SGST</span><span>${money(tax/2)}</span></div>`:''}<div class="r t"><span>${t('total')}</span><span>${money(T)}</span></div><div class="r"><span>${S.paid}</span>${S.paidK==='due'?`<span>${t('old')} ${money(c.d-T)}</span>`:''}</div><hr><p>${t('thanks')}</p></div>
+  return top_(`${t('bill')} ${S.no}`,S.paid,0)+`<div class="page"><div class="paper"><h4>${sh().name}</h4><p>மதுரை</p>${S.shop!=='grocery'?'<p>GSTIN 33ABCDE1234F1Z5</p>':''}<hr><div class="r"><span>${t('bill')} ${S.no}</span><span>${new Date().toLocaleDateString('en-IN')}</span></div>${c?`<div>${S.lang?c.e:c.n}</div>`:''}<hr>
+  ${L.map(l=>`<div>${esc(nm(l))}</div><div class="r"><span>${q(l)}</span><span>${money(amt(l))}</span></div>`).join('')}<hr>${S.shop!=='grocery'?`<div class="r"><span>CGST</span><span>${money(tax/2)}</span></div><div class="r"><span>SGST</span><span>${money(tax/2)}</span></div>`:''}<div class="r t"><span>${t('total')}</span><span>${money(T)}</span></div>${S.recv!=null?`<div class="r"><span>${t('cash')}</span><span>${money(S.recv)}</span></div>${S.recv>T?`<div class="r"><span>${S.lang?'Change':'மீதி'}</span><span>${money(S.recv-T)}</span></div>`:''}`:`<div>${S.paid}</div>`}${S.owed?`<div class="r"><span>${t('old')}</span><span>${money(c.d-S.owed)}</span></div><div class="r"><span>${S.lang?'New balance':'இப்போ பாக்கி'}</span><b>${money(c.d)}</b></div>`:''}<hr><p>${t('thanks')}</p></div>
   <div class="act" style="margin-bottom:8px"><button class="big" style="background:#fff;color:var(--ink);border:2px solid var(--ink);font-size:18px" data-a="proto">${t('print')}</button><button class="big" style="background:#fff;color:var(--ink);border:2px solid var(--ink);font-size:18px" data-a="proto">${t('wa')}</button></div></div><footer class="foot"><div class="act"><button class="big" data-a="next">${t('next')}</button></div></footer>`},
- book(){return top_(t('book'),sh().name,'tobill')+`<div class="page"><p style="margin:0">${t('today')}</p><p class="amt">${money(S.sales)}</p><h3>${t('toget')} <span class="owe">${money(S.custs.reduce((a,c)=>a+c.d,0))}</span></h3><ul class="lst">${S.custs.map(c=>`<li><div class="r"><span>${S.lang?c.e:c.n}</span><b class="owe">${money(c.d)}</b></div></li>`).join('')}</ul></div>`}};
+ book(){return top_(t('book'),sh().name,'unbook')+`<div class="page"><p style="margin:0">${t('today')}</p><p class="amt">${money(S.sales)}</p><h3>${t('toget')} <span class="owe">${money(S.custs.reduce((a,c)=>a+c.d,0))}</span></h3><ul class="lst">${S.custs.map(c=>`<li><div class="r"><span>${S.lang?c.e:c.n}</span><b class="owe">${money(c.d)}</b></div></li>`).join('')}</ul></div>`}};
 const H={
  edit(l){const b=pk(l).base,opts=['kg','l'].includes(l.unit)?[.25,.5,.75,1,1.5,2,5,10]:['g','ml'].includes(l.unit)?[50,100,200,250]:[1,2,3,4,5,6,10,12];
   return `<h3>${esc(nm(l))}</h3><p style="margin:0 0 6px">${t('qty')}: <b>${q(l)}</b></p><div class="qs">${opts.map(o=>`<button data-a="setq" data-id="${l.id}" data-q="${o}" aria-pressed="${l.qty===o&&!l.worth}">${fr(o)}</button>`).join('')}</div><label class="fld" for="px"><span>${t('rate')} / ${U[b][S.lang]||(S.lang?'piece':'ஒன்று')}</span><input id="px" inputmode="decimal" value="${pr(l)??''}"></label><div class="row2"><button class="del" data-a="del" data-id="${l.id}">${t('del')}</button><button class="big" data-a="save" data-id="${l.id}">${t('save')}</button></div>`},
  type(){return `<h3>${t('add')}</h3><input class="find" id="find" aria-label="${t('find')}" placeholder="${t('find')}"><ul class="lst" id="hits">${hits('')}</ul>`},
  cust(){return `<h3>${t('whose')}</h3><ul class="lst">${sheet.due?'':`<li><button data-a="setc" data-i="">${t('walk')}</button></li>`}${S.custs.map((c,i)=>`<li><button data-a="${sheet.due?'dueto':'setc'}" data-i="${i}"><span>${S.lang?c.e:c.n}<small>${t('old')}</small></span><b class="owe">${money(c.d)}</b></button></li>`).join('')}</ul>`},
- cash(){const T=total(),n=[T,...[50,100,200,500,1000,2000].map(x=>Math.ceil(T/x)*x)].filter((x,i,a)=>a.indexOf(x)===i).sort((a,b)=>a-b).slice(0,6);got??=n[1]||T;
-  return `<h3>${t('got')}</h3><div class="qs" style="grid-template-columns:repeat(3,1fr)">${n.map(x=>`<button data-a="got" data-q="${x}" aria-pressed="${x===got}">${money(x)}</button>`).join('')}</div><p class="give">${t('change')} <b>${money(got-T)}</b></p><div class="act"><button class="big" data-a="paid" data-k="cash">${t('finish')}</button></div>`},
+ cash(){const T=total(),n=[T,...[50,100,200,500,1000,2000].map(x=>Math.ceil(T/x)*x)].filter((x,i,a)=>a.indexOf(x)===i).sort((a,b)=>a-b).slice(0,6);
+  return `<div class="r2"><span>${t('total')}</span><b>${money(T)}</b></div><label for="recv">${t('got')}</label><div class="recv"><span>₹</span><input id="recv" inputmode="decimal" autocomplete="off"></div><div class="qs" style="grid-template-columns:repeat(3,1fr)">${n.map(x=>`<button data-a="got" data-q="${x}">${money(x)}</button>`).join('')}</div><p class="give" id="give" aria-live="polite">${t('enter')}</p><div class="act"><button class="big" id="cashok" data-a="cashdone" disabled>${t('finish')}</button></div>`},
  upi(){return `<h3>${t('upi')} ${money(total())}</h3><div style="border:3px solid var(--text);height:210px;width:210px;margin:0 auto 14px;display:grid;place-items:center;text-align:center;padding:14px">QR<br>${money(total())}</div><div class="act"><button class="big" data-a="paid" data-k="upi">${S.lang?'Money received':'பணம் வந்துடுச்சு'}</button></div>`}};
-const hits=s=>{const f=fold(s);return CAT.filter(c=>!f||c.al.some(a=>fold(a).includes(f))).slice(0,40).map(c=>`<li><button data-a="add" data-k="${c.key}"><span>${S.lang?c.en:c.ta}</span><b>${money(S.shop==='whole'?c.wprice:c.price)}</b></button></li>`).join('')};
+const hits=s=>{const f=fold(s);return CAT.filter(c=>!f||c.al.some(a=>fold(a).includes(f))).slice(0,40).map(c=>`<li><button data-a="add" data-k="${c.key}"><span>${S.lang?c.en:c.ta}</span><b>${money(saved({key:c.key}))}</b></button></li>`).join('')};
+function cashSum(){ // runs on every key, without redrawing, so the cursor stays put
+  const v=$('#recv').value.replace(/[,\s]/g,''),r=/^\d+(\.\d{1,2})?$/.test(v)?+v:null,d=r==null?null:Math.round((r-total())*100)/100,ok=$('#cashok');
+  $('#give').className='give'+(d<0?' owe':'');
+  $('#give').innerHTML=r==null?t('enter'):d===0?t('exact'):`${t(d>0?'change':'short')} <b>${money(Math.abs(d))}</b>`;
+  ok.disabled=r==null;ok.textContent=t(d<0?'rest':'finish');return {r,d};
+}
 function draw(keep){
   const old=$('#slip')?.scrollTop;
   $('#app').innerHTML=V[S.scr]()+(toast?`<div class="undo" role="status"><span>${esc(toast.m)}</span>${toast.u&&S.undo?`<button data-a="undo">${t('undo')}</button>`:''}</div>`:'')+(sheet?`<div class="veil" data-a="close"><div class="sheet" role="dialog">${H[sheet.k](S.lines.find(l=>l.id===sheet.id))}</div></div>`:'');
+  if(sheet?.k==='cash')$('#recv').focus();
   const s=$('#slip');if(s)s.scrollTop=keep?old:s.scrollHeight;
   $('#shops').innerHTML=Object.entries(SHOPS).map(([k,v])=>`<button data-shop="${k}" aria-pressed="${k===S.shop}">${v.n[1]}</button>`).join('');
   $('#say').innerHTML=sh().say.map(x=>`<li><button data-say="${esc(x)}">${esc(x)}</button></li>`).join('');
 }
 const A={
  mic(){const p=sh().say;speak(p[S.say++%p.length])},lang(){S.lang^=1;draw(1)},undo(){S.lines=JSON.parse(S.undo);S.undo=null;toast=null;draw()},
- edit(d){sheet={k:'edit',id:+d.id};draw(1)},pick(d){const l=S.lines.find(l=>l.id==d.id);l.key=d.k;l.ask=null;draw(1)},
+ edit(d){sheet={k:'edit',id:+d.id};draw(1)},pick(d){const l=S.lines.find(l=>l.id==d.id);l.key=d.k;l.ask=null;if(l.price!=null){l.price=unitPrice(l.price,l.qty*fac(l),saved(l))}else if(l.askp){l.price=unitPrice(l.askp,l.qty*fac(l),saved(l));delete l.askp}draw(1)},
+ askp(d){const l=S.lines.find(l=>l.id==d.id),v=d.k==='all'?l.askp/(l.qty*fac(l)):l.askp;delete l.askp;l.price=v;if(saved(l)==null)keep(l,v);draw(1)},
  setq(d){const l=S.lines.find(l=>l.id==d.id),v=$('#px').value;l.qty=+d.q;delete l.worth;draw(1);$('#px').value=v},
- save(d){const l=S.lines.find(l=>l.id==d.id),v=parseFloat($('#px').value);if(v>=0){l.price=v;S.prices[l.key||l.raw]=v}sheet=null;draw(1)},
+ save(d){const l=S.lines.find(l=>l.id==d.id),v=parseFloat($('#px').value);if(v>=0&&v!==pr(l)){delete l.price;delete l.askp;keep(l,v)}sheet=null;draw(1)},
  del(d){S.undo=JSON.stringify(S.lines);S.lines=S.lines.filter(l=>l.id!=d.id);sheet=null;say(t('removed'),1);draw(1)},
- type(){sheet={k:'type'};draw(1)},add(d){sheet=null;S.undo=JSON.stringify(S.lines);const x=S.lines.find(l=>l.key===d.k&&!l.ask&&l.unit===by(d.k).base&&!l.worth);if(x)x.qty++;else S.lines.push({id:S.id++,key:d.k,qty:1,unit:by(d.k).base});say(`${S.lang?by(d.k).en:by(d.k).ta} ${t('added')}`,1);draw()},
+ type(){sheet={k:'type'};draw(1)},add(d){sheet=null;S.undo=JSON.stringify(S.lines);const x=S.lines.find(l=>l.key===d.k&&!l.ask&&l.unit===by(d.k).base&&!l.worth&&l.price==null);if(x)x.qty++;else S.lines.push({id:S.id++,key:d.k,qty:1,unit:by(d.k).base});say(`${S.lang?by(d.k).en:by(d.k).ta} ${t('added')}`,1);draw()},
  scan(d){A.add(d)},scan1(){A.add({k:'colgate'})},cust(){sheet={k:'cust'};draw(1)},setc(d){S.cust=d.i===''?null:+d.i;sheet=null;draw(1)},
  close(){sheet=null;draw(1)},finish(){if(open_()){say(t('fix'));return draw(1)}toast=null;S.scr=S.shop==='whole'?'pack':'pay';draw()},
  tick(d){const l=S.lines.find(l=>l.id==d.id);l.ok=!l.ok;draw()},tobill(){S.scr='bill';draw()},topack(){S.scr='pack';draw()},topay(){S.scr='pay';draw()},
- cash(){got=null;sheet={k:'cash'};draw()},got(d){got=+d.q;draw()},upi(){sheet={k:'upi'};draw()},due(){if(S.cust!=null)A.dueto({i:S.cust});else{sheet={k:'cust',due:1};draw()}},
- dueto(d){S.cust=+d.i;S.custs[S.cust].d+=total();A.paid({k:'due'})},paid(d){S.paidK=d.k;S.paid=t(d.k);S.sales+=total();sheet=null;S.scr='receipt';draw()},
- next(){S.no++;S.lines=S.shop==='whole'?S.lines.filter(l=>!l.ok):[];S.cust=S.shop==='whole'&&S.lines.length?S.cust:null;S.scr='bill';S.undo=null;draw()},book(){S.scr='book';sheet=null;draw()},proto(){say(t('proto'));draw()}};
+ cash(){S.recv=null;sheet={k:'cash'};draw()},got(d){$('#recv').value=d.q;cashSum()},
+ cashdone(){const {r,d}=cashSum();if(r==null)return;S.recv=r;if(d>=0)return A.paid({k:'cash'});if(S.cust!=null)A.dueto({i:S.cust});else{sheet={k:'cust',due:1};draw()}},upi(){S.recv=null;sheet={k:'upi'};draw()},due(){S.recv=null;if(S.cust!=null)A.dueto({i:S.cust});else{sheet={k:'cust',due:1};draw()}},
+ dueto(d){S.cust=+d.i;S.owed=total()-(S.recv||0);S.custs[S.cust].d+=S.owed;A.paid({k:S.recv?'cash':'due',owed:S.owed})},paid(d){S.owed=d.owed||0;S.paidK=d.k;S.paid=t(d.k);S.sales+=total();sheet=null;S.scr='receipt';draw()},
+ next(){S.no++;S.lines=S.shop==='whole'?S.lines.filter(l=>!l.ok):[];S.cust=S.shop==='whole'&&S.lines.length?S.cust:null;S.scr='bill';S.undo=null;draw()},unbook(){S.scr=S.prev||'bill';draw()},book(){if(S.scr!=='book')S.prev=S.scr;S.scr='book';sheet=null;draw()},proto(){say(t('proto'));draw()}};
 document.addEventListener('click',e=>{
   const s=e.target.closest('[data-shop]'),y=e.target.closest('[data-say]'),a=e.target.closest('[data-a]');
   if(s)return go(s.dataset.shop); if(y){if(innerWidth<760)$('#app').scrollIntoView({block:'start'});return speak(y.dataset.say)}
   if(!a||a.disabled)return; if(a.classList.contains('veil')&&e.target!==a)return; A[a.dataset.a]?.(a.dataset);
 });
-document.addEventListener('input',e=>{if(e.target.id==='find')$('#hits').innerHTML=hits(e.target.value)});
+document.addEventListener('input',e=>{if(e.target.id==='recv')cashSum();if(e.target.id==='find')$('#hits').innerHTML=hits(e.target.value)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&sheet)A.close()});
 $('#own').addEventListener('submit',e=>{e.preventDefault();const v=$('#ownText').value.trim();if(v){speak(v);$('#ownText').value=''}});
 const start=d=>{if(d?.lines){S=d;draw()}else go('grocery')};

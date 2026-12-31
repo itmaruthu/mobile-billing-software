@@ -93,9 +93,17 @@ function parse(text, cat=CAT){
     const last=out[out.length-1];
     if(e.t==='item'){out.push({key:e.key,raw:e.raw,ask:e.ask,said:e.said,...hold});hold={}}
     else if(e.t==='no'){if(last)last.remove=true}
-    else{const o=e.t==='qty'?{qty:e.v,unit:e.u}:e.t==='price'?{price:e.v}:{worth:e.v};
+    else{const o=e.t==='qty'?{qty:e.v,unit:e.u}:e.t==='price'?{price:e.v,each:!last}:{worth:e.v};
       if(e.t==='price'?!last:(qFirst||!last))Object.assign(hold,o); else Object.assign(last,o)}
   }
   return out;
 }
-if(typeof module!=='undefined')module.exports={parse,CAT,fold};
+// A spoken price may be for the whole line ("2 kg, 90 rupees") or for one unit ("10-rupee biscuit, 5").
+// Returns the price of one unit: whichever reading is nearer the saved price. null = cannot tell, so ask.
+function unitPrice(spoken, units, saved, each){
+  if(each||units===1) return spoken;
+  if(saved==null) return null;
+  const off=p=>Math.abs(Math.log(p/saved)), whole=spoken/units;
+  return off(whole)<=off(spoken)?whole:spoken;
+}
+if(typeof module!=='undefined')module.exports={parse,unitPrice,CAT,fold};

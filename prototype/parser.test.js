@@ -1,5 +1,5 @@
 // node prototype/parser.test.js
-const {parse}=require('./parser.js');
+const {parse,unitPrice}=require('./parser.js');
 const T=[
  ['சர்க்கரை ரெண்டு கிலோ துவரம் பருப்பு அரை கிலோ','sugar 2kg|toor 0.5kg'],
  ['இரண்டு கிலோ சர்க்கரை அரை கிலோ உளுந்து மூன்று ரின் சோப்பு','sugar 2kg|urad 0.5kg|rin 3'],
@@ -26,4 +26,8 @@ for(const [s,want] of T){
   const got=parse(s).map(l=>[(l.key||`"${l.raw}"`)+(l.ask?'?'+l.ask.length:''),l.qty!==undefined?l.qty+(l.unit||''):'',l.worth?'worth'+l.worth:'',l.price?'@'+l.price:'',l.remove?'remove':''].filter(Boolean).join(' ')).join('|');
   if(got!==want){bad++;console.log('FAIL',s,'\n  want',want,'\n  got ',got)}
 }
-console.log(`${T.length-bad}/${T.length} pass`);process.exit(bad?1:0);
+const P=[ // spoken, units, saved, said before the item -> price of one unit
+ [90,2,46,false,45],[45,2,46,false,45],[23,.5,46,false,46],[10,5,10,true,10],[50,5,10,false,10],[70,1,null,false,70],[40,2,null,false,null]];
+for(const [a,b,c,d,want] of P){const got=unitPrice(a,b,c,d);if(got!==want){bad++;console.log('FAIL price',a,b,c,'want',want,'got',got)}}
+const N=T.length+P.length;
+console.log(`${N-bad}/${N} pass`);process.exit(bad?1:0);
