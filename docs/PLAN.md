@@ -142,6 +142,8 @@ Install BillZap and time ten real bills on it before we write app code.
 
 ## 8. Build order
 
+Status: the grocery app has a first test build (see `android/README.md`). It has not been tried on a real phone or in a shop yet.
+
 | Step | Weeks | What happens | Go on only if |
 |---|---|---|---|
 | **1. Listen** | 2 | Visit 8 to 10 shops of the three kinds. Record about 500 spoken orders with consent, in real noise. Time notebook bills. Test the prototype | At least 85% of item lines are right without a fix, after matching |

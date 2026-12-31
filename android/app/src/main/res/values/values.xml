@@ -1,0 +1,9 @@
+<resources>
+    <string name="app_name">கணக்கு நோட்டு</string>
+    <color name="ink">#1C3F94</color>
+    <style name="App" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@android:color/white</item>
+        <item name="android:colorAccent">@color/ink</item>
+        <item name="android:forceDarkAllowed" tools:targetApi="q" xmlns:tools="http://schemas.android.com/tools">false</item>
+    </style>
+</resources>

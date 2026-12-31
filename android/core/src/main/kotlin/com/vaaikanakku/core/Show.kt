@@ -15,3 +15,32 @@ fun quantity(milli: Long): String {
     val f = when (milli % 1000) { 0L -> ""; 250L -> "¼"; 500L -> "½"; 750L -> "¾"; else -> return milli.toBigDecimal().movePointLeft(3).stripTrailingZeros().toPlainString() }
     return if (whole == 0L && f.isNotEmpty()) f else "$whole$f"
 }
+
+/** "2.5" to 2500; null unless it is a plain quantity above zero. */
+fun milli(text: String): Long? {
+    val t = text.trim()
+    if (!Regex("\\d{1,5}(\\.\\d{1,3})?|\\.\\d{1,3}").matches(t)) return null
+    return t.toBigDecimal().movePointRight(3).toLong().takeIf { it > 0 }
+}
+
+/** For typing in a field: 2500 to "2.5". */
+fun plain(thousandths: Long): String = thousandths.toBigDecimal().movePointLeft(3).stripTrailingZeros().toPlainString()
+fun plainRupees(paise: Long): String = if (paise % 100 == 0L) (paise / 100).toString() else paise.toBigDecimal().movePointLeft(2).toPlainString()
+
+/** Items for a search box, best first. An empty search gives the best sellers. */
+fun search(items: Collection<Item>, text: String, limit: Int = 40): List<Item> {
+    val q = fold(text)
+    val bySale = items.sortedWith(compareByDescending<Item> { it.sold }.thenBy { it.id })
+    if (q.isEmpty()) return bySale.take(limit)
+    fun rank(i: Item): Int {
+        val names = (listOf(i.ta, i.en) + i.aliases).map(::fold)
+        return when {
+            names.any { it == q } -> 0
+            names.any { it.startsWith(q) } -> 1
+            names.any { q in it } -> 2
+            q.length > 3 && names.any { distance(it, q) < .34 } -> 3
+            else -> 9
+        }
+    }
+    return bySale.map { it to rank(it) }.filter { it.second < 9 }.sortedBy { it.second }.map { it.first }.take(limit)
+}

@@ -12,4 +12,4 @@ dependencyResolutionManagement {
     }
 }
 rootProject.name = "Vaaikanakku"
-include(":core")
+include(":core", ":app")
