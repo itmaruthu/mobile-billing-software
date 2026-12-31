@@ -11,13 +11,14 @@ import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.vaaikanakku.app.data.CustomerOwes
 import com.vaaikanakku.app.data.FullBill
-import com.vaaikanakku.app.speech.Recorder
 import com.vaaikanakku.app.ui.Lang
 import com.vaaikanakku.app.ui.Words
 import com.vaaikanakku.core.*
 import com.vaaikanakku.speech.SpeechToText
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -43,7 +44,7 @@ sealed interface Finding {
 sealed interface Sheet {
     data class Row(val line: Line) : Sheet
     data class Find(val why: Finding) : Sheet
-    data class NewItem(val name: String, val why: Finding?) : Sheet
+    data class NewItem(val name: String, val why: Finding?, val code: String? = null) : Sheet
     data class EditItem(val item: Item) : Sheet
     data object Who : Sheet
     data object Licences : Sheet
@@ -82,10 +83,14 @@ class Desk(app: Application) : AndroidViewModel(app) {
     fun nameOf(l: Line) = l.itemId?.let(::item)?.let(::nameOf) ?: l.name
     fun nameOf(i: Item) = if (words.lang == Lang.TA) i.ta else i.en
 
+    /** Packets known by barcode. Read once in the background; until then a scan asks as if it were new. */
+    var catalogue by mutableStateOf<Catalogue?>(null); private set
+
     init {
+        viewModelScope.launch { catalogue = withContext(Dispatchers.Default) { Catalogue.open() } }
         settings.loadSlip().let { (s, c) -> slip = s; customerId = c }
         viewModelScope.launch {
-            shop.stockNames()
+            settings.starterItems = shop.stockNames(settings.starterItems)
             launch { shop.items.collect { list -> items = list.associateBy { it.id }; parser = null } }
             launch { shop.customers.collect { customers = it } }
             launch { shop.lastBillNo.collect { nextBill = it + 1 } }
@@ -102,22 +107,43 @@ class Desk(app: Application) : AndroidViewModel(app) {
     private var parser: OrderParser? = null
     private suspend fun parser(): OrderParser = parser ?: withContext(Dispatchers.Default) { OrderParser(ItemFinder(items.orEmpty().values)) }.also { parser = it }
 
-    private fun put(s: Slip, said: String? = null, marks: Set<Long> = emptySet()) {
-        if (said != null) message = Message(said, undo = slip)
+    private fun put(s: Slip, said: String? = null, marks: Set<Long> = emptySet(), before: Slip = slip) {
+        if (said != null) message = Message(said, undo = before)
         slip = s
+        spoken = null // a change by hand: what is said next goes on from here
         touched = marks
         settings.saveSlip(s, customerId)
     }
 
     fun undo(to: Slip) { put(to); message = null }
 
-    /** Spoken or typed words onto the slip. False if there was nothing in them. */
+    /** Typed words onto the slip. False if there was nothing in them. */
     suspend fun write(text: String): Boolean {
-        val r = slip.write(parser().parse(text), ::item)
+        val r = slip.write(parser().parse(text, typed = true), ::item)
         if (r.added + r.removed == 0) return false
         put(r.slip, if (r.added > 0) words.added(r.added) else words.removed, r.touched)
         return true
     }
+
+    private class Spoken(val before: Slip, val text: String)
+    private var spoken: Spoken? = null
+
+    /**
+     * Writes the next stretch of a list being spoken. The whole list so far is read again each time,
+     * because "சர்க்கரை" and "ரெண்டு கிலோ" may come in different breaths.
+     */
+    private suspend fun writeSpoken(text: String): Boolean {
+        val p = parser()
+        val s = spoken
+        val all = Spoken(s?.before ?: slip, if (s == null) text else s.text + "\n" + text)
+        val r = all.before.write(p.parse(all.text), ::item)
+        if (r.added + r.removed > 0) put(r.slip, if (r.added > 0) words.added(r.added) else words.removed, r.touched, all.before)
+        spoken = all
+        return r.added + r.removed > 0
+    }
+
+    /** The owner is about to answer a row: the list goes on after it, and does not write over it. */
+    fun keepRows() { spoken = null }
 
     fun add(i: Item) {
         val r = slip.add(i)
@@ -165,8 +191,9 @@ class Desk(app: Application) : AndroidViewModel(app) {
         }
     }
 
-    fun newItem(name: String, base: Base, price: Long?, why: Finding?) = viewModelScope.launch {
+    fun newItem(name: String, base: Base, price: Long?, why: Finding?, code: String? = null) = viewModelScope.launch {
         val id = shop.addItem(name.trim(), base, price)
+        if (code != null) shop.learnBarcode(code, id)
         items = shop.items.first { l -> l.any { it.id == id } }.associateBy { it.id }
         if (why == null) sheet = null else found(why, item(id)!!)
     }
@@ -178,13 +205,14 @@ class Desk(app: Application) : AndroidViewModel(app) {
         if (sheet != null || items == null) return
         viewModelScope.launch {
             val i = shop.byBarcode(code)?.let(::item)
-            if (i != null) add(i) else sheet = Sheet.Find(Finding.ForBarcode(code))
+            val why = Finding.ForBarcode(code)
+            if (i != null) add(i) else sheet = catalogue?.byBarcode(code)?.let { Sheet.NewItem(it.name, why, code) } ?: Sheet.Find(why)
         }
     }
 
     // ---- listening
 
-    private val recorder = Recorder()
+    private val recorder = home.recorder()
     private var listening by mutableStateOf(false)
     private var writing by mutableIntStateOf(0)
     private var earsState by mutableStateOf(Mic.OPENING)
@@ -207,30 +235,63 @@ class Desk(app: Application) : AndroidViewModel(app) {
     }
     private var opening = false
 
+    private var hearing: Job? = null
+
+    /** Listens until [stopListening], through any pause. Rows appear on the slip after each short pause. */
     fun startListening() {
-        if (listening || ears == null) return
+        val engine = ears
+        if (listening || engine == null) return
         message = null
-        // onFull comes from the recording thread
-        if (recorder.start { viewModelScope.launch { stopListening() } }) listening = true else message = Message(words.micBusy)
+        val sound = Channel<FloatArray>(Channel.UNLIMITED)
+        if (!recorder.start { sound.trySend(it) }) { message = Message(words.micBusy); return }
+        listening = true
+        mine = sound
+        writing++
+        val before = hearing
+        hearing = viewModelScope.launch {
+            var wrote = false
+            var silent = 0 // samples since something was last heard
+            suspend fun take(text: String) {
+                if (text.isEmpty()) return
+                silent = 0
+                if (writeSpoken(text)) wrote = true
+                if (mine === sound && saysDone(text)) stopListening()
+            }
+            try {
+                before?.join() // the list before this one comes first on the slip
+                spoken = null
+                engine.listen(SpeechToText.expected(items.orEmpty().values)).use { l ->
+                    for (first in sound) {
+                        // a slow phone falls behind while it writes: then take all that is waiting
+                        val parts = mutableListOf(first)
+                        while (parts.size < 100) parts += sound.tryReceive().getOrNull() ?: break
+                        val part = FloatArray(parts.sumOf { it.size }).also { all -> parts.fold(0) { at, p -> p.copyInto(all, at); at + p.size } }
+                        silent += part.size
+                        take(withContext(Dispatchers.Default) { l.feed(part) })
+                        if (mine === sound && silent > FORGOTTEN) stopListening()
+                    }
+                    take(withContext(Dispatchers.Default) { l.finish() })
+                }
+                if (!wrote) message = Message(words.heardNothing)
+            } catch (e: IllegalStateException) {
+                if (e is CancellationException) throw e
+                Log.e("Desk", "hear", e)
+                if (mine === sound) stopListening()
+                message = Message(words.heardNothing)
+            } finally { spoken = null; writing-- }
+        }
     }
+    private var mine: Channel<FloatArray>? = null
 
     fun stopListening() {
         if (!listening) return
-        val sound = recorder.stop() // here, not later: the owner may press again at once
+        recorder.stop()
+        mine?.close()
+        mine = null
         listening = false
-        val engine = ears ?: return
-        writing++
-        viewModelScope.launch {
-            try {
-                val expect = items.orEmpty().values.sortedWith(compareByDescending<Item> { it.sold }.thenBy { it.id }).take(SpeechToText.MAX_EXPECTED).map { it.ta }
-                val text = if (sound.size < SpeechToText.SAMPLE_RATE / 3) "" else withContext(Dispatchers.Default) { engine.hear(sound, expect) }
-                if (!write(text)) message = Message(words.heardNothing)
-            } catch (e: IllegalStateException) {
-                Log.e("Desk", "hear", e)
-                message = Message(words.heardNothing)
-            } finally { writing-- }
-        }
     }
+
+    private companion object { const val FORGOTTEN = SpeechToText.SAMPLE_RATE * 60 }
 
     override fun onCleared() {
         if (listening) recorder.stop()

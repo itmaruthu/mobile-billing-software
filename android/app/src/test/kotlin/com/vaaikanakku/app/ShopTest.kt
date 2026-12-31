@@ -26,15 +26,29 @@ class ShopTest {
     private suspend fun sugar() = items().values.first { it.en == "Sugar" }
 
     @Test fun `starts with names but no prices, once`() = runBlocking {
-        shop.stockNames(); shop.stockNames()
+        val n = shop.stockNames(0); shop.stockNames(n)
         val i = items()
         assertEquals(starterItems().size, i.size)
         assertTrue(i.values.all { it.price == null })
         assertEquals(starterItems().first { it.en == "Toor dal" }.aliases.toSet(), i.values.first { it.en == "Toor dal" }.aliases.toSet())
     }
 
+    @Test fun `an update adds only the new names`() = runBlocking {
+        shop.stockNames(0)
+        val new = starterItems()[300]; val gone = starterItems()[301]; val old = starterItems()[5]
+        // a shop from the first version: without one new name, with one the owner removed, and one renamed
+        db.openHelper.writableDatabase.execSQL("DELETE FROM item WHERE id = ${new.id}")
+        db.openHelper.writableDatabase.execSQL("DELETE FROM alias WHERE itemId = ${new.id}")
+        shop.hide(gone.id); shop.changeItem(old.copy(ta = "வேற பேர்", en = "Other"))
+        val n = shop.stockNames(0)
+        assertEquals(starterItems().size, n)
+        val names = items().values.map { it.ta }
+        assertEquals(1, names.count { it == new.ta }); assertTrue(gone.ta !in names && old.ta !in names)
+        val before = items().size; shop.stockNames(n); assertEquals(before, items().size)
+    }
+
     @Test fun `credit, repayment and a cancelled bill`() = runBlocking {
-        shop.stockNames()
+        shop.stockNames(0)
         shop.setPrice(sugar().id, 4600)
         val c = CustomerRow(shop.addCustomer("செல்வி", "9876543210"), "செல்வி", "9876543210")
         val s = slipOf("சர்க்கரை ரெண்டு கிலோ")
@@ -60,7 +74,7 @@ class ShopTest {
     }
 
     @Test fun `a bill with a question is refused and leaves nothing behind`() = runBlocking<Unit> {
-        shop.stockNames()
+        shop.stockNames(0)
         assertFails { shop.makeBill(slipOf("சர்க்கரை ஒரு கிலோ"), items(), null, Settlement(100, 100, null), 1) }
         shop.setPrice(sugar().id, 4600)
         assertFails { shop.makeBill(slipOf("சர்க்கரை ஒரு கிலோ"), items(), null, Settlement(4600, null, PayKind.CREDIT), 1) }
@@ -69,7 +83,7 @@ class ShopTest {
     }
 
     @Test fun `new items, first prices, corrections and barcodes are remembered`() = runBlocking {
-        shop.stockNames()
+        shop.stockNames(0)
         var s = slipOf("டிராகன் பழம் ரெண்டு கிலோ சர்க்கரை ஒரு கிலோ")
         s = Slip(s.lines.map { it.copy(rate = 5000) })
         shop.makeBill(s, items(), null, Settlement(15000, 20000, null), 1)
@@ -87,7 +101,7 @@ class ShopTest {
     }
 
     @Test fun `twenty rupees' worth is billed as twenty rupees`() = runBlocking {
-        shop.stockNames(); shop.setPrice(sugar().id, 4600)
+        shop.stockNames(0); shop.setPrice(sugar().id, 4600)
         val b = shop.makeBill(slipOf("இருபது ரூபாய்க்கு சர்க்கரை"), items(), null, Settlement(2000, null, PayKind.UPI), 1)
         assertEquals(2000, b.lines.single().amount); assertEquals(434, b.lines.single().qty)
     }

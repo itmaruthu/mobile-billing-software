@@ -6,6 +6,10 @@ https://huggingface.co/datasets/espnet/yodas3
 Voice detection: Silero VAD, MIT License
 https://github.com/snakers4/silero-vad
 
+Packet names and barcodes: (c) Open Food Facts, Open Beauty Facts, Open Products Facts and Open Pet Food Facts contributors
+https://world.openfoodfacts.org, Open Database License 1.0, https://opendatacommons.org/licenses/odbl/1-0/
+The list in this app is an extract and stays under that licence. The script that makes it is tools/products.py.
+
 QR codes: ZXing, Apache License 2.0
 Barcode reading: Google ML Kit
 Android libraries: AndroidX and Kotlin, Apache License 2.0

@@ -87,6 +87,8 @@ private const val OWES = """(SELECT COALESCE(SUM(CASE WHEN p.billNo IS NULL THEN
 interface ShopDao {
     @Transaction @Query("SELECT * FROM item WHERE hidden = 0") fun items(): Flow<List<ItemWithNames>>
     @Query("SELECT COUNT(*) FROM item") suspend fun itemCount(): Int
+    /** Removed items count too: what the owner took out stays out. */
+    @Query("SELECT ta FROM item UNION SELECT en FROM item UNION SELECT text FROM alias") suspend fun allNames(): List<String>
     @Insert suspend fun addItem(i: ItemRow): Long
     @Insert suspend fun addItems(i: List<ItemRow>)
     @Update suspend fun updateItem(i: ItemRow)

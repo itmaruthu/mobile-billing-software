@@ -66,12 +66,23 @@ internal val NUMBERS = table(
 )
 
 internal val UNITS: Map<String, Unit_> = listOf(
-    Unit_.KG to "கிலோ கிலோகிராம் kg kgs kilo kilos", Unit_.G to "கிராம் gram grams gm g", Unit_.L to "லிட்டர் லிட்டரு litre litres liter l",
+    Unit_.KG to "கிலோ கிலோகிராம் kg kgs kilo kilos", Unit_.G to "கிராம் கிராமு கிராம கிராமம் கிராம்ஸ் gram grams gm gms g", Unit_.L to "லிட்டர் லிட்டரு litre litres liter l",
     Unit_.ML to "மில்லி மில்லிலிட்டர் ml", Unit_.PC to "பாக்கெட் பாக்கெட்டு பீஸ் packet packets pack piece pieces pcs", Unit_.DOZEN to "டஜன் dozen",
 ).flatMap { (u, w) -> w.split(' ').map { fold(it) to u } }.toMap()
 
 private fun set(words: String) = words.split(' ').map(::fold).toSet()
 internal val SKIP = set("அப்புறம் அப்பறம் மற்றும் வேணும் வேண்டும் கொடுங்க குடுங்க கொடுங்கள் சார் அண்ணா அக்கா போடு போடுங்க போடுங்கள் சேர்த்து and please")
+/** Said when the list is over. */
+private val DONE = listOf("அவ்வளவுதான்", "அவ்வளவு தான்", "அவ்ளோதான்", "அவ்ளோ தான்", "அவ்ளவுதான்", "அவ்ளவு தான்").map(::fold)
+internal fun withoutDone(s: String) = DONE.fold(s) { t, d -> if (fold(t).endsWith(d)) t.trimEnd(' ', '.', ',', '!').split(' ').dropLast(d.count { it == ' ' } + 1).joinToString(" ") else t }
+/** True if [text] ends with "that is all". */
+fun saysDone(text: String) = fold(text.trimEnd(' ', '.', ',', '!', '?')).let { t -> DONE.any { t.endsWith(it) } }
+
+/**
+ * "கிராம்" is often heard as "கிராம்பு", cloves. After an amount like 100 it is grams.
+ * The bare forms are never an item, so they are always grams.
+ */
+internal val GRAM_LIKE = set("கிராம்பு கிராம்பூ கிராம்ப கிராம்பா grambu krambu kirambu")
 internal val RUPEES = set("ரூபாய் ரூபா ரூவா rupees rupee rs")
 internal val WORTH = set("ரூபாய்க்கு ரூபாக்கு ரூவாக்கு")
 internal val REMOVE = set("வேண்டாம் வேணாம் cancel remove")
@@ -80,3 +91,10 @@ internal val REMOVE = set("வேண்டாம் வேணாம் cancel re
 internal val GLUED: Map<String, Pair<Long, Unit_>> by lazy {
     buildMap { for ((n, v) in NUMBERS) for ((u, x) in UNITS) if (u.length > 2 && n.length > 1) put(n + u, v to x) }
 }
+
+/** "rendu kilo", typed. Only for words in English letters. */
+internal val NUMBERS_BY_SOUND by lazy { NUMBERS.filterKeys { !isLatin(it) }.mapKeys { sound(it.key) } }
+internal val UNITS_BY_SOUND by lazy { UNITS.filterKeys { !isLatin(it) }.mapKeys { sound(it.key) } }
+
+/** True for "கிராம்பு": one of its words is easily taken for a unit or a number. */
+internal fun likeUnitOrNumber(name: String) = fold(name).split(' ').any { w -> w in GRAM_LIKE || (UNITS.keys + NUMBERS.keys).any { w == it } }

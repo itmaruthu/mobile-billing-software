@@ -3,10 +3,8 @@ package com.vaaikanakku.app.ui
 import android.Manifest
 import androidx.compose.animation.core.*
 import androidx.compose.foundation.*
-import androidx.compose.foundation.gestures.awaitEachGesture
-import androidx.compose.foundation.gestures.awaitFirstDown
-import androidx.compose.foundation.gestures.waitForUpOrCancellation
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -17,17 +15,16 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.*
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
-import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.onClick
-import androidx.compose.ui.semantics.role
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LifecycleEventEffect
 import com.vaaikanakku.app.*
 import com.vaaikanakku.app.scan.Scanner
 import com.vaaikanakku.core.*
@@ -69,7 +66,7 @@ fun SlipPage(d: Desk) {
                 BigButton(
                     if (doubt != null) w.fixYellow else w.makeBill,
                     { if (doubt != null) ask(d, doubt) else { d.scanning = false; d.message = null; d.page = Page.Pay } },
-                    Modifier.widthIn(max = 200.dp), enabled = doubt != null || d.total > 0, fill = Night,
+                    Modifier.widthIn(max = 200.dp), enabled = doubt != null || (d.total > 0 && d.mic != Mic.LISTENING && d.mic != Mic.WRITING), fill = Night,
                 )
             }
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -84,7 +81,7 @@ fun SlipPage(d: Desk) {
 }
 
 /** Opens the way to answer a yellow row. */
-private fun ask(d: Desk, l: Line) { d.sheet = if (l.options.isEmpty()) Sheet.Row(l) else Sheet.Find(Finding.ForRow(l)) }
+private fun ask(d: Desk, l: Line) { d.keepRows(); d.sheet = if (l.options.isEmpty()) Sheet.Row(l) else Sheet.Find(Finding.ForRow(l)) }
 
 /** Quantity left of the margin line, item, then amount, as on a hand-written list. */
 @Composable
@@ -175,41 +172,27 @@ private fun PenStroke(modifier: Modifier) {
     }
 }
 
-/** Hold to speak and let go, or tap to start and tap again to stop. */
+/** Tap to start, say the whole list, tap again when done. A finger slipping off does not matter. */
 @Composable
 private fun SpeakButton(d: Desk, modifier: Modifier) {
     val w = LocalWords.current
     val buzz = LocalHapticFeedback.current
-    var held by remember { mutableStateOf(false) }
     val start = withPermission(d, Manifest.permission.RECORD_AUDIO, w.micDenied) { d.startListening(); if (d.mic == Mic.LISTENING) buzz.performHapticFeedback(HapticFeedbackType.LongPress) }
-    val begin by rememberUpdatedState(start)
     val on = d.mic == Mic.LISTENING
     val usable = d.mic != Mic.OPENING && d.mic != Mic.BROKEN
+    val view = LocalView.current
+    DisposableEffect(on) { view.keepScreenOn = on; onDispose { view.keepScreenOn = false } }
+    LifecycleEventEffect(Lifecycle.Event.ON_STOP) { d.stopListening() } // Android gives a hidden app no sound
     DisposableEffect(Unit) { onDispose { d.stopListening() } }
     Column(modifier) {
         Row(
             Modifier.fillMaxWidth().height(68.dp).clip(Corner).background(if (on) InkPressed else if (usable) Ink else Pencil)
-                .semantics(mergeDescendants = true) { role = Role.Button; onClick { if (d.mic == Mic.LISTENING) d.stopListening() else begin(); true } }
-                .pointerInput(usable) {
-                    if (usable) awaitEachGesture {
-                        awaitFirstDown()
-                        val t0 = System.currentTimeMillis()
-                        if (d.mic == Mic.LISTENING) { waitForUpOrCancellation(); d.stopListening(); return@awaitEachGesture }
-                        held = true
-                        begin()
-                        // Sliding off the button also ends the sentence.
-                        val up = waitForUpOrCancellation()
-                        held = false
-                        if (up == null || System.currentTimeMillis() - t0 >= TAP_MS) d.stopListening()
-                    }
-                },
+                .clickable(enabled = usable, role = Role.Button) { if (on) { d.stopListening(); buzz.performHapticFeedback(HapticFeedbackType.LongPress) } else start() },
             Arrangement.spacedBy(10.dp, Alignment.CenterHorizontally), Alignment.CenterVertically,
         ) {
-            Icon(Icons.mic, null, Paper, Modifier.size(30.dp))
-            Text(when { on && !held -> w.tapWhenDone; on -> w.listening; d.mic == Mic.OPENING -> w.gettingReady; else -> w.speak }, size = 23.sp, color = Paper, weight = FontWeight.Bold)
+            if (on) Box(Modifier.size(20.dp).clip(RoundedCornerShape(3.dp)).background(Paper)) else Icon(Icons.mic, null, Paper, Modifier.size(30.dp))
+            Text(when { on -> w.tapWhenDone; d.mic == Mic.OPENING -> w.gettingReady; else -> w.speak }, size = 23.sp, color = Paper, weight = FontWeight.Bold)
         }
         if (d.mic == Mic.BROKEN) Text(w.noEars, Modifier.padding(top = 6.dp), 16.sp, weight = FontWeight.SemiBold)
     }
 }
-
-private const val TAP_MS = 350

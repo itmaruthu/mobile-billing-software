@@ -17,18 +17,34 @@ class SpeakTest {
     @get:Rule val ui = createAndroidComposeRule<MainActivity>()
     private val desk get() = ViewModelProvider(ui.activity)[Desk::class.java]
 
-    /** Robolectric's microphone gives silence at once, so only the button and the hand-over are tested here. */
-    @Test fun `holding the button writes one row`() {
+    /** The microphone gives silence; the words come from TestApp. */
+    @Test fun `one tap listens to the whole list`() {
         val app = ui.activity.application as TestApp
         shadowOf(app).grantPermissions(android.Manifest.permission.RECORD_AUDIO)
         ui.runOnUiThread { desk.settings.shopName = "x"; desk.signedIn("9876543210") }
-        ui.waitUntil(5000) { desk.items?.isNotEmpty() == true && desk.mic == Mic.READY }
-        repeat(2) { n ->
-            ui.onNodeWithText(desk.words.speak).performTouchInput { down(center) }
-            Thread.sleep(400)
-            ui.onNode(hasClickAction() and (hasText(desk.words.listening) or hasText(desk.words.speak))).performTouchInput { up() }
-            ui.waitUntil(5000) { app.heard == n + 1 && desk.mic == Mic.READY && desk.slip.lines.isNotEmpty() }
-        }
-        assertEquals(listOf(4000L), desk.slip.lines.map { it.qty })
+        ui.waitUntil(10_000) { desk.items?.isNotEmpty() == true && desk.mic == Mic.READY }
+        val w = desk.words
+        fun rows() = desk.slip.lines.map { desk.item(it.itemId!!)!!.en to it.qty }
+        fun hear(t: String) = app.speech.add(t)
+        fun until(vararg what: Pair<String, Long>) = ui.waitUntil(5000) { rows() == what.toList() }
+
+        ui.onNodeWithText(w.speak).performClick()
+        ui.waitUntil(5000) { desk.mic == Mic.LISTENING }
+        hear("சர்க்கரை"); until("Sugar" to 1000L)
+        hear("ரெண்டு கிலோ"); until("Sugar" to 2000L)                       // the amount came after a pause
+        hear("துவரம் பருப்பு அரை கிலோ"); ui.waitUntil(5000) { desk.slip.lines.size == 2 }
+        assertEquals(Mic.LISTENING, desk.mic)
+
+        ui.runOnUiThread { desk.change(desk.slip.lines[0].copy(qty = 5000)) } // a change by hand stays
+        hear("முட்டை பத்து"); ui.waitUntil(5000) { desk.slip.lines.size == 3 }
+        assertEquals(5000, desk.slip.lines[0].qty)
+        assertEquals(Mic.LISTENING, desk.mic)
+        ui.onNodeWithText(w.tapWhenDone).performClick()
+        ui.waitUntil(5000) { desk.mic == Mic.READY }
+
+        ui.onNodeWithText(w.speak).performClick()
+        hear("கடுகு 100 கிராம்பு. அவ்வளவுதான்."); ui.waitUntil(5000) { desk.mic == Mic.READY && desk.slip.lines.size == 4 } // "that is all"
+        assertEquals("Mustard" to 100_000L, rows().last())
+        ui.runOnUiThread { desk.undo(desk.message!!.undo!!) }; assertEquals(3, desk.slip.lines.size)
     }
 }

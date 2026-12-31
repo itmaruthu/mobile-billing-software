@@ -38,3 +38,8 @@ The first build downloads the 38 MB Tamil model and checks it. The app tests sav
 - No price spoken: the saved price is used. A spoken price is for that bill only, unless the item had none.
 - Bills are never edited, only cancelled; numbers have no gaps.
 - Money is whole paise, quantities are thousandths.
+
+## Item names
+
+- `core/src/main/resources/starter-items.txt`: 650 names a shop starts with, used for speech and search. Add new ones **at the end only**: an update gives existing shops the rows after the last one they had.
+- `core/src/main/resources/products.tsv`: about 32,000 packets with barcodes, from Open Food Facts and its sister projects (Open Database License, credited in the app). Rebuild with `tools/products.py`. Used for scanning and typed search, not for speech. Volunteers typed the names, so the owner always checks one before it is saved. It has no prices.

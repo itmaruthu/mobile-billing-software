@@ -7,13 +7,14 @@ class OrderTest {
     private val byId = items.associateBy { it.id }
     private val parser = OrderParser(ItemFinder(items))
 
-    private fun read(s: String) = parser.parse(s).joinToString("|") { h ->
+    private fun read(s: String) = parser.parse(s, typed).joinToString("|") { h ->
         listOfNotNull(
             h.itemId?.let { byId.getValue(it).en } ?: if (h.options.isNotEmpty()) "${h.said}?" else "\"${h.said}\"",
             h.qty?.let { quantity(it) + (h.unit?.name ?: "") }, h.worth?.let { "worth " + rupees(it) },
             h.price?.let { "@" + rupees(it) + if (h.priceIsForOne) " each" else "" }, if (h.remove) "remove" else null,
         ).joinToString(" ")
     }
+    private var typed = false
     private fun check(vararg t: Pair<String, String>) = assertEquals(
         t.joinToString("\n") { "${it.first} => ${it.second}" }, t.joinToString("\n") { "${it.first} => ${read(it.first)}" })
 
@@ -76,5 +77,57 @@ class OrderTest {
     @Test fun `removal and noise`() {
         check("சர்க்கரை வேண்டாம்" to "Sugar remove")
         for (s in listOf("", "...", "ரெண்டு கிலோ", "ரூபாய்", "வேண்டாம்", "₹", "9999999999")) parser.parse(s)
+    }
+
+    @Test fun `grams heard as cloves`() = check(
+        "சீரகம் 100 கிராம்பு" to "Cumin 100G",
+        "சீரகம் நூறு கிராம்பு மிளகு ஐம்பது கிராம்பு" to "Cumin 100G|Pepper 50G",
+        "இருநூறு கிராம்பு கடுகு" to "Mustard 200G",
+        "கிராம்பு 50 கிராம்" to "Clove 50G",
+        "50 கிராம் கிராம்பு" to "Clove 50G",
+        "50 கிராம்பு" to "Clove 50G",
+        "முட்டை 10 கிராம்பு 50 கிராம்" to "Egg 10|Clove 50G",
+        "சீரகம் 100 கிராமு" to "Cumin 100G",
+    )
+
+    @Test fun `a long list with pauses`() {
+        check(
+            "சர்க்கரை\nரெண்டு கிலோ.\nதுவரம் பருப்பு அரை கிலோ\nமுட்டை பத்து. அவ்வளவுதான்." to "Sugar 2KG|Toor dal ½KG|Egg 10",
+            "ரெண்டு கிலோ\nசர்க்கரை\nஅரை கிலோ உளுந்து" to "Sugar 2KG|Urad dal ½KG",
+            "ஒரு கிலோ\nசர்க்கரை ரெண்டு கிலோ\nஉளுந்து அரை கிலோ" to "Sugar 2KG|Urad dal ½KG", // a stray amount does not shift the list
+        )
+        assertTrue(saysDone("முட்டை பத்து அவ்வளவு தான்.") && saysDone("அவ்ளோதான்") && !saysDone("முட்டை பத்து"))
+    }
+
+    @Test fun `typed in English letters`() {
+        assertNull(parser.parse("ulundhu 1 kg").single().itemId) // spoken: a mishearing, so ask
+        typed = true
+        check(
+            "sakkarai rendu kilo thuvaram paruppu arai kilo" to "Sugar 2KG|Toor dal ½KG",
+            "muttai pathu" to "Egg 10",
+            "ulundhu 1 kg" to "Urad dal 1KG",
+            "kadugu nooru gram" to "Mustard 100G",
+        )
+        assertTrue(parser.parse("ennai oru litre", typed).single().options.size > 1)
+        for ((q, en) in listOf("sakkarai" to "Sugar", "sarkarai" to "Sugar", "chakkarai" to "Sugar", "thuvaram" to "Toor dal", "tuvaram paruppu" to "Toor dal",
+            "ulundu" to "Urad dal", "vengayam" to "Onion", "milagai thool" to "Chilli powder", "manjal thool" to "Turmeric powder", "muttai" to "Egg", "paal" to "Milk",
+            "uppu" to "Salt", "puli" to "Tamarind", "kadugu" to "Mustard", "seeragam" to "Cumin", "jeeragam" to "Cumin", "nallennai" to "Gingelly oil", "vellam" to "Jaggery",
+            "thakkali" to "Tomato", "urulai" to "Potato", "poondu" to "Garlic", "inji" to "Ginger", "elakkai" to "Cardamom", "krambu" to "Clove", "kothamalli" to "Coriander seed"))
+            assertTrue(search(items, q).take(3).any { it.en.startsWith(en) }, "$q: " + search(items, q).take(5).map { it.en })
+    }
+
+    @Test fun `what to listen for`() {
+        val e = com.vaaikanakku.speech.SpeechToText.expected(items)
+        assertEquals(60, e.size); assertTrue("கிராம்பு" !in e && "கிராம்" in e && "சர்க்கரை" in e)
+    }
+
+    @Test fun `packets by barcode and name`() {
+        val c = Catalogue.open()
+        assertTrue(c.size > 30_000)
+        assertEquals("Britannia Bourbon 50g", c.byBarcode("8901063139329")?.name)
+        assertEquals(c.byBarcode("0716270001660"), c.byBarcode("716270001660"))
+        assertNull(c.byBarcode("8900000000000"))
+        for (q in listOf("aachi sambar", "maggi", "horlicks", "ஹார்லிக்ஸ்", "மேகி", "surf excel", "colgate")) assertTrue(c.search(q, search(items, q)).isNotEmpty(), q)
+        assertTrue(c.search("ab").isEmpty())
     }
 }

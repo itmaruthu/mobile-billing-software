@@ -23,13 +23,25 @@ class Shop(private val db: ShopDb) {
     fun account(customer: Long) = dao.account(customer)
     suspend fun bill(no: Long) = dao.bill(no)
 
-    /** Fills an empty shop with common names. */
-    suspend fun stockNames() = db.withTransaction {
+    /**
+     * Fills an empty shop with common names. After an app update, adds only the names that came with it.
+     * [had]: how many starter items were offered before. Returns how many are now.
+     */
+    suspend fun stockNames(had: Int): Int = db.withTransaction {
+        val s = starterItems()
         if (dao.itemCount() == 0) {
-            val s = starterItems()
             dao.addItems(s.map { ItemRow(it.id, it.ta, it.en, it.base, null) })
             dao.addNames(s.flatMap { i -> i.aliases.map { AliasRow(i.id, it) } })
+        } else {
+            // An early test version did not count them. It had 218.
+            val known = dao.allNames().mapTo(HashSet(), ::fold)
+            for (i in s.drop(if (had == 0) 218 else had)) {
+                if (fold(i.ta) in known || fold(i.en) in known) continue // the owner added it already
+                val id = dao.addItem(ItemRow(ta = i.ta, en = i.en, base = i.base, price = null))
+                dao.addNames(i.aliases.filter { fold(it) !in known }.map { AliasRow(id, it) })
+            }
         }
+        s.size
     }
 
     suspend fun setPrice(item: Long, price: Long) = dao.setPrice(item, price)
@@ -86,6 +98,9 @@ class Settings(c: Context) {
     var upiId by text("upi")
     var printer by text("printer")
     var language by text("language")
+    var starterItems: Int
+        get() = p.getInt("starter", 0)
+        set(n) = p.edit { putInt("starter", n) }
 
     fun saveSlip(slip: Slip, customer: Long?) = p.edit {
         val rows = JSONArray(slip.lines.map { l ->

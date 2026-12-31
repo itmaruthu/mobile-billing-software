@@ -44,7 +44,7 @@ The published figure is 25%, so the quiet result agrees with it.
 
 | Finding | What we do about it |
 |---|---|
-| Matching to a known list is the biggest gain, and noise is the biggest loss | Every shop has an item list. Speak close to the phone while pressing the button; no always-on listening |
+| Matching to a known list is the biggest gain, and noise is the biggest loss | Every shop has an item list. Speak close to the phone; it listens only between two taps |
 | Live word-by-word mode cost **7 to 13 times more CPU** than transcribing a finished clip (0.6 to 1.1 s of work per second of speech, against 0.08) | Transcribe on release: about 0.5 s for a 6 s clip on the test CPU. Turn on live words only on phones that can keep up |
 | Numbers come out inconsistently: "நூறு" or "100", "ஏழு" or "7". It once wrote **4,000 for 400** | Parse both forms, and mark an unusual quantity or amount for a check |
 | English brand names often come out in English letters | Store every item under Tamil, English and shop names |
@@ -57,7 +57,7 @@ One website lists TinyASR as GPL. The project's own licence file says Apache 2.0
 
 ## 3. From speech to a bill line
 
-1. **Hold to speak.** Release ends the clip. No wake word.
+1. **Tap, say the whole list, tap again.** Rows appear after each short pause. "அவ்வளவுதான்" also ends it. No wake word. (Was hold to speak; the first shop test showed that it cut lists short.)
 2. **TinyASR** turns it into text, on the phone, offline.
 3. **Order grammar** splits the text into item, quantity, unit and price.
 4. **Item matching** compares each name with the shop's list, treating sounds that get confused (ல/ள/ழ, ன/ண/ந, ர/ற) as equal.
@@ -160,7 +160,7 @@ The weeks are a planning guess for a small human team, to be redone after step 1
 
 | Risk | Answer |
 |---|---|
-| Shop noise ruins recognition | Hold-to-speak close to the mouth; measure in step 1 first |
+| Shop noise ruins recognition | Speak close to the mouth; measure in step 1 first |
 | A wrong price or quantity goes unnoticed | Yellow checks, amounts outside the shop's usual range flagged, undo on every entry |
 | Dialects differ (Madurai, Kongu, Chennai, Nellai) | Record in at least two regions; learn from each correction |
 | Owner will not speak aloud when customers are near | Typing and tapping are always one touch away |

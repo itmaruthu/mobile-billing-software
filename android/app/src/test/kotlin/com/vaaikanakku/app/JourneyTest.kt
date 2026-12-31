@@ -18,9 +18,23 @@ import java.io.File
 import kotlin.test.assertEquals
 
 class TestApp : App() {
-    var heard = 0
+    /** What the engine will hear next, one entry for each stretch of speech. */
+    val speech = java.util.concurrent.ConcurrentLinkedQueue<String>()
+    /** Silence at the pace of a real microphone. */
+    override fun recorder() = object : com.vaaikanakku.app.speech.Recorder() {
+        private var worker: Thread? = null
+        override fun start(onSound: (FloatArray) -> Unit): Boolean {
+            worker = kotlin.concurrent.thread { try { while (true) { onSound(FloatArray(1600)); Thread.sleep(20) } } catch (_: InterruptedException) {} }
+            return true
+        }
+        override fun stop() { worker?.interrupt(); worker?.join() }
+    }
     override suspend fun ears() = object : SpeechToText {
-        override fun hear(pcm: FloatArray, expect: List<String>): String { heard++; return "சர்க்கரை ரெண்டு கிலோ" }
+        override fun listen(expect: List<String>) = object : SpeechToText.Listening {
+            override fun feed(pcm: FloatArray) = speech.poll().orEmpty()
+            override fun finish() = ""
+            override fun close() {}
+        }
         override fun close() {}
     }
 }
@@ -98,6 +112,15 @@ class JourneyTest {
         tap(w.prices); picture("18-prices")
         ui.onAllNodes(hasText("சர்க்கரை") and hasClickAction()).onFirst().performClick(); picture("19-item"); ui.runOnUiThread { desk.back(); desk.back(); desk.back() }
         ui.runOnUiThread { desk.sheet = Sheet.Find(Finding.ForBarcode("8901234")) }; picture("20-new-barcode"); ui.runOnUiThread { desk.back() }
+
+        // a packet the app knows by its barcode: the name is there, the owner gives the price once
+        ui.waitUntil(20_000) { desk.catalogue != null }
+        ui.runOnUiThread { desk.scanned("8901063139329") }; see(w.haveIt); picture("22-known-packet")
+        type("விலை / ஒன்று", "10"); tap(w.save); ui.waitUntil(5000) { total() == 10L }
+        ui.runOnUiThread { desk.scanned("8901063139329") }; ui.waitUntil(5000) { total() == 20L }
+        // Tamil in English letters
+        ui.onNodeWithContentDescription(w.typeItem).performClick(); type(w.find, "sakkarai"); see("சர்க்கரை"); picture("23-tanglish")
+        type(w.find, "maggi"); see(w.packets); picture("24-packets"); ui.runOnUiThread { desk.back() }
         ui.runOnUiThread { desk.sheet = Sheet.Licences }; see("TinyASR by dkaraush"); ui.runOnUiThread { desk.back() }
         ui.runOnUiThread { desk.switchLanguage() }; say("சர்க்கரை ரெண்டு கிலோ மஞ்சள் தூள் நூறு கிராம்"); see("Sugar"); picture("21-english")
     }

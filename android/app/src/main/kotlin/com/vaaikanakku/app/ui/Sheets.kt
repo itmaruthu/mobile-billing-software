@@ -15,7 +15,10 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.vaaikanakku.app.*
 import com.vaaikanakku.core.*
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 private val QUICK = mapOf(
     Base.KG to listOf(100 to Unit_.G, 250 to Unit_.G, 500 to Unit_.G, 1 to Unit_.KG, 2 to Unit_.KG, 5 to Unit_.KG, 10 to Unit_.KG, 25 to Unit_.KG),
@@ -85,12 +88,21 @@ fun FindSheet(d: Desk, why: Finding) {
     val all = d.items.orEmpty().values
     val likely = (why as? Finding.ForRow)?.line?.options.orEmpty().mapNotNull(d::item)
     val hits = remember(q, d.items) { if (q.isBlank()) (likely + search(all, q)).distinctBy { it.id } else search(all, q) }
+    val cat = d.catalogue
+    // thirty thousand names: off the screen's thread, and only the last thing typed
+    val packets by produceState(emptyList<Catalogue.Product>(), q, cat) {
+        value = if (cat == null || q.isBlank() || why is Finding.ForBarcode) emptyList() else { delay(120); withContext(Dispatchers.Default) { cat.search(q, hits) } }
+    }
     Column(Modifier.fillMaxHeight()) {
         Text(when (why) { Finding.ToAdd -> w.typeItem; is Finding.ForRow -> w.whichItem; is Finding.ForBarcode -> w.newBarcode }, Modifier.padding(bottom = 10.dp), 22.sp, weight = FontWeight.Bold)
         // "sugar 2 kg" typed whole goes the same way as speech
         Field(q, { q = it }, w.find, showLabel = false, onDone = { if (why == Finding.ToAdd && q.isNotBlank()) scope.launch { if (d.write(q)) d.sheet = null } })
         LazyColumn(Modifier.weight(1f).padding(top = 6.dp)) {
             items(hits, { it.id }) { i -> ItemRow(d, i) { d.found(why, i) } }
+            if (packets.isNotEmpty()) item { Text(w.packets, Modifier.padding(top = 18.dp, bottom = 4.dp), 17.sp, Pencil, FontWeight.SemiBold) }
+            items(packets, { it.code }) { p ->
+                Text(p.name, Modifier.fillMaxWidth().ruleBelow().clickable(role = Role.Button) { d.sheet = Sheet.NewItem(p.name, why, p.code) }.heightIn(min = 56.dp).wrapContentHeight().padding(vertical = 8.dp), 18.sp)
+            }
             if (q.isNotBlank()) item { TextLink(w.addNamed(q.trim()), { d.sheet = Sheet.NewItem(q.trim(), why) }, Modifier.padding(vertical = 6.dp)) }
         }
     }
@@ -116,7 +128,7 @@ fun TwoSides(left: String, small: String?, right: String?, none: String = "", on
 }
 
 @Composable
-private fun ItemForm(title: String, startName: String, startBase: Base, startPrice: Long?, extra: @Composable () -> Unit = {}, onSave: (String, Base, Long?) -> Unit) {
+private fun ItemForm(title: String, startName: String, startBase: Base, startPrice: Long?, extra: @Composable () -> Unit = {}, hint: @Composable () -> Unit = {}, onSave: (String, Base, Long?) -> Unit) {
     val w = LocalWords.current
     var name by remember { mutableStateOf(startName) }
     var base by remember { mutableStateOf(startBase) }
@@ -128,6 +140,7 @@ private fun ItemForm(title: String, startName: String, startBase: Base, startPri
     }
     Column(Modifier.verticalScroll(rememberScrollState()), Arrangement.spacedBy(14.dp)) {
         Text(title, size = 22.sp, weight = FontWeight.Bold)
+        hint()
         Field(name, { name = it.take(60) }, w.name)
         Column(verticalArrangement = Arrangement.spacedBy(4.dp)) { Text(w.soldBy, size = 17.sp); ChipRow(Base.entries, base, w::base) { base = it } }
         Field(price, { price = it.take(9); error = null }, w.priceFor(base), before = "₹", keyboard = KeyboardType.Decimal, onDone = ::save)
@@ -139,7 +152,13 @@ private fun ItemForm(title: String, startName: String, startBase: Base, startPri
 @Composable
 fun NewItemSheet(d: Desk, s: Sheet.NewItem) {
     val row = (s.why as? Finding.ForRow)?.line
-    ItemForm(LocalWords.current.addNew, s.name, row?.unit?.base ?: Base.PC, null) { n, b, p -> d.newItem(n, b, p, s.why) }
+    val w = LocalWords.current
+    ItemForm(w.addNew, s.name, row?.unit?.base ?: Base.PC, null, hint = {
+        if (s.why is Finding.ForBarcode && s.code != null) {
+            Text(w.checkPacket, size = 17.sp)
+            TextLink(w.haveIt, { d.sheet = Sheet.Find(s.why) })
+        }
+    }) { n, b, p -> d.newItem(n, b, p, s.why, s.code) }
 }
 
 @Composable

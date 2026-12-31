@@ -32,15 +32,25 @@ fun search(items: Collection<Item>, text: String, limit: Int = 40): List<Item> {
     val q = fold(text)
     val bySale = items.sortedWith(compareByDescending<Item> { it.sold }.thenBy { it.id })
     if (q.isEmpty()) return bySale.take(limit)
+    val qs = sound(text)
     fun rank(i: Item): Int {
-        val names = (listOf(i.ta, i.en) + i.aliases).map(::fold)
+        val raw = listOf(i.ta, i.en) + i.aliases
+        val names = raw.map(::fold)
+        val sounds = if (qs.length > 1) raw.map(::sound) else emptyList()
         return when {
             names.any { it == q } -> 0
             names.any { it.startsWith(q) } -> 1
             names.any { q in it } -> 2
-            q.length > 3 && names.any { distance(it, q) < .34 } -> 3
+            sounds.any { it == qs } -> 3                                 // "sakkarai", "thuvaram paruppu"
+            sounds.any { it.startsWith(qs) } -> 4
+            sounds.any { " $qs" in it } -> 5
+            q.length > 3 && names.any { distance(it, q) < .34 } -> 6
+            qs.length > 3 && sounds.any { distance(it, qs) < .34 || distance(it.take(qs.length), qs) < .26 } -> 7
+            qs.length > 3 && sounds.any { qs in it } -> 8
             else -> 9
         }
     }
-    return bySale.map { it to rank(it) }.filter { it.second < 9 }.sortedBy { it.second }.map { it.first }.take(limit)
+    val hits = bySale.map { it to rank(it) }.filter { it.second < 9 }.sortedBy { it.second }
+    // guesses only when nothing fits, so that they do not push good answers off the screen
+    return (hits.filter { it.second < 6 }.ifEmpty { hits }).map { it.first }.take(limit)
 }
