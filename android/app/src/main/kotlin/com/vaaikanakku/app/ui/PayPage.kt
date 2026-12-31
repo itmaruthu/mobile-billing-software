@@ -62,9 +62,7 @@ private fun ColumnScope.Cash(d: Desk, total: Long, received: String, onReceived:
     Column(Modifier.weight(1f).verticalScroll(rememberScrollState()), Arrangement.spacedBy(12.dp)) {
         Side(w.total, rupees(total), 28.sp)
         Field(received, { onReceived(it.take(9)) }, w.received, before = "₹", size = 32.sp, keyboard = KeyboardType.Decimal)
-        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp), maxItemsInEachRow = 3) {
-            for (q in quickCash(total)) Chip(rupees(q), q == got, { onReceived(plainRupees(q)) }, Modifier.weight(1f))
-        }
+        // Right under the box, so that the keyboard never covers the change.
         when {
             received.isBlank() -> Text(w.enterReceived, size = 18.sp, color = Pencil)
             got == null -> Note(w.badNumberField)
@@ -77,6 +75,9 @@ private fun ColumnScope.Cash(d: Desk, total: Long, received: String, onReceived:
                     for (k in listOf(PayKind.UPI, PayKind.CARD, PayKind.CREDIT)) LineButton(w.pay(k), { rest(k) }, Modifier.weight(1f).heightIn(min = 64.dp), color = if (k == PayKind.CREDIT) Night else Ink)
                 }
             }
+        }
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp), maxItemsInEachRow = 3) {
+            for (q in quickCash(total)) Chip(rupees(q), q == got, { onReceived(plainRupees(q)) }, Modifier.weight(1f))
         }
     }
     if (got == null || got >= total) BigButton(w.makeBill, { d.finish(got, null) }, Modifier.fillMaxWidth().padding(top = 12.dp), enabled = got != null && !d.saving)

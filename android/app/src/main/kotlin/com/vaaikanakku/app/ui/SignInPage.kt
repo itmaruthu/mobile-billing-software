@@ -66,7 +66,7 @@ fun SignInPage(d: Desk) {
                 Text(w.enterOtp, size = 23.sp, weight = FontWeight.Bold)
                 Text(w.sentTo("+91 $mobile"), Modifier.padding(bottom = 12.dp), 17.sp, Pencil)
                 Field(code, { v -> code = v.filter(Char::isDigit).take(6); error = null; if (code.length == 6) check(code) }, w.enterOtp,
-                    size = 32.sp, keyboard = KeyboardType.Number, align = TextAlign.Center, showLabel = false, hint = false)
+                    size = 32.sp, keyboard = KeyboardType.Number, align = TextAlign.Center, showLabel = false, hint = false, focus = true)
                 Spacer(Modifier.height(10.dp)); Note(error); Spacer(Modifier.height(10.dp))
                 BigButton(w.signIn, { check(code) }, Modifier.fillMaxWidth(), enabled = code.length == 6 && !busy)
                 Row(Modifier.fillMaxWidth().padding(top = 6.dp), Arrangement.SpaceBetween) {

@@ -12,6 +12,7 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.*
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.PathParser
@@ -110,11 +111,13 @@ fun Note(text: String?) { if (text != null) Text(text, Modifier.fillMaxWidth().b
 @Composable
 fun Field(
     value: String, onChange: (String) -> Unit, label: String, modifier: Modifier = Modifier, before: String? = null, size: TextUnit = 21.sp,
-    keyboard: KeyboardType = KeyboardType.Text, align: TextAlign = TextAlign.Start, showLabel: Boolean = true, hint: Boolean = !showLabel, onDone: (() -> Unit)? = null,
+    keyboard: KeyboardType = KeyboardType.Text, align: TextAlign = TextAlign.Start, showLabel: Boolean = true, hint: Boolean = !showLabel, focus: Boolean = false, onDone: (() -> Unit)? = null,
 ) = Column(modifier) {
+    val focusOn = remember { androidx.compose.ui.focus.FocusRequester() }
+    if (focus) LaunchedEffect(Unit) { focusOn.requestFocus() }
     if (showLabel) Text(label, Modifier.padding(bottom = 4.dp), 17.sp)
     BasicTextField(
-        value, onChange, Modifier.fillMaxWidth().semantics { contentDescription = label }, singleLine = true,
+        value, onChange, Modifier.fillMaxWidth().focusRequester(focusOn).semantics { contentDescription = label }, singleLine = true,
         textStyle = TextStyle(color = Night, fontSize = size, fontWeight = FontWeight.SemiBold, fontFamily = Anek, textAlign = align),
         keyboardOptions = KeyboardOptions(keyboardType = keyboard, imeAction = androidx.compose.ui.text.input.ImeAction.Done), keyboardActions = KeyboardActions(onAny = { if (onDone != null) onDone() else defaultKeyboardAction(androidx.compose.ui.text.input.ImeAction.Done) }),
         cursorBrush = SolidColor(Ink),

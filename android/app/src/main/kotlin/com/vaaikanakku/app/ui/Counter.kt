@@ -25,6 +25,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.content.ContextCompat
+import androidx.core.view.WindowCompat
 import com.vaaikanakku.app.Desk
 import com.vaaikanakku.app.Page
 import com.vaaikanakku.app.Sheet
@@ -35,6 +36,10 @@ fun Counter(d: Desk) = CompositionLocalProvider(LocalWords provides d.words) {
     val page = d.page
     BackHandler(d.sheet != null || d.scanning || !(page is Page.Slip || page is Page.SignIn || (page is Page.ShopDetails && page.first))) { d.back() }
     LaunchedEffect(d.message) { if (d.message != null) { delay(6000); d.message = null } }
+    val window = (LocalContext.current as? android.app.Activity)?.window
+    LaunchedEffect(page is Page.SignIn) {
+        window?.let { WindowCompat.getInsetsController(it, it.decorView) }?.run { isAppearanceLightStatusBars = page !is Page.SignIn; isAppearanceLightNavigationBars = page !is Page.SignIn }
+    }
     Box(Modifier.fillMaxSize().background(if (page is Page.SignIn) Ink else Paper).safeDrawingPadding()) {
         when (page) {
             Page.SignIn -> SignInPage(d)
