@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Vaaikanakku billing prototype</title>
-<meta name="claude:search" content="Clickable phone prototype of a Tamil voice billing app for grocery, supermarket and wholesale shops. Press the mic to write a spoken order onto a ruled slip, scan items, take payment, note credit and preview a thermal receipt. White ruled paper and blue ink on a ledger-red ground. A mobile POS, kirana billing or khata app mock-up.">
+<meta name="claude:search" content="Clickable phone prototype of a Tamil voice billing app for grocery, supermarket and wholesale shops. Press the mic to write a spoken order onto a ruled slip, scan items, take payment, note credit and preview a thermal receipt. Opens on a mobile number and OTP sign-in. White ruled paper and blue ink on a ledger-red ground. A mobile POS, kirana billing or khata app mock-up.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Tamil:wdth,wght@75..125,400..700&display=swap">
 <style>
 :root{--red:#b5202c;--ink:#1c3f94;--text:#15192b;--soft:#575d74;--rule:#c9d6ee;--paper:#fff;--mark:#ffe45c;--wash:#eef3fc}
@@ -33,14 +33,14 @@ h1{font-size:34px;line-height:1.1;margin:0;font-weight:650}
 .phone{position:relative;width:100%;max-width:400px;height:min(800px,calc(100svh - 24px));min-height:600px;background:var(--paper);color:var(--text);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
 .top{display:flex;align-items:center;gap:4px;padding:8px 8px 8px 14px;border-bottom:2px solid var(--ink)}
 .top .who{flex:1;text-align:start;min-height:48px;line-height:1.2;font-weight:650;font-size:19px;display:flex;flex-direction:column;justify-content:center}
-.who small{font-size:14px;font-weight:400;color:var(--soft)}
+.who small{font-size:15px;font-weight:400;color:var(--soft)}
 .ib{min-width:48px;height:48px;display:grid;place-items:center;border-radius:6px;font-weight:600;color:var(--ink)}
 /* the slip: quantity sits left of the red margin, as on a hand-written list */
 .slip{--row:58px;flex:1;overflow-y:auto;position:relative;background:linear-gradient(90deg,transparent 98px,#e0525e 98px,#e0525e 100px,transparent 100px),repeating-linear-gradient(var(--paper) 0 57px,var(--rule) 57px 58px);background-attachment:local;padding-bottom:76px}
 .ln{display:grid;grid-template-columns:100px 1fr auto;width:100%;min-height:58px;align-items:center;text-align:start;color:var(--ink);font-size:19px;line-height:1.2}
 .ln>*{padding:0 10px}.ln .q{font-weight:600;padding-inline:12px 4px;font-size:18px;font-stretch:85%}
 .ln .a{font-weight:600;font-variant-numeric:tabular-nums;padding-right:14px;color:var(--text)}
-.ln small{display:block;font-size:14px;color:var(--soft)}
+.ln small{display:block;font-size:15px;color:var(--soft)}
 .ln mark{background:var(--mark);color:var(--text);padding:3px 6px;border-radius:3px}
 .new{background:#eef3fccc}
 .ask{min-height:58px;padding:5px 10px 5px 108px;display:flex;flex-wrap:wrap;gap:6px}
@@ -72,6 +72,16 @@ h1{font-size:34px;line-height:1.1;margin:0;font-weight:650}
 .pack{flex:none;width:112px;background:#fff;color:#111;border-radius:4px;padding:8px;line-height:1.15;font-size:15px;text-align:center;min-height:104px;display:flex;flex-direction:column;justify-content:space-between}
 .bars{height:42px;background:repeating-linear-gradient(90deg,#111 0 2px,#fff 2px 4px,#111 4px 5px,#fff 5px 8px,#111 8px 11px,#fff 11px 13px)}
 .cam p{margin:0 0 8px;font-size:15px}
+/* sign in: the closed account book, with its name plate */
+.cover{flex:1;background:var(--ink);color:#fff;padding:8px 16px 16px;display:flex;flex-direction:column;overflow-y:auto}
+.cover>.ib{align-self:end;color:#fff}.cover h2{font-size:42px;line-height:1.15;margin:7vh 0 24px;font-weight:680}
+.plate{background:#fff;color:var(--text);border-radius:6px;padding:16px;box-shadow:0 0 0 4px var(--ink),0 0 0 6px #fff}
+.plate label{font-size:22px;font-weight:650;line-height:1.2}.plate p{margin:4px 0 12px;color:var(--soft);line-height:1.35}
+.plate .recv{font-size:27px;margin:0;gap:12px}.plate .recv input{letter-spacing:.02em}
+.digits{width:100%;height:68px;border:2px solid var(--ink);border-radius:6px;text-align:center;font-size:34px;font-weight:650;letter-spacing:.32em;padding-left:.32em}
+.plate .err{color:var(--red);min-height:24px;margin:6px 0 10px;font-weight:600}.plate .big{width:100%}
+.two{display:flex;justify-content:space-between;margin-top:6px;gap:12px}.two button{min-height:48px;color:var(--ink);font-weight:600}.two button:disabled{color:var(--soft);font-weight:400;cursor:default}
+.cover .demo{margin:22px 0 0}
 /* sheets and pages */
 .veil{position:absolute;inset:0;background:#15192b99;display:flex;align-items:flex-end}
 .sheet{background:#fff;width:100%;border-radius:14px 14px 0 0;padding:16px 14px 14px;max-height:88%;overflow-y:auto}
@@ -92,7 +102,7 @@ h1{font-size:34px;line-height:1.1;margin:0;font-weight:650}
 .r2{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}.r2 b{font-size:28px}.recv{display:flex;align-items:center;gap:8px;border:2px solid var(--ink);border-radius:6px;padding:0 14px;margin:6px 0 10px;font-size:32px;font-weight:650}.recv input{width:100%;height:64px;border:0;outline:0;background:none}.recv:focus-within{outline:3px solid #9db4ea}[hidden]{display:none!important}#rest p{margin:0 0 8px;font-weight:600}.rest{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.rest button{min-height:64px;border:2px solid var(--ink);border-radius:8px;color:var(--ink);font-size:20px;font-weight:650}.rest .due{border-color:var(--red);color:var(--red)}.big:disabled{background:#e3e6ee;color:#6a7086;cursor:default}
 .lst{list-style:none;margin:0;padding:0}
 .lst button,.lst div.r{display:flex;width:100%;min-height:58px;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--rule);text-align:start;line-height:1.2;font-size:18px}
-.lst small{display:block;color:var(--soft);font-size:14px}.lst b{font-variant-numeric:tabular-nums}.owe{color:var(--red)}
+.lst small{display:block;color:var(--soft);font-size:15px}.lst b{font-variant-numeric:tabular-nums}.owe{color:var(--red)}
 .paper{background:#fff;color:#000;border:1px solid #cfd3dd;width:290px;margin:0 auto 14px;padding:14px 12px;font-size:15px;line-height:1.35}
 .paper h4{margin:0;text-align:center;font-size:21px;line-height:1.2}.paper p{margin:0;text-align:center}
 .paper hr{border:0;border-top:1px dashed #000;margin:8px 0}.paper .r{display:flex;justify-content:space-between;gap:8px}.paper .t{font-size:24px;font-weight:700}
@@ -105,7 +115,7 @@ h1{font-size:34px;line-height:1.1;margin:0;font-weight:650}
 <main>
   <section class="about">
     <h1>வாய்க்கணக்கு</h1>
-    <p>Say the order, see it written on the slip, hand over the bill. Pick a shop, then press the blue button.</p>
+    <p>Say the order, see it written on the slip, hand over the bill. Sign in with any 10-digit number and the code 123456, or tap a line below to jump straight to the slip.</p>
     <div class="shops" id="shops"></div>
   </section>
   <section class="phone" id="app" aria-label="Phone prototype"></section>
@@ -113,7 +123,7 @@ h1{font-size:34px;line-height:1.1;margin:0;font-weight:650}
     <h2>Say something else</h2>
     <ul id="say"></ul>
     <form id="own"><input id="ownText" aria-label="Type what a shopkeeper would say" placeholder="சர்க்கரை ரெண்டு கிலோ"><button>Say it</button></form>
-    <p class="note">Speech is typed or picked here, not heard: this page has no microphone. The order parser is real. Names, prices and tax rates are samples.</p>
+    <p class="note">Speech is typed or picked here, not heard: this page has no microphone and sends no SMS. The order parser is real. Names, prices and tax rates are samples.</p>
   </section>
 </main>
 <script src="parser.js"></script>
@@ -121,7 +131,8 @@ h1{font-size:34px;line-height:1.1;margin:0;font-weight:650}
 {
 const $=s=>document.querySelector(s), esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const I={mic:'<svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>',scan:'<svg viewBox="0 0 24 24"><path d="M3 8V4h4M17 4h4v4M21 16v4h-4M7 20H3v-4M7 8v8M10.500 8v8M14 8v8M17 8v8"/></svg>',pen:'<svg viewBox="0 0 24 24"><path d="M4 20l1-5L16 4l4 4L9 19zM13 7l4 4"/></svg>',book:'<svg viewBox="0 0 24 24"><path d="M5 3h14v18H5zM9 3v18M12 8h4M12 12h4"/></svg>',back:'<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>',ok:'<svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>'};
-const W={ // shop Tamil, not dictionary Tamil
+const W={
+ num:['உங்க மொபைல் நம்பர்','Your mobile number'],numBad:['10 இலக்க மொபைல் நம்பரைச் சரி பாருங்க','Check the number: 10 digits, starting with 6, 7, 8 or 9'],send:['OTP அனுப்பு','Send OTP'],why:['உங்க கணக்கு இந்த நம்பரில் பத்திரமா இருக்கும்','Your account book is kept safe under this number'],code:['OTP போடுங்க','Enter the OTP'],sent:['அனுப்பிய நம்பர்','Sent to'],alter:['நம்பரை மாத்து','Change number'],again:['மறுபடி அனுப்பு','Send again'],wait:['மறுபடி அனுப்ப','Send again in'],codeBad:['OTP தப்பு. SMS-ஐப் பார்த்து மறுபடி போடுங்க','That OTP does not match. Check the SMS and try again'],enterIn:['உள்ளே போ','Sign in'],demo:['மாதிரி: SMS வராது. 123456 போடுங்க','Prototype: no SMS is sent. Use 123456'],out:['வெளியேறு','Sign out'], // shop Tamil, not dictionary Tamil
  walk:['கடை வாடிக்கையாளர்','Walk-in customer'],bill:['பில்','Bill'],order:['ஆர்டர்','Order'],speak:['பேசுங்க','Speak'],hear:['கேட்குது…','Listening…'],
  finish:['பில் போடு','Make bill'],pack:['எடுத்து வை','Pack order'],items:['பொருள்','items'],hint:['பேசுங்க, இங்கே எழுதிக்கிறேன்.<br>உதா: “சர்க்கரை ரெண்டு கிலோ”','Speak and I will write it here.<br>Try: “சர்க்கரை ரெண்டு கிலோ”'],
  added:['சேர்த்தாச்சு','added'],undo:['திருப்பு','Undo'],which:['எது?','Which one?'],price:['விலை?','Price?'],rate:['விலை','Price'],qty:['அளவு','Quantity'],del:['எடுத்துடு','Remove'],save:['சரி, மாத்து','Save'],
@@ -134,7 +145,8 @@ const SHOPS={
  super:{n:['சூப்பர் மார்க்கெட்','Supermarket'],name:'ஸ்ரீ சூப்பர் மார்க்கெட்',say:['துவரம் பருப்பு முக்கால் கிலோ வெல்லம் கால் கிலோ','இட்லி அரிசி ரெண்டரை கிலோ','சோப்பு ரெண்டு'],start:['colgate 1 ஹமாம் 3 பிஸ்கட் 4'],scan:1},
  whole:{n:['மொத்த வியாபாரம்','Wholesale'],name:'அன்னை டிரேடர்ஸ்',say:['சர்க்கரை மூணு மூட்டை துவரம் பருப்பு ஒரு மூட்டை','ஹமாம் ரெண்டு பெட்டி கோல்கேட் ஒரு பெட்டி','முட்டை ஒரு பெட்டி சன்ஃப்ளவர் எண்ணெய் நாலு பெட்டி'],start:['பொன்னி அரிசி அஞ்சு மூட்டை ரின் ரெண்டு பெட்டி'],cust:2}};
 const by=k=>CAT.find(c=>c.key===k);
-let S={shop:'grocery',lang:0,scr:'bill',lines:[],undo:null,say:0,no:48,sales:6240,cust:null,custs:[{n:'லட்சுமி அக்கா',e:'Lakshmi',d:640},{n:'செல்வம், டீக்கடை',e:'Selvam tea stall',d:1875},{n:'ராஜா ஸ்டோர்ஸ்',e:'Raja Stores',d:18400}],id:1};
+let S={shop:'grocery',lang:0,scr:'login',in:0,lines:[],undo:null,say:0,no:48,sales:6240,cust:null,custs:[{n:'லட்சுமி அக்கா',e:'Lakshmi',d:640},{n:'செல்வம், டீக்கடை',e:'Selvam tea stall',d:1875},{n:'ராஜா ஸ்டோர்ஸ்',e:'Raja Stores',d:18400}],id:1};
+let step1='',otp=0,left_=0,clock=null; // the number stays in memory only and is never sent
 let live=null,sheet=null,toast=null,tm=null;
 // Stands in for the app's price table: kept on this device, separately for each shop type.
 let DB={};try{DB=JSON.parse(localStorage.getItem('vk-prices'))||{}}catch{}
@@ -167,19 +179,22 @@ function put(text){
   S.undo=before;return [add,rem];
 }
 function speak(text){
-  if(live!==null)return; S.scr='bill';sheet=null;toast=null;
+  if(live!==null)return; S.in=1;S.scr='bill';sheet=null;toast=null;
   const w=text.split(' ');let i=0;live='';draw();
   const step=()=>{ if(i<w.length){live+=(i?' ':'')+w[i++];const e=$('#live');if(e)e.textContent=live;setTimeout(step,190)}
     else setTimeout(()=>{live=null;const [a,r]=put(text);say(a?`${a} ${t('items')} ${t('added')}`:r?t('removed'):text,1);draw()},260)};
   setTimeout(step,200);
 }
-const go=(shop)=>{S.shop=shop;S.lines=[];S.sales={grocery:6240,super:41870,whole:86300}[shop];S.say=0;S.scr='bill';S.cust=sh().cust??null;live=null;sheet=null;toast=null;sh().start.forEach(put);S.lines.forEach(l=>l.fresh=0);draw()};
+const go=(shop)=>{S.shop=shop;S.lines=[];S.sales={grocery:6240,super:41870,whole:86300}[shop];S.say=0;S.scr=S.in?'bill':'login';S.cust=sh().cust??null;live=null;sheet=null;toast=null;sh().start.forEach(put);S.lines.forEach(l=>l.fresh=0);draw()};
 /* views */
 const row=l=>`<button class="ln ${l.fresh?'new':''}" data-a="edit" data-id="${l.id}"><span class="q">${q(l)}</span><span>${l.ask?`<mark>${esc(l.said||nm(l))} ${t('which')}</mark>`:esc(nm(l))}${!l.ask&&S.shop==='whole'&&pk(l).pack[l.unit]?`<small>${pk(l).pack[l.unit]} ${l.unit==='bag'?U.kg[S.lang]:'pcs'} × ${money(pr(l))}</small>`:!l.ask&&!l.askp&&pr(l)!=null?`<small>${money(pr(l))} / ${U[pk(l).base][S.lang]||(S.lang?'piece':'ஒன்று')}${l.price!=null?`, ${t('said')}`:''}</small>`:''}</span><span class="a">${l.ask?'':l.askp?`<mark>${money(l.askp)}?</mark>`:pr(l)==null?`<mark>${t('price')}</mark>`:money(amt(l))}</span></button>`+
   (!l.ask&&l.askp?`<div class="ask"><button data-a="askp" data-id="${l.id}" data-k="all">${t('wholeP')} ${money(l.askp)}</button><button data-a="askp" data-id="${l.id}" data-k="each">${t('eachP')} ${money(l.askp)}</button></div>`:'')+
   (l.ask?`<div class="ask">${l.ask.map(k=>`<button data-a="pick" data-id="${l.id}" data-k="${k}">${l.said&&by(k).ta.includes(' ')?by(k)[S.lang?'en':'ta'].split(' ')[0]:by(k)[S.lang?'en':'ta']} ${money(saved({key:k}))}</button>`).join('')}</div>`:'');
 const top_=(a,b,back)=>`<header class="top">${back?`<button class="ib" data-a="${back}" aria-label="Back">${I.back}</button>`:''}<button class="who" data-a="${back||back===0?'':'cust'}"><span>${a}</span><small>${b}</small></button><button class="ib" data-a="lang">${S.lang?'தமிழ்':'EN'}</button><button class="ib" data-a="book" aria-label="${t('book')}">${I.book}</button></header>`;
 const V={
+ login(){const n=step1.replace(/(\d{5})(\d)/,'$1 $2');return `<div class="cover"><button class="ib" data-a="lang">${S.lang?'தமிழ்':'EN'}</button><h2>வாய்க்கணக்கு</h2>
+  <div class="plate">${otp?`<label for="otp">${t('code')}</label><p>${t('sent')} +91 ${n}</p><input id="otp" class="digits" inputmode="numeric" autocomplete="one-time-code" maxlength="6"><p class="err" id="err" role="alert"></p><button class="big" data-a="verify">${t('enterIn')}</button><div class="two"><button data-a="renum">${t('alter')}</button><button data-a="resend" id="again"></button></div>`
+  :`<label for="mob">${t('num')}</label><p>${t('why')}</p><div class="recv"><span>+91</span><input id="mob" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="11" value="${n}"></div><p class="err" id="err" role="alert"></p><button class="big" data-a="sendotp">${t('send')}</button>`}</div>${otp?`<p class="demo">${t('demo')}</p>`:''}</div>`},
  bill(){const c=S.custs[S.cust],whole=S.shop==='whole',n=S.lines.length;
   return top_(c?(S.lang?c.e:c.n):t('walk'),`${t(whole?'order':'bill')} ${S.no}${c&&c.d?`, ${t('old')} ${money(c.d)}`:''}`)+
   (sh().scan?`<div class="cam"><p>${t('point')}</p><div class="row">${['colgate','biscuit','hamam','salt','rin','sunflower'].map(k=>`<button class="pack" data-a="scan" data-k="${k}">${by(k)[S.lang?'en':'ta']}<span class="bars"></span></button>`).join('')}</div></div>`:'')+
@@ -195,7 +210,7 @@ const V={
   return top_(`${t('bill')} ${S.no}`,S.pays.map(p=>t(p[0])).join(' + '),0)+`<div class="page"><div class="paper"><h4>${sh().name}</h4><p>மதுரை</p>${S.shop!=='grocery'?'<p>GSTIN 33ABCDE1234F1Z5</p>':''}<hr><div class="r"><span>${t('bill')} ${S.no}</span><span>${new Date().toLocaleDateString('en-IN')}</span></div>${c?`<div>${S.lang?c.e:c.n}</div>`:''}<hr>
   ${L.map(l=>`<div>${esc(nm(l))}</div><div class="r"><span>${q(l)}</span><span>${money(amt(l))}</span></div>`).join('')}<hr>${S.shop!=='grocery'?`<div class="r"><span>CGST</span><span>${money(tax/2)}</span></div><div class="r"><span>SGST</span><span>${money(tax/2)}</span></div>`:''}<div class="r t"><span>${t('total')}</span><span>${money(T)}</span></div>${S.pays.map(([k,v])=>`<div class="r"><span>${t(k)}</span><span>${money(v)}</span></div>`).join('')}${S.recv>T?`<div class="r"><span>${S.lang?'Change':'மீதி'}</span><span>${money(S.recv-T)}</span></div>`:''}${S.owed?`<div class="r"><span>${t('old')}</span><span>${money(c.d-S.owed)}</span></div><div class="r"><span>${S.lang?'New balance':'இப்போ பாக்கி'}</span><b>${money(c.d)}</b></div>`:''}<hr><p>${t('thanks')}</p></div>
   <div class="act" style="margin-bottom:8px"><button class="big" style="background:#fff;color:var(--ink);border:2px solid var(--ink);font-size:18px" data-a="proto">${t('print')}</button><button class="big" style="background:#fff;color:var(--ink);border:2px solid var(--ink);font-size:18px" data-a="proto">${t('wa')}</button></div></div><footer class="foot"><div class="act"><button class="big" data-a="next">${t('next')}</button></div></footer>`},
- book(){return top_(t('book'),sh().name,'unbook')+`<div class="page"><p style="margin:0">${t('today')}</p><p class="amt">${money(S.sales)}</p><h3>${t('toget')} <span class="owe">${money(S.custs.reduce((a,c)=>a+c.d,0))}</span></h3><ul class="lst">${S.custs.map(c=>`<li><div class="r"><span>${S.lang?c.e:c.n}</span><b class="owe">${money(c.d)}</b></div></li>`).join('')}</ul></div>`}};
+ book(){return top_(t('book'),sh().name,'unbook')+`<div class="page"><p style="margin:0">${t('today')}</p><p class="amt">${money(S.sales)}</p><h3>${t('toget')} <span class="owe">${money(S.custs.reduce((a,c)=>a+c.d,0))}</span></h3><ul class="lst">${S.custs.map(c=>`<li><div class="r"><span>${S.lang?c.e:c.n}</span><b class="owe">${money(c.d)}</b></div></li>`).join('')}</ul>${S.me?`<div class="r2" style="margin-top:20px;align-items:center"><span>${S.me}</span><button class="ib" data-a="out">${t('out')}</button></div>`:''}</div>`}};
 const H={
  edit(l){const b=pk(l).base,opts=['kg','l'].includes(l.unit)?[.25,.5,.75,1,1.5,2,5,10]:['g','ml'].includes(l.unit)?[50,100,200,250]:[1,2,3,4,5,6,10,12];
   return `<h3>${esc(nm(l))}</h3><p style="margin:0 0 6px">${t('qty')}: <b>${q(l)}</b></p><div class="qs">${opts.map(o=>`<button data-a="setq" data-id="${l.id}" data-q="${o}" aria-pressed="${l.qty===o&&!l.worth}">${fr(o)}</button>`).join('')}</div><label class="fld" for="px"><span>${t('rate')} / ${U[b][S.lang]||(S.lang?'piece':'ஒன்று')}</span><input id="px" inputmode="decimal" value="${pr(l)??''}"></label><div class="row2"><button class="del" data-a="del" data-id="${l.id}">${t('del')}</button><button class="big" data-a="save" data-id="${l.id}">${t('save')}</button></div>`},
@@ -215,12 +230,19 @@ function cashSum(){ // runs on every key, without redrawing, so the cursor stays
 function draw(keep){
   const old=$('#slip')?.scrollTop;
   $('#app').innerHTML=V[S.scr]()+(toast?`<div class="undo" role="status"><span>${esc(toast.m)}</span>${toast.u&&S.undo?`<button data-a="undo">${t('undo')}</button>`:''}</div>`:'')+(sheet?`<div class="veil" data-a="close"><div class="sheet" role="dialog">${H[sheet.k](S.lines.find(l=>l.id===sheet.id))}</div></div>`:'');
+  if(S.scr==='login'){tickAgain();if(otp)$('#otp').focus()}
   if(sheet?.k==='cash'){$('#recv').value=S.recv??'';cashSum();$('#recv').focus()}
   const s=$('#slip');if(s)s.scrollTop=keep?old:s.scrollHeight;
   $('#shops').innerHTML=Object.entries(SHOPS).map(([k,v])=>`<button data-shop="${k}" aria-pressed="${k===S.shop}">${v.n[1]}</button>`).join('');
   $('#say').innerHTML=sh().say.map(x=>`<li><button data-say="${esc(x)}">${esc(x)}</button></li>`).join('');
 }
+const err=k=>{$('#err').textContent=t(k)};
+function tickAgain(){const b=$('#again');if(!b)return clearInterval(clock);b.disabled=left_>0;b.textContent=left_>0?`${t('wait')} 0:${String(left_).padStart(2,'0')}`:t('again')}
+function sendOtp(){otp=1;left_=30;clearInterval(clock);clock=setInterval(()=>{left_--;tickAgain();if(left_<=0)clearInterval(clock)},1000);draw()}
 const A={
+ sendotp(){if(!/^[6-9]\d{9}$/.test(step1)){err('numBad');return $('#mob').focus()}sendOtp()},resend(){sendOtp()},renum(){otp=0;clearInterval(clock);draw()},
+ verify(){if($('#otp').value!=='123456'){err('codeBad');return $('#otp').select()}clearInterval(clock);S.in=1;S.me='+91 ••••• '+step1.slice(5);otp=0;step1='';S.scr='bill';draw()},
+ out(){S.in=0;S.me='';S.scr='login';S.prev=null;draw()},
  mic(){const p=sh().say;speak(p[S.say++%p.length])},lang(){S.lang^=1;draw(1)},undo(){S.lines=JSON.parse(S.undo);S.undo=null;toast=null;draw()},
  edit(d){sheet={k:'edit',id:+d.id};draw(1)},pick(d){const l=S.lines.find(l=>l.id==d.id);l.key=d.k;l.ask=null;if(l.price!=null){l.price=unitPrice(l.price,l.qty*fac(l),saved(l))}else if(l.askp){l.price=unitPrice(l.askp,l.qty*fac(l),saved(l));delete l.askp}draw(1)},
  askp(d){const l=S.lines.find(l=>l.id==d.id),v=d.k==='all'?l.askp/(l.qty*fac(l)):l.askp;delete l.askp;l.price=v;if(saved(l)==null)keep(l,v);draw(1)},
@@ -241,8 +263,12 @@ document.addEventListener('click',e=>{
   if(s)return go(s.dataset.shop); if(y){if(innerWidth<760)$('#app').scrollIntoView({block:'start'});return speak(y.dataset.say)}
   if(!a||a.disabled)return; if(a.classList.contains('veil')&&e.target!==a)return; A[a.dataset.a]?.(a.dataset);
 });
-document.addEventListener('input',e=>{if(e.target.id==='recv')cashSum();if(e.target.id==='find')$('#hits').innerHTML=hits(e.target.value)});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&sheet)A.close()});
+document.addEventListener('input',e=>{if(e.target.id==='recv')cashSum();
+  if(e.target.id==='mob'){step1=e.target.value.replace(/\D/g,'').slice(0,10);e.target.value=step1.replace(/(\d{5})(\d)/,'$1 $2');err0()}
+  if(e.target.id==='otp'){e.target.value=e.target.value.replace(/\D/g,'');err0();if(e.target.value.length===6)A.verify()}
+  if(e.target.id==='find')$('#hits').innerHTML=hits(e.target.value)});
+const err0=()=>{$('#err').textContent=''};
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='mob')A.sendotp();if(e.key==='Enter'&&e.target.id==='otp')A.verify();if(e.key==='Escape'&&sheet)A.close()});
 $('#own').addEventListener('submit',e=>{e.preventDefault();const v=$('#ownText').value.trim();if(v){speak(v);$('#ownText').value=''}});
 const start=d=>{if(d?.lines){S=d;draw()}else go('grocery')};
 window.claude?.hot?.snapshot?.(()=>S);

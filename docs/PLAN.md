@@ -77,22 +77,23 @@ Writing it exposed a costly trap: **முட்டை (egg) and மூட்ட
 
 ## 4. Design
 
-**Principle: the slip is the app.** It opens on a blank ruled slip, ready to write. No dashboard, no menu grid, no sign-up before the first bill.
+**Principle: the slip is the app.** It opens on a blank ruled slip, ready to write. No dashboard, no menu grid. The owner signs in once with a mobile number and OTP, then stays signed in, so every later opening goes straight to the slip.
 
 - **The one memorable thing:** while you speak, a pen line runs along the next empty row and your words appear there, then settle into quantity, item and amount.
 - **Layout from the real slip:** quantity left of the red margin, item in the middle, amount on the right.
 - **Colour carries meaning.** Blue ink is what you wrote and what you can press. Yellow means check this. Red means money owed or removal.
-- **Type:** Anek Tamil, which has a condensed width, so long Tamil names fit without being cut. Smallest text is 14 px in the prototype; raise it to 16 if testers squint.
+- **Type:** Anek Tamil, which has a condensed width, so long Tamil names fit without being cut. Smallest text is 15 px in the prototype; raise it if testers squint. Colours and rules are in [DESIGN.md](DESIGN.md).
 - **Words:** shop Tamil, not dictionary Tamil: பில், பாக்கி, ரொக்கம், மூட்டை. A native speaker who runs a shop must review every label.
 - **Thumb reach:** speak, scan, type and finish sit at the bottom. Main buttons are 52 to 64 px.
 - **Every entry can be undone** with one tap, and tapping any line edits it.
 - **Bright screen only.** Counters are sunlit, so no dark theme in version 1.
 - **Left out on purpose:** charts, onboarding slides, illustrations, chat assistants, badges.
 
-**The five screens**
+**The screens**
 
 | Screen | Job |
 |---|---|
+| Sign in | Mobile number, then OTP. Once per phone |
 | Slip | Speak, scan or type items; see the total |
 | Pack (wholesale) | Tick what is loaded; the rest stays on the order |
 | Pay | Cash, UPI QR with the amount, card, or credit. For cash the owner must enter the amount received; the app then shows the change to give, or what is still to pay, and the owner chooses UPI, card or credit for that part |
@@ -110,10 +111,11 @@ Writing it exposed a costly trap: **முட்டை (egg) and மூட்ட
 | Printing | 58 mm Bluetooth printer. Draw the bill as a picture, because these printers generally have no Tamil letters | Cheap printers vary. Buy and test five common models |
 | No printer | Send the bill picture through WhatsApp's share screen | Needs no paid API |
 | UPI | Make the QR on the phone from the shop's UPI ID and the amount | The app **cannot** confirm the money arrived. The owner checks their UPI app or soundbox |
+| Sign-in | Mobile number and a 6-digit SMS code | Needs internet once. Each SMS costs money, and Indian business SMS needs sender and template registration (DLT), so start that early. Billing must keep working offline afterwards |
 | Card | The shop swipes on its own card machine; the app shows the amount and records it | The app cannot charge a card or confirm the payment |
 | Phone lost | Encrypted backup to the owner's Google Drive | Must exist before we ask anyone to drop the notebook |
 
-**Technology:** Android only, Kotlin with Jetpack Compose, SQLite on the phone, and TinyASR called through its C interface. I recommend this over Flutter because the hard parts (audio, camera, Bluetooth, the speech library) are all native. No server in version 1, which also means nearly no running cost.
+**Technology:** Android only, Kotlin with Jetpack Compose, SQLite on the phone, and TinyASR called through its C interface. I recommend this over Flutter because the hard parts (audio, camera, Bluetooth, the speech library) are all native. The only server in version 1 is a small one for sign-in.
 
 ## 6. GST and privacy
 
