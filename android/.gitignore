@@ -1,0 +1,9 @@
+.gradle/
+.kotlin/
+build/
+local.properties
+*.keystore
+*.jks
+native/target/
+app/src/main/jniLibs/
+app/src/main/assets/speech/
