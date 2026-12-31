@@ -18,6 +18,7 @@ import com.vaaikanakku.speech.SpeechToText
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.async
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
@@ -83,11 +84,12 @@ class Desk(app: Application) : AndroidViewModel(app) {
     fun nameOf(l: Line) = l.itemId?.let(::item)?.let(::nameOf) ?: l.name
     fun nameOf(i: Item) = if (words.lang == Lang.TA) i.ta else i.en
 
-    /** Packets known by barcode. Read once in the background; until then a scan asks as if it were new. */
+    /** Packets known by barcode. Read when first needed, so that it does not slow down opening the app. */
     var catalogue by mutableStateOf<Catalogue?>(null); private set
+    private val reading by lazy { viewModelScope.async { withContext(Dispatchers.Default) { Catalogue.open() }.also { catalogue = it } } }
+    fun openCatalogue() { reading }
 
     init {
-        viewModelScope.launch { catalogue = withContext(Dispatchers.Default) { Catalogue.open() } }
         settings.loadSlip().let { (s, c) -> slip = s; customerId = c }
         viewModelScope.launch {
             settings.starterItems = shop.stockNames(settings.starterItems)
@@ -119,7 +121,8 @@ class Desk(app: Application) : AndroidViewModel(app) {
 
     /** Typed words onto the slip. False if there was nothing in them. */
     suspend fun write(text: String): Boolean {
-        val r = slip.write(parser().parse(text, typed = true), ::item)
+        val p = parser()
+        val r = slip.write(withContext(Dispatchers.Default) { p.parse(text, typed = true) }, ::item)
         if (r.added + r.removed == 0) return false
         put(r.slip, if (r.added > 0) words.added(r.added) else words.removed, r.touched)
         return true
@@ -134,9 +137,14 @@ class Desk(app: Application) : AndroidViewModel(app) {
      */
     private suspend fun writeSpoken(text: String): Boolean {
         val p = parser()
-        val s = spoken
-        val all = Spoken(s?.before ?: slip, if (s == null) text else s.text + "\n" + text)
-        val r = all.before.write(p.parse(all.text), ::item)
+        var all: Spoken
+        var heard: List<Heard>
+        do { // again if the owner changed the slip meanwhile
+            val s = spoken
+            all = Spoken(s?.before ?: slip, if (s == null) text else s.text + "\n" + text)
+            heard = withContext(Dispatchers.Default) { p.parse(all.text) }
+        } while (spoken !== s || all.before !== (s?.before ?: slip))
+        val r = all.before.write(heard, ::item)
         if (r.added + r.removed > 0) put(r.slip, if (r.added > 0) words.added(r.added) else words.removed, r.touched, all.before)
         spoken = all
         return r.added + r.removed > 0
@@ -206,7 +214,7 @@ class Desk(app: Application) : AndroidViewModel(app) {
         viewModelScope.launch {
             val i = shop.byBarcode(code)?.let(::item)
             val why = Finding.ForBarcode(code)
-            if (i != null) add(i) else sheet = catalogue?.byBarcode(code)?.let { Sheet.NewItem(it.name, why, code) } ?: Sheet.Find(why)
+            if (i != null) add(i) else sheet = reading.await().byBarcode(code)?.let { Sheet.NewItem(it.name, why, code) } ?: Sheet.Find(why)
         }
     }
 
@@ -243,9 +251,13 @@ class Desk(app: Application) : AndroidViewModel(app) {
         if (listening || engine == null) return
         message = null
         val sound = Channel<FloatArray>(Channel.UNLIMITED)
-        if (!recorder.start { sound.trySend(it) }) { message = Message(words.micBusy); return }
         listening = true
         mine = sound
+        stopMic = recorder.start(
+            onReady = { viewModelScope.launch { if (mine === sound) micOpen = true } },
+            onSound = { sound.trySend(it) },
+            onEnd = { ok -> sound.close(if (ok) null else MicBusy()) },
+        )
         writing++
         val before = hearing
         hearing = viewModelScope.launch {
@@ -260,7 +272,8 @@ class Desk(app: Application) : AndroidViewModel(app) {
             try {
                 before?.join() // the list before this one comes first on the slip
                 spoken = null
-                engine.listen(SpeechToText.expected(items.orEmpty().values)).use { l ->
+                val known = items.orEmpty().values
+                withContext(Dispatchers.Default) { engine.listen(SpeechToText.expected(known)) }.use { l ->
                     for (first in sound) {
                         // a slow phone falls behind while it writes: then take all that is waiting
                         val parts = mutableListOf(first)
@@ -273,6 +286,9 @@ class Desk(app: Application) : AndroidViewModel(app) {
                     take(withContext(Dispatchers.Default) { l.finish() })
                 }
                 if (!wrote) message = Message(words.heardNothing)
+            } catch (e: MicBusy) {
+                if (mine === sound) stopListening()
+                message = Message(words.micBusy)
             } catch (e: IllegalStateException) {
                 if (e is CancellationException) throw e
                 Log.e("Desk", "hear", e)
@@ -282,19 +298,23 @@ class Desk(app: Application) : AndroidViewModel(app) {
         }
     }
     private var mine: Channel<FloatArray>? = null
+    private var stopMic = {}
+    private class MicBusy : Exception()
+    /** The microphone is really on, a moment after the tap. */
+    var micOpen by mutableStateOf(false); private set
 
     fun stopListening() {
         if (!listening) return
-        recorder.stop()
-        mine?.close()
+        stopMic()
         mine = null
         listening = false
+        micOpen = false
     }
 
     private companion object { const val FORGOTTEN = SpeechToText.SAMPLE_RATE * 60 }
 
     override fun onCleared() {
-        if (listening) recorder.stop()
+        stopMic()
         ears?.close()
     }
 

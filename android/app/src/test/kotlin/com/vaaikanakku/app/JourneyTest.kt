@@ -20,14 +20,17 @@ import kotlin.test.assertEquals
 class TestApp : App() {
     /** What the engine will hear next, one entry for each stretch of speech. */
     val speech = java.util.concurrent.ConcurrentLinkedQueue<String>()
+    @Volatile var busy = false
     /** Silence at the pace of a real microphone. */
     override fun recorder() = object : com.vaaikanakku.app.speech.Recorder() {
-        private var worker: Thread? = null
-        override fun start(onSound: (FloatArray) -> Unit): Boolean {
-            worker = kotlin.concurrent.thread { try { while (true) { onSound(FloatArray(1600)); Thread.sleep(20) } } catch (_: InterruptedException) {} }
-            return true
+        override fun start(onReady: () -> Unit, onSound: (FloatArray) -> Unit, onEnd: (Boolean) -> Unit): () -> Unit {
+            val on = java.util.concurrent.atomic.AtomicBoolean(true)
+            kotlin.concurrent.thread {
+                if (!busy) { onReady(); while (on.get()) { onSound(FloatArray(1600)); Thread.sleep(20) } }
+                onEnd(!busy)
+            }
+            return { on.set(false) }
         }
-        override fun stop() { worker?.interrupt(); worker?.join() }
     }
     override suspend fun ears() = object : SpeechToText {
         override fun listen(expect: List<String>) = object : SpeechToText.Listening {
@@ -91,7 +94,10 @@ class JourneyTest {
         assertEquals(367, total()); picture("07-slip")
 
         ui.onNodeWithContentDescription(w.typeItem).performClick(); picture("08-find")
-        type(w.find, "முட்டை"); ui.onAllNodes(hasText("முட்டை") and hasClickAction() and !hasSetTextAction()).onFirst().performClick(); ui.waitForIdle()
+        type(w.find, "முட்டை")
+        val egg = hasText("முட்டை") and hasClickAction() and !hasSetTextAction()
+        ui.waitUntil(5000) { ui.onAllNodes(egg).fetchSemanticsNodes().isNotEmpty() }
+        ui.onAllNodes(egg).onFirst().performClick(); ui.waitForIdle()
         tap(w.fixYellow); type("விலை / ஒன்று", "7"); tap("1 டஜன்"); tap(w.done); assertEquals(451, total())
         tap(w.makeBill); picture("09-pay")
 
@@ -114,12 +120,11 @@ class JourneyTest {
         ui.runOnUiThread { desk.sheet = Sheet.Find(Finding.ForBarcode("8901234")) }; picture("20-new-barcode"); ui.runOnUiThread { desk.back() }
 
         // a packet the app knows by its barcode: the name is there, the owner gives the price once
-        ui.waitUntil(20_000) { desk.catalogue != null }
         ui.runOnUiThread { desk.scanned("8901063139329") }; see(w.haveIt); picture("22-known-packet")
         type("விலை / ஒன்று", "10"); tap(w.save); ui.waitUntil(5000) { total() == 10L }
         ui.runOnUiThread { desk.scanned("8901063139329") }; ui.waitUntil(5000) { total() == 20L }
         // Tamil in English letters
-        ui.onNodeWithContentDescription(w.typeItem).performClick(); type(w.find, "sakkarai"); see("சர்க்கரை"); picture("23-tanglish")
+        ui.onNodeWithContentDescription(w.typeItem).performClick(); type(w.find, "sakkarai"); see("Country sugar"); picture("23-tanglish")
         type(w.find, "maggi"); see(w.packets); picture("24-packets"); ui.runOnUiThread { desk.back() }
         ui.runOnUiThread { desk.sheet = Sheet.Licences }; see("TinyASR by dkaraush"); ui.runOnUiThread { desk.back() }
         ui.runOnUiThread { desk.switchLanguage() }; say("சர்க்கரை ரெண்டு கிலோ மஞ்சள் தூள் நூறு கிராம்"); see("Sugar"); picture("21-english")

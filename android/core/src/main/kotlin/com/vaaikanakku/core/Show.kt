@@ -34,9 +34,8 @@ fun search(items: Collection<Item>, text: String, limit: Int = 40): List<Item> {
     if (q.isEmpty()) return bySale.take(limit)
     val qs = sound(text)
     fun rank(i: Item): Int {
-        val raw = listOf(i.ta, i.en) + i.aliases
-        val names = raw.map(::fold)
-        val sounds = if (qs.length > 1) raw.map(::sound) else emptyList()
+        val names = i.folded
+        val sounds = if (qs.length > 1) i.sounds else emptyList()
         return when {
             names.any { it == q } -> 0
             names.any { it.startsWith(q) } -> 1

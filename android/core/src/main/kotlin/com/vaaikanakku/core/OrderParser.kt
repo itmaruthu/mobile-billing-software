@@ -18,10 +18,10 @@ class ItemFinder(items: Collection<Item>) {
     /** [vague]: only a word that several items share, such as "oil". */
     data class Hit(val words: Int, val itemId: Long?, val options: List<Long>, val vague: Boolean = false)
 
-    private class Name(val item: Item, val text: String, val sound: String, val main: Boolean)
+    private class Name(val item: Item, val text: String, private val at: Int) { val sound get() = item.sounds[at]; val main get() = at < 2 }
 
     private val names = items.flatMap { i ->
-        (listOf(i.ta, i.en) + i.aliases).filter { fold(it).isNotEmpty() }.distinctBy(::fold).map { Name(i, fold(it), sound(it), it == i.ta || it == i.en) }
+        i.folded.withIndex().filter { it.value.isNotEmpty() }.distinctBy { it.value }.map { Name(i, it.value, it.index) }
     }
 
     /** Words shared by several items: "எண்ணெய்", "அரிசி". Alone they are a question, not an answer. */

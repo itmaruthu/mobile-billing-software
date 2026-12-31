@@ -122,7 +122,9 @@ class OrderTest {
     }
 
     @Test fun `packets by barcode and name`() {
+        val t0 = System.nanoTime()
         val c = Catalogue.open()
+        println("catalogue ${(System.nanoTime() - t0) / 1_000_000} ms")
         assertTrue(c.size > 30_000)
         assertEquals("Britannia Bourbon 50g", c.byBarcode("8901063139329")?.name)
         assertEquals(c.byBarcode("0716270001660"), c.byBarcode("716270001660"))

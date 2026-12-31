@@ -35,11 +35,11 @@ class Shop(private val db: ShopDb) {
         } else {
             // An early test version did not count them. It had 218.
             val known = dao.allNames().mapTo(HashSet(), ::fold)
-            for (i in s.drop(if (had == 0) 218 else had)) {
-                if (fold(i.ta) in known || fold(i.en) in known) continue // the owner added it already
-                val id = dao.addItem(ItemRow(ta = i.ta, en = i.en, base = i.base, price = null))
-                dao.addNames(i.aliases.filter { fold(it) !in known }.map { AliasRow(id, it) })
-            }
+            val first = dao.lastItemId() + 1
+            val new = s.drop(if (had == 0) 218 else had).filter { fold(it.ta) !in known && fold(it.en) !in known } // unless the owner added it already
+                .mapIndexed { n, i -> i.copy(id = first + n) }
+            dao.addItems(new.map { ItemRow(it.id, it.ta, it.en, it.base, null) })
+            dao.addNames(new.flatMap { i -> i.aliases.filter { fold(it) !in known }.map { AliasRow(i.id, it) } })
         }
         s.size
     }

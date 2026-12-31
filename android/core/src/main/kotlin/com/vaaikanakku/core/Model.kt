@@ -21,7 +21,11 @@ data class Item(
     val price: Long? = null,
     val aliases: List<String> = emptyList(),
     val sold: Int = 0,
-)
+) {
+    /** All its names, made ready once for comparing. */
+    internal val folded by lazy { (listOf(ta, en) + aliases).map(::fold) }
+    internal val sounds by lazy { (listOf(ta, en) + aliases).map(::sound) }
+}
 
 /**
  * One row of the slip.

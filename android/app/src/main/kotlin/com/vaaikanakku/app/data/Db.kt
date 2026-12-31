@@ -89,6 +89,7 @@ interface ShopDao {
     @Query("SELECT COUNT(*) FROM item") suspend fun itemCount(): Int
     /** Removed items count too: what the owner took out stays out. */
     @Query("SELECT ta FROM item UNION SELECT en FROM item UNION SELECT text FROM alias") suspend fun allNames(): List<String>
+    @Query("SELECT COALESCE(MAX(id), 0) FROM item") suspend fun lastItemId(): Long
     @Insert suspend fun addItem(i: ItemRow): Long
     @Insert suspend fun addItems(i: List<ItemRow>)
     @Update suspend fun updateItem(i: ItemRow)

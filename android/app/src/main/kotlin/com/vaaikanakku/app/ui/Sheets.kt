@@ -87,10 +87,13 @@ fun FindSheet(d: Desk, why: Finding) {
     var q by remember { mutableStateOf(if (why is Finding.ForRow && why.line.itemId == null && why.line.options.isEmpty()) why.line.heard else "") }
     val all = d.items.orEmpty().values
     val likely = (why as? Finding.ForRow)?.line?.options.orEmpty().mapNotNull(d::item)
-    val hits = remember(q, d.items) { if (q.isBlank()) (likely + search(all, q)).distinctBy { it.id } else search(all, q) }
+    val hits by produceState(emptyList<Item>(), q, d.items) {
+        value = withContext(Dispatchers.Default) { if (q.isBlank()) (likely + search(all, q)).distinctBy { it.id } else search(all, q) }
+    }
+    LaunchedEffect(Unit) { d.openCatalogue() }
     val cat = d.catalogue
     // thirty thousand names: off the screen's thread, and only the last thing typed
-    val packets by produceState(emptyList<Catalogue.Product>(), q, cat) {
+    val packets by produceState(emptyList<Catalogue.Product>(), hits, cat) {
         value = if (cat == null || q.isBlank() || why is Finding.ForBarcode) emptyList() else { delay(120); withContext(Dispatchers.Default) { cat.search(q, hits) } }
     }
     Column(Modifier.fillMaxHeight()) {

@@ -36,7 +36,7 @@ private val ROW = 58.dp
 fun SlipPage(d: Desk) {
     val w = LocalWords.current
     LaunchedEffect(Unit) { d.openEars() }
-    val scan = withPermission(d, Manifest.permission.CAMERA, w.cameraDenied) { d.message = null; d.scanning = true }
+    val scan = withPermission(d, Manifest.permission.CAMERA, w.cameraDenied) { d.message = null; d.openCatalogue(); d.scanning = true }
     Column(Modifier.fillMaxSize()) {
         Row(Modifier.fillMaxWidth().ruleBelow(Ink, 2).padding(start = 14.dp, end = 6.dp).heightIn(min = 64.dp), verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f).clickable(role = Role.Button) { d.sheet = Sheet.Who }.heightIn(min = 60.dp), Arrangement.Center) {
@@ -99,7 +99,7 @@ private fun Rows(d: Desk) = BoxWithConstraints(Modifier.fillMaxSize().drawBehind
             if (d.items != null) for (l in d.slip.lines) key(l.id) { SlipRow(d, l) }
             if (d.mic == Mic.LISTENING || d.mic == Mic.WRITING) Row(Modifier.fillMaxWidth().height(ROW).ruleBelow(), verticalAlignment = Alignment.CenterVertically) {
                 PenStroke(Modifier.width(MARGIN).padding(horizontal = 14.dp).height(26.dp))
-                Text(if (d.mic == Mic.LISTENING) w.listening else w.writing, Modifier.padding(start = 10.dp), 19.sp, Ink)
+                Text(when { d.micOpen -> w.listening; d.mic == Mic.LISTENING -> w.gettingReady; else -> w.writing }, Modifier.padding(start = 10.dp), 19.sp, Ink)
             }
             else if (d.items != null && d.slip.lines.isEmpty()) Text(w.hint, Modifier.padding(start = MARGIN + 10.dp, top = 24.dp, end = 16.dp, bottom = 16.dp), 18.sp, Pencil)
         }
@@ -177,7 +177,8 @@ private fun PenStroke(modifier: Modifier) {
 private fun SpeakButton(d: Desk, modifier: Modifier) {
     val w = LocalWords.current
     val buzz = LocalHapticFeedback.current
-    val start = withPermission(d, Manifest.permission.RECORD_AUDIO, w.micDenied) { d.startListening(); if (d.mic == Mic.LISTENING) buzz.performHapticFeedback(HapticFeedbackType.LongPress) }
+    val start = withPermission(d, Manifest.permission.RECORD_AUDIO, w.micDenied) { d.startListening() }
+    LaunchedEffect(d.micOpen) { if (d.micOpen) buzz.performHapticFeedback(HapticFeedbackType.LongPress) } // speak now
     val on = d.mic == Mic.LISTENING
     val usable = d.mic != Mic.OPENING && d.mic != Mic.BROKEN
     val view = LocalView.current

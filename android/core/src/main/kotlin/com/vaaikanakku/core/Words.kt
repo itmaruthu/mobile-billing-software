@@ -97,4 +97,4 @@ internal val NUMBERS_BY_SOUND by lazy { NUMBERS.filterKeys { !isLatin(it) }.mapK
 internal val UNITS_BY_SOUND by lazy { UNITS.filterKeys { !isLatin(it) }.mapKeys { sound(it.key) } }
 
 /** True for "கிராம்பு": one of its words is easily taken for a unit or a number. */
-internal fun likeUnitOrNumber(name: String) = fold(name).split(' ').any { w -> w in GRAM_LIKE || (UNITS.keys + NUMBERS.keys).any { w == it } }
+internal fun likeUnitOrNumber(name: String) = fold(name).split(' ').any { it in GRAM_LIKE || it in UNITS || it in NUMBERS }
