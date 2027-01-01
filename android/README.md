@@ -28,7 +28,7 @@ The first build downloads the 38 MB Tamil model and checks it. The app tests sav
 
 - **Sign-in SMS.** The test build sends no SMS and accepts `123456`. The release build lets nobody in until an SMS service is connected in `app/src/release/.../OtpService.kt`.
 - **Release key.** Release builds are unsigned. `debug.keystore` is public and signs test builds only.
-- **Backup.** Relies on the phone's own Google backup. There is no backup button yet.
+- **Backup.** The owner saves a file locked with a password (`Backup.kt`, `Sealed.kt`); the app opens it again to check it. A forgotten password cannot be reset. Android's own Google backup is also on.
 - **Privacy.** Speech never leaves the phone. Google's barcode reader sends Google anonymous usage figures; say so in the privacy policy.
 - **Try on real phones:** hearing in a noisy shop, speed on a cheap phone, a real 58 mm printer, scanning, WhatsApp.
 
@@ -37,9 +37,20 @@ The first build downloads the 38 MB Tamil model and checks it. The app tests sav
 - A row it is unsure of is yellow, counts as ₹0 and blocks the bill.
 - No price spoken: the saved price is used. A spoken price is for that bill only, unless the item had none.
 - Bills are never edited, only cancelled; numbers have no gaps.
+- A packet is billed to the paisa and never above its MRP without a yellow question. Weighed goods come to whole rupees.
+- Barcodes are compared through `barcodeKey`. One barcode has one item, and moves only after the owner removes it from the old one.
+- What a packet is (`product`) is kept apart from the shop's own price, MRP and GST (`item`), so that product facts can be shared later without prices.
+- Every price, MRP, name and barcode change is noted in `change`.
+- Discounts: a row's own comes first, then the one kept on the item, then the one kept on the shop; they are never added together. A price said for this bill is not cut by a kept discount. Rupees off come after any percentage and always add up to exactly what was typed.
+- `bill_line.rate` and `amount` are what was paid; `actualRate` and `actualAmount` are the MRP or usual price at that moment. Both are empty on bills from before version 0.5.
+- One phone holds one shop's book. Only its owner's number opens it.
 - Money is whole paise, quantities are thousandths.
 
 ## Item names
 
 - `core/src/main/resources/starter-items.txt`: 650 names a shop starts with, used for speech and search. Add new ones **at the end only**: an update gives existing shops the rows after the last one they had.
-- `core/src/main/resources/products.tsv`: about 32,000 packets with barcodes, from Open Food Facts and its sister projects (Open Database License, credited in the app). Rebuild with `tools/products.py`. Used for scanning and typed search, not for speech. Volunteers typed the names, so the owner always checks one before it is saved. It has no prices.
+- `core/src/main/resources/products.tsv`: about 32,000 packets with barcodes, with brand and often a size, from Open Food Facts and its sister projects (Open Database License, credited in the app). Rebuild with `tools/products.py`. Used for scanning and typed search, not for speech. Volunteers typed the names, so the owner always checks one before it is saved. It has no prices.
+
+## Changing the database
+
+Raise `ShopDb.VERSION`, add the migration, build once and commit the new file in `app/schemas`. `SafeTest` opens a version 1 book with the new app; add the same check for each version shops have used. A backup from an older app takes the same path.

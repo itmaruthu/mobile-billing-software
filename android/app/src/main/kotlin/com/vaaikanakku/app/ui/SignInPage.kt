@@ -21,7 +21,7 @@ import kotlinx.coroutines.launch
 
 /** The closed account book with its name plate. */
 @Composable
-fun SignInPage(d: Desk) {
+fun SignInPage(d: Desk, changing: Boolean = false) {
     val w = LocalWords.current
     val scope = rememberCoroutineScope()
     var mobile by rememberSaveable { mutableStateOf("") }
@@ -45,8 +45,9 @@ fun SignInPage(d: Desk) {
             busy = false
         }
     }
-    fun send() = if (validMobile(mobile)) ask({ d.otp.send(mobile) }) { sent = true; code = ""; wait = 30 } else error = w.badNumber
-    fun check(c: String) = ask({ d.otp.check(mobile, c) }) { d.signedIn(mobile) }
+    fun send() = if (validMobile(mobile) && !changing && d.belongsToOther(mobile)) error = w.otherBook(d.settings.owner.takeLast(4))
+    else if (validMobile(mobile)) ask({ d.otp.send(mobile) }) { sent = true; code = ""; wait = 30 } else error = w.badNumber
+    fun check(c: String) = ask({ d.otp.check(mobile, c) }) { if (changing) d.numberChanged(mobile) else d.signedIn(mobile) }
     LaunchedEffect(sent, wait) { if (wait > 0) { delay(1000); wait-- } }
 
     Column(Modifier.fillMaxSize().background(Ink).verticalScroll(rememberScrollState()).padding(16.dp)) {
@@ -56,12 +57,13 @@ fun SignInPage(d: Desk) {
         Text("கணக்கு\nநோட்டு", Modifier.padding(top = 40.dp, bottom = 28.dp), 42.sp, Paper, FontWeight.Bold)
         Column(Modifier.fillMaxWidth().border(2.dp, Paper, RoundedCornerShape(10.dp)).padding(6.dp).background(Paper, RoundedCornerShape(6.dp)).padding(16.dp)) {
             if (!sent) {
-                Text(w.yourNumber, size = 23.sp, weight = FontWeight.Bold)
+                Text(if (changing) w.newNumber else w.yourNumber, size = 23.sp, weight = FontWeight.Bold)
                 Text(w.whyNumber, Modifier.padding(bottom = 12.dp), 17.sp, Pencil)
                 Field(mobile, { v -> mobile = v.filter(Char::isDigit).let { if (it.length > 10) it.takeLast(10) else it }; error = null }, w.yourNumber,
                     before = "+91", size = 26.sp, keyboard = KeyboardType.Phone, showLabel = false, hint = false, onDone = ::send)
                 Spacer(Modifier.height(10.dp)); Note(error); Spacer(Modifier.height(10.dp))
                 BigButton(w.sendOtp, ::send, Modifier.fillMaxWidth(), enabled = !busy)
+                if (changing) TextLink(w.back, { d.back() }, Modifier.padding(top = 6.dp))
             } else {
                 Text(w.enterOtp, size = 23.sp, weight = FontWeight.Bold)
                 Text(w.sentTo("+91 $mobile"), Modifier.padding(bottom = 12.dp), 17.sp, Pencil)
@@ -101,6 +103,7 @@ fun ShopDetailsPage(d: Desk, first: Boolean) {
             Note(error)
             if (!first) TextLink(w.licences, { d.sheet = com.vaaikanakku.app.Sheet.Licences })
         }
+        if (first) TextLink(w.oldPhone, pickBackup(d), Modifier.padding(horizontal = 14.dp))
         BigButton(if (first) w.startBilling else w.save, ::save, Modifier.fillMaxWidth().padding(14.dp))
     }
 }

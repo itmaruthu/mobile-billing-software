@@ -52,10 +52,10 @@ val Corner = RoundedCornerShape(8.dp)
 @Composable
 fun Text(
     text: String, modifier: Modifier = Modifier, size: TextUnit = 18.sp, color: Color = Night, weight: FontWeight = FontWeight.Normal,
-    align: TextAlign = TextAlign.Start, family: FontFamily = Anek, maxLines: Int = Int.MAX_VALUE,
+    align: TextAlign = TextAlign.Start, family: FontFamily = Anek, maxLines: Int = Int.MAX_VALUE, struck: Boolean = false,
 ) = androidx.compose.foundation.text.BasicText(
     text, modifier, maxLines = maxLines, overflow = TextOverflow.Ellipsis,
-    style = TextStyle(color = color, fontSize = size, fontWeight = weight, textAlign = align, fontFamily = family, lineHeight = size * 1.28f, fontFeatureSettings = "tnum"),
+    style = TextStyle(color = color, fontSize = size, fontWeight = weight, textAlign = align, fontFamily = family, lineHeight = size * 1.28f, textDecoration = if (struck) androidx.compose.ui.text.style.TextDecoration.LineThrough else null, fontFeatureSettings = "tnum"),
 )
 
 @Composable
@@ -98,9 +98,9 @@ fun Choice(text: String, onClick: () -> Unit, modifier: Modifier = Modifier) = B
 ) { Text(text, size = 18.sp, weight = FontWeight.SemiBold) }
 
 @Composable
-fun Chip(text: String, on: Boolean, onClick: () -> Unit, modifier: Modifier = Modifier) = Box(
-    modifier.heightIn(min = 50.dp).clip(Corner).background(if (on) Ink else Wash).clickable(role = Role.RadioButton, onClick = onClick).padding(horizontal = 8.dp, vertical = 6.dp), Alignment.Center,
-) { Text(text, size = 18.sp, color = if (on) Paper else Ink, weight = FontWeight.SemiBold, align = TextAlign.Center) }
+fun Chip(text: String, on: Boolean, onClick: () -> Unit, modifier: Modifier = Modifier, tight: Boolean = false) = Box(
+    modifier.heightIn(min = 50.dp).clip(Corner).background(if (on) Ink else Wash).clickable(role = Role.RadioButton, onClick = onClick).padding(horizontal = if (tight) 1.dp else 8.dp, vertical = 6.dp), Alignment.Center,
+) { Text(text, size = if (tight) 16.sp else 18.sp, color = if (on) Paper else Ink, weight = FontWeight.SemiBold, align = TextAlign.Center) }
 
 @Composable
 fun Marked(text: String, size: TextUnit = 18.sp) = Text(text, Modifier.background(Mark, RoundedCornerShape(4.dp)).padding(horizontal = 6.dp, vertical = 1.dp), size, weight = FontWeight.SemiBold)
@@ -114,6 +114,7 @@ fun Field(
     keyboard: KeyboardType = KeyboardType.Text, align: TextAlign = TextAlign.Start, showLabel: Boolean = true, hint: Boolean = !showLabel, focus: Boolean = false, onDone: (() -> Unit)? = null,
 ) = Column(modifier) {
     val focusOn = remember { androidx.compose.ui.focus.FocusRequester() }
+    var shown by remember { mutableStateOf(false) }
     if (focus) LaunchedEffect(Unit) { focusOn.requestFocus() }
     if (showLabel) Text(label, Modifier.padding(bottom = 4.dp), 17.sp)
     BasicTextField(
@@ -121,6 +122,7 @@ fun Field(
         textStyle = TextStyle(color = Night, fontSize = size, fontWeight = FontWeight.SemiBold, fontFamily = Anek, textAlign = align),
         keyboardOptions = KeyboardOptions(keyboardType = keyboard, imeAction = androidx.compose.ui.text.input.ImeAction.Done), keyboardActions = KeyboardActions(onAny = { if (onDone != null) onDone() else defaultKeyboardAction(androidx.compose.ui.text.input.ImeAction.Done) }),
         cursorBrush = SolidColor(Ink),
+        visualTransformation = if (keyboard == KeyboardType.Password && !shown) androidx.compose.ui.text.input.PasswordVisualTransformation() else androidx.compose.ui.text.input.VisualTransformation.None,
         decorationBox = { inner ->
             Row(Modifier.heightIn(min = 56.dp).border(2.dp, Ink, Corner).padding(horizontal = 14.dp, vertical = 8.dp), Arrangement.spacedBy(8.dp), Alignment.CenterVertically) {
                 if (before != null) Text(before, size = size, weight = FontWeight.SemiBold)
@@ -128,6 +130,7 @@ fun Field(
                     if (value.isEmpty() && hint) Text(label, size = size, color = Pencil)
                     inner()
                 }
+                if (keyboard == KeyboardType.Password) TextLink(if (shown) LocalWords.current.hidePassword else LocalWords.current.show, { shown = !shown })
             }
         },
     )
@@ -152,5 +155,11 @@ object Icons {
     val book = of("M5 3h14v18H5zM9 3v18M12 8h4M12 12h4")
     val back = of("M15 5l-7 7 7 7")
     val tick = of("M5 12l5 5L19 7")
+    val light = of("M9 3h6l-1 6h3l-7 12 1-8H7z")
+    val keys = of("M3 6h18v12H3zM7 10h.01M12 10h.01M17 10h.01M8 14h8")
     val close = of("M6 6l12 12M18 6L6 18")
 }
+
+/** Follows the book. Always on the screen's own thread: a phone does that anyway, the test clock does not. */
+@Composable
+fun <T> kotlinx.coroutines.flow.Flow<T>.onScreen(first: T): androidx.compose.runtime.State<T> = collectAsState(first, kotlinx.coroutines.Dispatchers.Main.immediate)

@@ -22,8 +22,8 @@ android {
         applicationId = "com.vaaikanakku.grocery"
         minSdk = 26
         targetSdk = 36
-        versionCode = 3
-        versionName = "0.3"
+        versionCode = 5
+        versionName = "0.5"
         buildConfigField("String", "SPEECH_VERSION", "\"${speechCommit.take(8)}\"")
         ndk { abiFilters += rustTargets.keys }
     }

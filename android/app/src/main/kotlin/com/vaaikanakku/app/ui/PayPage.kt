@@ -34,7 +34,7 @@ fun PayPage(d: Desk) {
         PageTop(how?.let(w::pay) ?: by?.let(w::pay) ?: w.makeBill, ::back, d.customer?.customer?.name)
         Column(Modifier.weight(1f).padding(16.dp)) {
             when (how) {
-                null -> if (by == null) Choose(total) { by = it } else Cash(d, total, received, { received = it }) { restBy = it }
+                null -> if (by == null) Choose(d, total) { by = it } else Cash(d, total, received, { received = it }) { restBy = it }
                 PayKind.UPI -> Upi(d, left, cash)
                 PayKind.CARD -> Card(d, left, cash)
                 PayKind.CREDIT -> Credit(d, left, cash)
@@ -45,10 +45,14 @@ fun PayPage(d: Desk) {
 }
 
 @Composable
-private fun ColumnScope.Choose(total: Long, pick: (PayKind) -> Unit) = Column(Modifier.weight(1f).verticalScroll(rememberScrollState()), Arrangement.spacedBy(10.dp)) {
+private fun ColumnScope.Choose(d: Desk, total: Long, pick: (PayKind) -> Unit) = Column(Modifier.weight(1f).verticalScroll(rememberScrollState()), Arrangement.spacedBy(10.dp)) {
     val w = LocalWords.current
     Text(w.total, size = 18.sp, color = Pencil)
-    Text(rupees(total), Modifier.padding(bottom = 10.dp), 52.sp, weight = FontWeight.Bold)
+    Text(rupees(total), size = 52.sp, weight = FontWeight.Bold)
+    Row(Modifier.padding(bottom = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+        Text(if (d.saved > 0) w.youSave(rupees(d.saved)) else "", Modifier.weight(1f), 19.sp, weight = FontWeight.SemiBold)
+        TextLink(w.discount, { d.sheet = com.vaaikanakku.app.Sheet.Discount() })
+    }
     LineButton(w.cash, { pick(PayKind.CASH) }, Modifier.fillMaxWidth(), w.cashWhat)
     LineButton(w.upi, { pick(PayKind.UPI) }, Modifier.fillMaxWidth(), w.upiWhat)
     LineButton(w.card, { pick(PayKind.CARD) }, Modifier.fillMaxWidth(), w.cardWhat)

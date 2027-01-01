@@ -20,7 +20,20 @@ data class Item(
     val base: Base,
     val price: Long? = null,
     val aliases: List<String> = emptyList(),
+    /** How often it was billed, for putting the usual ones first. Not a quantity. */
     val sold: Int = 0,
+    /** Printed on the packet; it may not be sold for more. */
+    val mrp: Long? = null,
+    val packet: Packet? = null,
+    val hsn: String = "",
+    /** GST in hundredths of a percent: 5% is 500. */
+    val gst: Int? = null,
+    /** Coconuts go by weight and by the piece: a second unit with its own price. */
+    val otherBase: Base? = null,
+    val otherPrice: Long? = null,
+    /** Discount the owner keeps on this item, and on the whole shop, in hundredths of a percent. The item's own comes first. */
+    val off: Int? = null,
+    val shopOff: Int? = null,
 ) {
     /** All its names, made ready once for comparing. */
     internal val folded by lazy { (listOf(ta, en) + aliases).map(::fold) }
@@ -44,9 +57,13 @@ data class Line(
     val worth: Long? = null,
     val options: List<Long> = emptyList(),
     val checked: Boolean = false,
-    /** A weighed item with a number like 100 and no unit: grams or kilos? */
+    /** A weighed item with no unit, where it is not clear: "pepper 100" (grams?), "coconut 2" (pieces?). */
     val noUnit: Boolean = false,
+    /** Discount on this row of this bill, in hundredths of a percent; 0 sets aside the one the owner keeps. */
+    val off: Int? = null,
+    /** Rupees off this row, in paise, after any percentage. */
+    val less: Long = 0,
 )
 
 /** Why a row is yellow. A bill cannot be made while any row has one. */
-enum class Doubt { WHICH_ITEM, PRICE_FOR_ONE_OR_ALL, NO_PRICE, WRONG_UNIT, SMALL_OR_BIG_UNIT, UNUSUAL }
+enum class Doubt { WHICH_ITEM, PRICE_FOR_ONE_OR_ALL, NO_PRICE, WRONG_UNIT, SMALL_OR_BIG_UNIT, ABOVE_MRP, UNUSUAL }

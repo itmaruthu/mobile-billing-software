@@ -70,11 +70,12 @@ def main(out, paths):
             q = ""
         seen = int(float(r.get("unique_scans_n") or 0))
         if code not in best or seen > best[code][0]:
-            best[code] = (seen, name, q)
+            own = next((b for b in brands if len(flat(b)) > 2 and flat(b) in flat(name)), brand)
+            best[code] = (seen, name, q, own if len(own) <= 30 and "\t" not in own else "")
     order = sorted(best.items(), key=lambda x: (-x[1][0], x[1][1].lower(), x[0]))  # most scanned first
     with open(out, "w", encoding="utf-8") as f:
         f.write("# Open Food Facts contributors, openfoodfacts.org, Open Database License 1.0. Made by tools/products.py\n")
-        f.writelines(f"{c}\t{n}\t{q}\n" for c, (_, n, q) in order)
+        f.writelines(f"{c}\t{n}\t{q}\t{b}\n" for c, (_, n, q, b) in order)
     print(len(order), "products")
 
 
