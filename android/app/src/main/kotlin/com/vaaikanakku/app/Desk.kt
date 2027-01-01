@@ -221,6 +221,12 @@ class Desk(app: Application) : AndroidViewModel(app) {
     /** Something else in the shop that goes by the same name. */
     fun sameName(i: Item): Item? = nameKey(i.ta).let { k -> if (k.isEmpty()) null else items.orEmpty().values.firstOrNull { it.id != i.id && (nameKey(it.ta) == k || nameKey(it.en) == k) } }
 
+    /** The shop has it already: no second entry, but this packet's barcode is worth knowing. */
+    fun useInstead(i: Item, why: Finding, code: String?) {
+        found(why, i)
+        if (code != null && why !is Finding.ForBarcode) viewModelScope.launch { shop.learnBarcode(code, i.id) }
+    }
+
     private var adding = false
     fun newItem(i: Item, why: Finding?, code: String?, source: Source = Source.OWNER) {
         if (adding) return // a second tap while the first is being saved

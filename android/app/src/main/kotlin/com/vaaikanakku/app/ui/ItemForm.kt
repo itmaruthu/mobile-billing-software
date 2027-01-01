@@ -123,7 +123,7 @@ fun NewItemSheet(d: Desk, s: Sheet.NewItem) {
     val row = (s.why as? Finding.ForRow)?.line
     val packet = s.packet ?: if (s.code == null) null else splitPack(s.name).let { (n, p) -> Packet(n, p) }
     val start = Item(0, s.name, s.name, if (packet != null) Base.PC else row?.unit?.base ?: Base.PC)
-    ItemForm(d, if (packet != null) w.newPacket else w.addNew, start, packet, useOther = if (s.why == null) null else ({ d.found(s.why, it) }), hint = {
+    ItemForm(d, if (packet != null) w.newPacket else w.addNew, start, packet, useOther = if (s.why == null) null else ({ d.useInstead(it, s.why, s.code) }), hint = {
         if (s.code != null) Text(s.code, size = 16.sp, color = Pencil)
         if (s.packet != null) Text(w.checkPacket, size = 17.sp)
         if (s.why is Finding.ForBarcode) TextLink(w.haveIt, { d.sheet = Sheet.Find(s.why) })

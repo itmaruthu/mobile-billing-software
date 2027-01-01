@@ -127,6 +127,11 @@ class JourneyTest {
         ui.runOnUiThread { desk.scanned("8900000000029") }; see(w.newBarcode); type(w.find, "mari gold 75 g"); tap(w.addNamed("mari gold 75 g"))
         tap(w.save); see(w.useThat); picture("29-already"); tap(w.useThat); ui.waitUntil(5000) { desk.total == 3450L }
         assertEquals(1, desk.items!!.values.count { it.en == "Mari Gold 75g" })
+        // found by typing, not by scanning: its barcode is learned all the same
+        ui.runOnUiThread { desk.sheet = Sheet.NewItem("Mari Gold 75g", Finding.ToAdd, "8900000000036", com.vaaikanakku.core.Packet("Mari Gold", com.vaaikanakku.core.Pack(75_000, com.vaaikanakku.core.Unit_.G))) }
+        tap(w.save); tap(w.useThat); ui.waitUntil(5000) { desk.total == 4600L }
+        ui.waitUntil(5000) { kotlinx.coroutines.runBlocking { desk.shop.byBarcode("8900000000036") } != null }
+        ui.runOnUiThread { desk.change(desk.slip.lines[0].copy(qty = 3000)) }
         // new stock with a higher MRP
         ui.runOnUiThread { desk.change(desk.slip.lines[0].copy(rate = 1300)) }; see(w.newMrp("₹13")); picture("30-above-mrp"); tap(w.newMrp("₹13")); ui.waitUntil(5000) { desk.total == 3900L }
         ui.runOnUiThread { desk.sheet = Sheet.TypeCode }; type(w.typeCode, "8900000000013"); tap(w.find); see(w.badCode); picture("31-type-code"); ui.runOnUiThread { desk.back() }
