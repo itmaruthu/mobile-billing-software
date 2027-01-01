@@ -1,0 +1,651 @@
+# Common Tamil grocery items: Tamil|English|KG, L or PC|other names. No prices: each shop says its own.
+சர்க்கரை|Sugar|KG|சக்கரை,சீனி,ஜீனி
+நாட்டுச் சர்க்கரை|Country sugar|KG|நாட்டு சக்கரை
+வெல்லம்|Jaggery|KG|மண்ட வெல்லம்
+கருப்பட்டி|Palm jaggery|KG|பனை வெல்லம்
+கல்கண்டு|Rock sugar|KG|கற்கண்டு
+பொன்னி அரிசி|Ponni rice|KG|பொன்னி
+இட்லி அரிசி|Idli rice|KG|இட்லி அரிசி
+பச்சரிசி|Raw rice|KG|பச்சை அரிசி
+பாஸ்மதி அரிசி|Basmati rice|KG|பாஸ்மதி
+சீரகச் சம்பா அரிசி|Seeraga samba rice|KG|சீரக சம்பா
+புழுங்கல் அரிசி|Boiled rice|KG|புழுங்கலரிசி
+சிவப்பு அரிசி|Red rice|KG|சிகப்பு அரிசி
+துவரம் பருப்பு|Toor dal|KG|துவரை,துவரம்பருப்பு,தொவரம் பருப்பு
+பாசிப் பருப்பு|Moong dal|KG|பாசிபருப்பு,பயத்தம் பருப்பு,சிறு பருப்பு
+கடலைப் பருப்பு|Chana dal|KG|கடலைபருப்பு
+உளுந்து|Urad dal|KG|உளுத்தம் பருப்பு,உளுந்தம் பருப்பு
+கருப்பு உளுந்து|Black urad|KG|தோல் உளுந்து
+மைசூர் பருப்பு|Masoor dal|KG|
+பொட்டுக்கடலை|Roasted gram|KG|பொரிகடலை,உடைச்ச கடலை
+பச்சைப் பயறு|Green gram|KG|பாசிப்பயறு,பச்சை பயிறு
+கொண்டைக்கடலை|Chickpeas|KG|சுண்டல் கடலை
+வெள்ளை கொண்டைக்கடலை|White chickpeas|KG|சென்னா
+நிலக்கடலை|Groundnut|KG|வேர்க்கடலை,மணிலா
+தட்டைப்பயறு|Cowpea|KG|காராமணி
+மொச்சை|Field beans|KG|மொச்சக்கொட்டை
+கொள்ளு|Horse gram|KG|
+பட்டாணி|Dried peas|KG|
+ராஜ்மா|Rajma|KG|
+கம்பு|Pearl millet|KG|
+கேழ்வரகு|Ragi|KG|ராகி
+சோளம்|Sorghum|KG|
+தினை|Foxtail millet|KG|
+சாமை|Little millet|KG|
+வரகு|Kodo millet|KG|
+குதிரைவாலி|Barnyard millet|KG|
+கோதுமை|Wheat|KG|
+கோதுமை மாவு|Wheat flour|KG|ஆட்டா,atta
+மைதா|Maida|KG|மைதா மாவு
+ரவை|Rava|KG|ரவா,சூஜி
+கோதுமை ரவை|Wheat rava|KG|சம்பா ரவை
+கடலை மாவு|Gram flour|KG|பேசன்
+அரிசி மாவு|Rice flour|KG|பச்சரிசி மாவு
+கேழ்வரகு மாவு|Ragi flour|KG|ராகி மாவு
+சோள மாவு|Corn flour|KG|கார்ன் பிளவர்
+சேமியா|Vermicelli|PC|
+இடியாப்ப மாவு|Idiyappam flour|KG|
+அவல்|Flattened rice|KG|
+கெட்டி அவல்|Thick aval|KG|
+ஜவ்வரிசி|Sago|KG|ஜவ்வரசி
+பொரி|Puffed rice|KG|அரிசி பொரி
+நல்லெண்ணெய்|Gingelly oil|L|நல்ல எண்ணெய்
+சன்ஃப்ளவர் எண்ணெய்|Sunflower oil|L|சன்பிளவர் ஆயில்,சூரியகாந்தி எண்ணெய்,sunflower oil
+கடலை எண்ணெய்|Groundnut oil|L|கடலெண்ணெய்
+தேங்காய் எண்ணெய்|Coconut oil|L|தேங்காண்ணெய்
+பாமாயில்|Palm oil|L|பாம் ஆயில்
+விளக்கெண்ணெய்|Castor oil|L|ஆமணக்கு எண்ணெய்
+தீப எண்ணெய்|Lamp oil|L|விளக்கு எண்ணெய்
+கடுகு எண்ணெய்|Mustard oil|L|
+நெய்|Ghee|L|பசு நெய்
+வனஸ்பதி|Vanaspati|KG|டால்டா
+மிளகாய் தூள்|Chilli powder|KG|மிளகாத்தூள்,மிளகா தூள்,மொளகா தூள்
+மஞ்சள் தூள்|Turmeric powder|KG|மஞ்சத்தூள்
+மல்லித் தூள்|Coriander powder|KG|தனியா தூள்
+சாம்பார் தூள்|Sambar powder|KG|சாம்பார் பொடி
+ரசப் பொடி|Rasam powder|KG|ரச தூள்
+கறி மசாலா|Curry masala|PC|மட்டன் மசாலா
+சிக்கன் மசாலா|Chicken masala|PC|
+கரம் மசாலா|Garam masala|PC|
+மிளகு தூள்|Pepper powder|KG|பெப்பர் தூள்
+இட்லிப் பொடி|Idli podi|KG|
+வர மிளகாய்|Dry red chilli|KG|காய்ந்த மிளகாய்,காஞ்ச மிளகாய்
+குண்டு மிளகாய்|Round chilli|KG|
+மல்லி|Coriander seed|KG|தனியா,கொத்தமல்லி விதை
+விரலி மஞ்சள்|Turmeric root|KG|மஞ்சள் கிழங்கு
+கடுகு|Mustard|KG|
+சீரகம்|Cumin|KG|ஜீரகம்
+சோம்பு|Fennel|KG|பெருஞ்சீரகம்
+மிளகு|Pepper|KG|குருமிளகு
+வெந்தயம்|Fenugreek|KG|
+கசகசா|Poppy seed|KG|
+எள்|Sesame|KG|எள்ளு
+பட்டை|Cinnamon|KG|லவங்கப்பட்டை
+கிராம்பு|Clove|KG|லவங்கம்
+ஏலக்காய்|Cardamom|KG|ஏலம்
+பிரியாணி இலை|Bay leaf|KG|பிரிஞ்சி இலை
+அன்னாசிப்பூ|Star anise|KG|
+ஜாதிக்காய்|Nutmeg|KG|
+ஓமம்|Ajwain|KG|
+பெருங்காயம்|Asafoetida|PC|காயம்,பெருங்காயத் தூள்
+புளி|Tamarind|KG|
+உப்பு|Salt|PC|தூள் உப்பு
+கல் உப்பு|Crystal salt|KG|
+இந்துப்பு|Rock salt|KG|
+முந்திரி|Cashew|KG|முந்திரிப் பருப்பு
+திராட்சை|Raisins|KG|உலர் திராட்சை,கிஸ்மிஸ்
+பாதாம்|Almond|KG|
+பேரீச்சம்பழம்|Dates|KG|பேரீச்சை
+டீ தூள்|Tea powder|KG|டீத்தூள்,தேயிலை,டீ
+காபி தூள்|Coffee powder|KG|காபித்தூள்,காப்பி தூள்,காபி
+பூஸ்ட்|Boost|PC|
+ஹார்லிக்ஸ்|Horlicks|PC|
+போர்ன்விட்டா|Bournvita|PC|
+ப்ரூ காபி|Bru coffee|PC|புரூ
+பால்|Milk|PC|பால் பாக்கெட்
+தயிர்|Curd|PC|
+மோர்|Buttermilk|PC|
+வெண்ணெய்|Butter|KG|
+பன்னீர்|Paneer|PC|
+பால் பவுடர்|Milk powder|PC|
+முட்டை|Egg|PC|கோழி முட்டை
+நாட்டுக்கோழி முட்டை|Country egg|PC|
+பிரெட்|Bread|PC|ரொட்டி
+பன்|Bun|PC|
+ரஸ்க்|Rusk|PC|
+பிஸ்கட்|Biscuit|PC|பிஸ்கெட்,பிஸ்கட்டு
+மேரி பிஸ்கட்|Marie biscuit|PC|மேரி கோல்ட்
+பார்லே ஜி|Parle-G|PC|பார்லி ஜி,parle g
+குட் டே|Good Day|PC|
+கேக்|Cake|PC|
+சாக்லேட்|Chocolate|PC|சாக்லெட்
+டெய்ரி மில்க்|Dairy Milk|PC|
+மிட்டாய்|Candy|PC|முட்டாய்
+கடலை மிட்டாய்|Peanut candy|PC|
+சிப்ஸ்|Chips|PC|
+லேஸ்|Lays|PC|
+குர்குரே|Kurkure|PC|
+முறுக்கு|Murukku|PC|
+மிக்சர்|Mixture|KG|மிக்ஸர்
+காராசேவு|Kara sev|KG|
+மேகி|Maggi|PC|நூடுல்ஸ்
+யிப்பி|Yippee|PC|
+அப்பளம்|Appalam|PC|பப்படம்
+வத்தல்|Vathal|KG|வடகம்
+ஊறுகாய்|Pickle|PC|மாங்காய் ஊறுகாய்
+ஜாம்|Jam|PC|
+தக்காளி சாஸ்|Tomato sauce|PC|சாஸ்,கெட்சப்
+சோயா சாஸ்|Soya sauce|PC|
+மீல் மேக்கர்|Meal maker|KG|சோயா உருண்டை
+வினிகர்|Vinegar|PC|
+சமையல் சோடா|Baking soda|PC|சோடா மாவு,ஆப்ப சோடா
+ஈஸ்ட்|Yeast|PC|
+தேன்|Honey|PC|
+தண்ணீர் பாட்டில்|Water bottle|PC|வாட்டர் பாட்டில்
+தண்ணீர் கேன்|Water can|PC|வாட்டர் கேன்
+பெப்சி|Pepsi|PC|
+கோக்|Coke|PC|கோகோ கோலா
+ஸ்ப்ரைட்|Sprite|PC|
+மாசா|Maaza|PC|
+ஃப்ரூட்டி|Frooti|PC|
+பெரிய வெங்காயம்|Onion|KG|பல்லாரி
+சின்ன வெங்காயம்|Small onion|KG|சாம்பார் வெங்காயம்
+தக்காளி|Tomato|KG|
+உருளைக்கிழங்கு|Potato|KG|உருளை கிழங்கு
+பூண்டு|Garlic|KG|
+இஞ்சி|Ginger|KG|
+பச்சை மிளகாய்|Green chilli|KG|
+தேங்காய்|Coconut|PC|
+எலுமிச்சை|Lemon|PC|எலுமிச்சம்பழம்
+கறிவேப்பிலை|Curry leaves|PC|கருவேப்பிலை
+கொத்தமல்லி|Coriander leaves|PC|மல்லி தழை
+கேரட்|Carrot|KG|
+பீட்ரூட்|Beetroot|KG|
+கத்தரிக்காய்|Brinjal|KG|கத்திரிக்காய்
+வெண்டைக்காய்|Okra|KG|
+முருங்கைக்காய்|Drumstick|PC|
+வாழைப்பழம்|Banana|PC|
+வாழைக்காய்|Raw banana|PC|
+வாழை இலை|Banana leaf|PC|
+ஹமாம் சோப்பு|Hamam soap|PC|ஹமாம்
+லைஃப்பாய் சோப்பு|Lifebuoy soap|PC|லைஃப்பாய்
+லக்ஸ் சோப்பு|Lux soap|PC|லக்ஸ்
+டெட்டால் சோப்பு|Dettol soap|PC|
+சிந்தால் சோப்பு|Cinthol soap|PC|சிந்தால்
+மைசூர் சாண்டல் சோப்பு|Mysore Sandal soap|PC|மைசூர் சாண்டல்
+மெடிமிக்ஸ் சோப்பு|Medimix soap|PC|மெடிமிக்ஸ்
+ரின் சோப்பு|Rin bar|PC|ரின்
+துணி சோப்பு|Washing soap|PC|துவைக்கிற சோப்பு
+பாத்திர சோப்பு|Dish bar|PC|விம் பார்,விம்
+சர்ஃப் எக்செல்|Surf Excel|PC|சர்ப் எக்ஸெல்,சர்ஃப்
+ஏரியல்|Ariel|PC|
+டைட்|Tide|PC|
+வாஷிங் பவுடர்|Washing powder|PC|துணி பவுடர்
+கம்ஃபோர்ட்|Comfort|PC|
+கோல்கேட் பேஸ்ட்|Colgate paste|PC|கோல்கேட்,colgate
+க்ளோஸ் அப்|Close-Up|PC|close up
+டூத் பிரஷ்|Toothbrush|PC|பிரஷ்
+பல்பொடி|Tooth powder|PC|
+ஷாம்பு|Shampoo|PC|ஷாம்பூ
+சீயக்காய்|Shikakai|PC|சீகைக்காய்
+தலை எண்ணெய்|Hair oil|PC|பாராசூட்
+முகப் பவுடர்|Face powder|PC|பாண்ட்ஸ் பவுடர்
+ஃபேர் அண்ட் லவ்லி|Fair & Lovely|PC|க்ளோ அண்ட் லவ்லி
+ஷேவிங் ரேசர்|Razor|PC|ரேசர்
+சானிட்டரி நாப்கின்|Sanitary pads|PC|விஸ்பர்,ஸ்டேஃப்ரீ
+டயபர்|Diaper|PC|பேம்பர்ஸ்
+ஹார்பிக்|Harpic|PC|
+லைசால்|Lizol|PC|
+பினாயில்|Phenyl|PC|பெனாயில்
+துடைப்பம்|Broom|PC|விளக்கமாறு
+ஸ்கிரப்பர்|Scrubber|PC|
+கொசுவர்த்தி|Mosquito coil|PC|கொசுவத்தி
+குட் நைட்|Good Knight|PC|ஆல் அவுட்
+தீப்பெட்டி|Matchbox|PC|வத்திப்பெட்டி
+ஊதுபத்தி|Incense sticks|PC|ஊதுவத்தி
+கற்பூரம்|Camphor|PC|சூடம்
+சாம்பிராணி|Sambrani|PC|
+விபூதி|Vibhuti|PC|திருநீறு
+குங்குமம்|Kumkum|PC|
+திரி|Wick|PC|விளக்குத் திரி
+மெழுகுவர்த்தி|Candle|PC|மெழுகுவத்தி
+பேட்டரி|Battery|PC|பாட்டரி
+பல்பு|Bulb|PC|பல்ப்
+பேனா|Pen|PC|
+பென்சில்|Pencil|PC|
+நோட்டு|Notebook|PC|நோட்புக்
+பேப்பர் கப்|Paper cup|PC|
+பேப்பர் பிளேட்|Paper plate|PC|பேப்பர் தட்டு
+கேரி பேக்|Carry bag|PC|பை
+கருப்பு கொண்டைக்கடலை|Black chickpeas|KG|
+பச்சை பட்டாணி|Green peas|KG|
+வெள்ளை பட்டாணி|White peas|KG|
+வெள்ளை காராமணி|White cowpea|KG|
+சிவப்பு காராமணி|Red cowpea|KG|
+முழு துவரை|Whole toor|KG|
+உடைத்த உளுந்து|Split urad|KG|
+வறுத்த நிலக்கடலை|Roasted groundnut|KG|வறுத்த கடலை
+தோல் நிலக்கடலை|Groundnut in shell|KG|
+மாப்பிள்ளை சம்பா அரிசி|Mappillai samba rice|KG|மாப்பிள்ளை சம்பா
+கருப்பு கவுனி அரிசி|Black kavuni rice|KG|கருப்பு கவுனி
+தூயமல்லி அரிசி|Thooyamalli rice|KG|தூயமல்லி
+சோனா மசூரி அரிசி|Sona masoori rice|KG|சோனா மசூரி
+மட்டை அரிசி|Matta rice|KG|கேரளா அரிசி
+நொய் அரிசி|Broken rice|KG|அரிசி நொய்
+பிரியாணி அரிசி|Biryani rice|KG|
+கைக்குத்தல் அரிசி|Hand-pounded rice|KG|
+ரேஷன் அரிசி|Ration rice|KG|
+பனிவரகு|Proso millet|KG|
+கம்பு மாவு|Pearl millet flour|KG|
+சோள ரவை|Corn rava|KG|
+ராகி சேமியா|Ragi vermicelli|PC|
+அரிசி சேமியா|Rice vermicelli|PC|இன்ஸ்டன்ட் இடியாப்பம்
+மக்காச்சோளம்|Maize|KG|
+பாப்கார்ன்|Popcorn|PC|பாப்கான்
+புட்டு மாவு|Puttu flour|KG|
+இட்லி மாவு|Idli batter|PC|தோசை மாவு
+பஜ்ஜி மாவு|Bajji flour|PC|போண்டா மாவு
+முறுக்கு மாவு|Murukku flour|KG|
+சத்து மாவு|Health mix|PC|
+உளுந்து மாவு|Urad flour|KG|
+ஓட்ஸ்|Oats|PC|
+கார்ன் ஃப்ளேக்ஸ்|Corn flakes|PC|
+மக்ரோனி|Macaroni|PC|
+பாஸ்தா|Pasta|PC|
+குலாப் ஜாமுன் மிக்ஸ்|Gulab jamun mix|PC|ஜாமுன் மாவு
+பாயாசம் மிக்ஸ்|Payasam mix|PC|
+கஸ்டர்ட் பவுடர்|Custard powder|PC|
+ஜெல்லி|Jelly|PC|
+பிரட் கிரம்ஸ்|Bread crumbs|PC|
+கேசரி பவுடர்|Kesari colour|PC|ஃபுட் கலர்
+வெனிலா எசன்ஸ்|Vanilla essence|PC|எசன்ஸ்
+பேக்கிங் பவுடர்|Baking powder|PC|
+கோகோ பவுடர்|Cocoa powder|PC|
+பொடி சர்க்கரை|Powdered sugar|KG|ஐசிங் சுகர்
+பனங்கற்கண்டு|Palm candy|KG|பனங்கல்கண்டு
+உருண்டை வெல்லம்|Ball jaggery|KG|அச்சு வெல்லம்
+தேங்காய் துருவல்|Desiccated coconut|KG|
+கொப்பரை|Copra|KG|கொப்பரை தேங்காய்
+மரச்செக்கு கடலை எண்ணெய்|Cold-pressed groundnut oil|L|செக்கு கடலை எண்ணெய்
+மரச்செக்கு நல்லெண்ணெய்|Cold-pressed gingelly oil|L|செக்கு நல்லெண்ணெய்
+மரச்செக்கு தேங்காய் எண்ணெய்|Cold-pressed coconut oil|L|செக்கு தேங்காய் எண்ணெய்
+ரைஸ் பிரான் எண்ணெய்|Rice bran oil|L|தவிட்டு எண்ணெய்
+ஆலிவ் எண்ணெய்|Olive oil|PC|ஆலிவ் ஆயில்
+வேப்ப எண்ணெய்|Neem oil|PC|
+கோல்ட் வின்னர் எண்ணெய்|Gold Winner oil|L|கோல்ட் வின்னர்
+பார்ச்சூன் எண்ணெய்|Fortune oil|L|பார்ச்சூன்
+இதயம் நல்லெண்ணெய்|Idhayam gingelly oil|L|இதயம்
+ஆவின் நெய்|Aavin ghee|PC|
+ஜிஆர்பி நெய்|GRB ghee|PC|ஜிஆர்பி
+காஷ்மீரி மிளகாய் தூள்|Kashmiri chilli powder|KG|
+சீரகத் தூள்|Cumin powder|KG|
+மீன் மசாலா|Fish masala|PC|மீன் குழம்பு மசாலா
+மீன் வறுவல் மசாலா|Fish fry masala|PC|
+முட்டை மசாலா|Egg masala|PC|
+சிக்கன் 65 மசாலா|Chicken 65 masala|PC|
+பிரியாணி மசாலா|Biryani masala|PC|
+சன்னா மசாலா|Chana masala|PC|
+குழம்பு மிளகாய் தூள்|Kuzhambu chilli powder|KG|குழம்பு தூள்
+வத்தக்குழம்பு பொடி|Vatha kuzhambu powder|PC|
+புளியோதரை மிக்ஸ்|Puliyodarai mix|PC|புளியோதரை பொடி
+பருப்புப் பொடி|Paruppu podi|PC|
+கறிவேப்பிலை பொடி|Curry leaf podi|PC|
+சுக்குத் தூள்|Dry ginger powder|PC|
+இஞ்சி பூண்டு விழுது|Ginger garlic paste|PC|இஞ்சி பூண்டு பேஸ்ட்
+ஆச்சி சாம்பார் பொடி|Aachi sambar powder|PC|
+ஆச்சி மிளகாய் தூள்|Aachi chilli powder|PC|
+சக்தி மசாலா மிளகாய் தூள்|Sakthi chilli powder|PC|
+சக்தி மசாலா சாம்பார் பொடி|Sakthi sambar powder|PC|
+சக்தி மஞ்சள் தூள்|Sakthi turmeric powder|PC|
+சுக்கு|Dry ginger|KG|
+திப்பிலி|Long pepper|KG|
+அதிமதுரம்|Liquorice|KG|
+கருஞ்சீரகம்|Black cumin|KG|
+மாசிக்காய்|Gall nut|KG|
+கடுக்காய்|Haritaki|KG|
+நெல்லிக்காய் பொடி|Amla powder|PC|
+கல்பாசி|Kalpasi|KG|
+மராட்டி மொக்கு|Marathi moggu|KG|
+ஜாதிபத்திரி|Mace|KG|
+குங்குமப்பூ|Saffron|PC|
+வெள்ளை மிளகு|White pepper|KG|
+கறுப்பு எள்|Black sesame|KG|
+வெள்ளை எள்|White sesame|KG|
+ஆளி விதை|Flax seed|KG|
+சப்ஜா விதை|Basil seed|PC|
+சியா விதை|Chia seed|PC|
+பூசணி விதை|Pumpkin seed|KG|
+சூரியகாந்தி விதை|Sunflower seed|KG|
+கடல் பாசி|Agar agar|PC|அகர் அகர்
+படிகாரம்|Alum|PC|
+பிஸ்தா|Pistachio|KG|
+வால்நட்|Walnut|KG|அக்ரூட்
+அத்திப்பழம்|Dried fig|KG|
+கருப்பு திராட்சை|Black raisins|KG|
+டூட்டி ஃப்ரூட்டி|Tutti frutti|PC|
+செர்ரி|Cherry|PC|
+த்ரீ ரோசஸ் டீ|3 Roses tea|PC|3 ரோசஸ்,த்ரீ ரோசஸ்
+ரெட் லேபிள் டீ|Red Label tea|PC|ரெட் லேபிள்
+தாஜ் மஹால் டீ|Taj Mahal tea|PC|தாஜ் மஹால்
+சக்ரா கோல்ட் டீ|Chakra Gold tea|PC|சக்ரா கோல்ட்
+டாடா டீ|Tata Tea|PC|
+ஏவிடி டீ|AVT tea|PC|ஏவிடி
+கிரீன் டீ|Green tea|PC|
+டீ பேக்|Tea bags|PC|
+சன்ரைஸ் காபி|Sunrise coffee|PC|சன்ரைஸ்
+நெஸ்கஃபே|Nescafe|PC|நெஸ்காபி
+நரசுஸ் காபி|Narasus coffee|PC|நரசுஸ்
+லியோ காபி|Leo coffee|PC|
+சுக்கு காபி|Sukku coffee|PC|
+காம்ப்ளான்|Complan|PC|
+மில்க் மெய்ட்|Milkmaid|PC|கண்டென்ஸ்டு மில்க்
+செரலாக்|Cerelac|PC|
+லாக்டோஜென்|Lactogen|PC|
+நான் ப்ரோ|Nan Pro|PC|
+பீடியாஷுர்|PediaSure|PC|
+என்ஷுர்|Ensure|PC|
+ஆவின் பால்|Aavin milk|PC|
+ஆரோக்யா பால்|Arokya milk|PC|ஆரோக்யா
+ஹட்சன் தயிர்|Hatsun curd|PC|ஹட்சன்
+சீஸ்|Cheese|PC|
+ஃப்ரெஷ் கிரீம்|Fresh cream|PC|கிரீம்
+ஐஸ்கிரீம்|Ice cream|PC|
+பாதாம் பால்|Badam milk|PC|
+ரோஸ் மில்க்|Rose milk|PC|
+லஸ்ஸி|Lassi|PC|
+காடை முட்டை|Quail egg|PC|
+கோதுமை பிரெட்|Wheat bread|PC|பிரவுன் பிரெட்
+பரோட்டா|Parotta|PC|புரோட்டா
+சப்பாத்தி|Chapati|PC|
+குட் டே கேஷ்யூ|Good Day cashew|PC|
+மில்க் பிகிஸ்|Milk Bikis|PC|
+மாரி லைட்|Marie Light|PC|
+போர்பன் பிஸ்கட்|Bourbon biscuit|PC|போர்பன்
+ஓரியோ|Oreo|PC|
+டைகர் பிஸ்கட்|Tiger biscuit|PC|
+கிரீம் பிஸ்கட்|Cream biscuit|PC|
+லிட்டில் ஹார்ட்ஸ்|Little Hearts|PC|
+ஃபிஃப்டி ஃபிஃப்டி|50-50|PC|
+கிராக்ஜாக்|Krackjack|PC|
+மொனாக்கோ|Monaco|PC|
+ஹைட் அண்ட் சீக்|Hide & Seek|PC|
+சன்ஃபீஸ்ட் பிஸ்கட்|Sunfeast biscuit|PC|சன்ஃபீஸ்ட்
+டார்க் ஃபேண்டசி|Dark Fantasy|PC|
+நியூட்ரிசாய்ஸ்|NutriChoice|PC|
+ஜிம் ஜாம்|Jim Jam|PC|
+வர்க்கி|Varkey|PC|
+ஃபைவ் ஸ்டார்|5 Star|PC|5 ஸ்டார்
+கிட் கேட்|KitKat|PC|kit kat
+மன்ச்|Munch|PC|
+பெர்க்|Perk|PC|
+ஜெம்ஸ்|Gems|PC|
+மில்கி பார்|Milkybar|PC|
+ஸ்னிக்கர்ஸ்|Snickers|PC|
+மேங்கோ பைட்|Mango Bite|PC|
+எக்லேர்ஸ்|Eclairs|PC|
+காஃபி பைட்|Coffee Bite|PC|
+ஆல்பன்லிபே|Alpenliebe|PC|
+சென்டர் ஃப்ரெஷ்|Center Fresh|PC|
+பபுள் கம்|Bubble gum|PC|
+சுவிங்கம்|Chewing gum|PC|
+பல்லி மிட்டாய்|Palli candy|PC|
+தேன் மிட்டாய்|Honey candy|PC|
+எள்ளு மிட்டாய்|Sesame candy|PC|எள் உருண்டை
+கடலை உருண்டை|Peanut ball|PC|
+பொரி உருண்டை|Puffed rice ball|PC|
+இஞ்சி மரப்பா|Ginger candy|PC|இஞ்சி மொரப்பா
+சோன் பப்டி|Soan papdi|PC|
+மைசூர் பாக்|Mysore pak|KG|
+லட்டு|Laddu|PC|
+ஜிலேபி|Jilebi|KG|
+அல்வா|Halwa|KG|ஹல்வா
+அதிரசம்|Adhirasam|PC|
+குலாப் ஜாமுன்|Gulab jamun|PC|
+ரஸகுல்லா|Rasgulla|PC|
+பாலாஜி சிப்ஸ்|Balaji chips|PC|
+உருளைக்கிழங்கு சிப்ஸ்|Potato chips|KG|
+நேந்திரம் சிப்ஸ்|Banana chips|KG|வாழைக்காய் சிப்ஸ்
+மரவள்ளி சிப்ஸ்|Tapioca chips|KG|
+பிங்கோ|Bingo|PC|
+சீட்டோஸ்|Cheetos|PC|
+டோரிடோஸ்|Doritos|PC|
+அங்கிள் சிப்ஸ்|Uncle Chipps|PC|
+மூங் தால்|Moong dal snack|PC|
+ஹல்திராம் புஜியா|Haldiram bhujia|PC|புஜியா
+ஓமப்பொடி|Omapodi|KG|
+காராபூந்தி|Kara boondi|KG|பூந்தி
+ரிப்பன் பக்கோடா|Ribbon pakoda|KG|பக்கோடா
+தட்டை|Thattai|PC|
+சீடை|Seedai|KG|
+மசாலா கடலை|Masala peanut|KG|
+அவல் மிக்சர்|Aval mixture|KG|
+கார்ன் ஃப்ளேக்ஸ் மிக்சர்|Corn flakes mixture|KG|
+நாப் நூடுல்ஸ்|Knorr noodles|PC|
+டாப் ராமென்|Top Ramen|PC|
+கப் நூடுல்ஸ்|Cup noodles|PC|
+க்னோர் சூப்|Knorr soup|PC|சூப் பவுடர்
+அஜினோமோட்டோ|Ajinomoto|PC|
+சில்லி சாஸ்|Chilli sauce|PC|
+மயோனைஸ்|Mayonnaise|PC|மயோ
+பீனட் பட்டர்|Peanut butter|PC|
+நுடெல்லா|Nutella|PC|
+எலுமிச்சை ஊறுகாய்|Lemon pickle|PC|
+பூண்டு ஊறுகாய்|Garlic pickle|PC|
+தக்காளி ஊறுகாய்|Tomato pickle|PC|
+கலப்பு ஊறுகாய்|Mixed pickle|PC|
+நார்த்தங்காய்|Narthangai|KG|
+சுண்டைக்காய் வத்தல்|Sundakkai vathal|KG|
+மணத்தக்காளி வத்தல்|Manathakkali vathal|KG|
+மோர் மிளகாய்|Curd chilli|KG|
+வடாம்|Vadam|KG|
+கருவாடு|Dry fish|KG|
+நெத்திலி கருவாடு|Dry anchovy|KG|நெத்திலி
+இறால் கருவாடு|Dry prawn|KG|
+செவன் அப்|7Up|PC|7 அப்
+மிராண்டா|Mirinda|PC|
+ஃபேண்டா|Fanta|PC|
+லிம்கா|Limca|PC|
+தம்ஸ் அப்|Thums Up|PC|
+மவுண்டன் டியூ|Mountain Dew|PC|
+ஸ்லைஸ்|Slice|PC|
+பவண்டோ|Bovonto|PC|பொவண்டோ
+கோலி சோடா|Goli soda|PC|பன்னீர் சோடா
+சோடா பாட்டில்|Soda bottle|PC|
+ரெட் புல்|Red Bull|PC|
+ஸ்டிங்|Sting|PC|
+ட்ராபிகானா ஜூஸ்|Tropicana juice|PC|ட்ராபிகானா
+ரியல் ஜூஸ்|Real juice|PC|
+டாங்|Tang|PC|
+ரஸ்னா|Rasna|PC|
+குளுக்கோஸ்|Glucose|PC|குளுக்கான் டி,glucon d
+நன்னாரி சர்பத்|Nannari sarbath|PC|சர்பத்
+ரூஹ் அஃப்சா|Rooh Afza|PC|
+இளநீர்|Tender coconut|PC|
+கின்லே தண்ணீர்|Kinley water|PC|
+பிஸ்லெரி|Bisleri|PC|
+முட்டைகோஸ்|Cabbage|KG|கோஸ்
+காலிஃபிளவர்|Cauliflower|PC|
+பீன்ஸ்|Beans|KG|
+அவரைக்காய்|Broad beans|KG|
+கொத்தவரங்காய்|Cluster beans|KG|கொத்தவரை
+புடலங்காய்|Snake gourd|KG|
+பாகற்காய்|Bitter gourd|KG|
+பீர்க்கங்காய்|Ridge gourd|KG|
+சுரைக்காய்|Bottle gourd|KG|
+பூசணிக்காய்|Pumpkin|KG|மஞ்சள் பூசணி
+வெள்ளரிக்காய்|Cucumber|KG|
+கோவைக்காய்|Ivy gourd|KG|
+குடைமிளகாய்|Capsicum|KG|
+முள்ளங்கி|Radish|KG|
+டர்னிப்|Turnip|KG|
+சௌசௌ|Chow chow|KG|
+நூக்கல்|Kohlrabi|KG|
+சேனைக்கிழங்கு|Elephant yam|KG|
+சேப்பங்கிழங்கு|Colocasia|KG|
+மரவள்ளிக்கிழங்கு|Tapioca|KG|
+சர்க்கரைவள்ளிக்கிழங்கு|Sweet potato|KG|
+காளான்|Mushroom|PC|
+சோளக்கதிர்|Corn cob|PC|ஸ்வீட் கார்ன்
+மாங்காய்|Raw mango|KG|
+நெல்லிக்காய்|Amla|KG|
+புதினா|Mint|PC|
+அரைக்கீரை|Arai keerai|PC|
+முருங்கைக்கீரை|Drumstick leaves|PC|
+பாலக்கீரை|Spinach|PC|பசலைக்கீரை
+வெந்தயக்கீரை|Fenugreek leaves|PC|
+முளைக்கீரை|Mulai keerai|PC|
+சிறுகீரை|Siru keerai|PC|
+வெங்காயத்தாள்|Spring onion|PC|
+செவ்வாழை|Red banana|PC|
+நேந்திரம் பழம்|Nendran banana|KG|
+ஆப்பிள்|Apple|KG|
+ஆரஞ்சு|Orange|KG|
+சாத்துக்குடி|Sweet lime|KG|
+மாதுளை|Pomegranate|KG|
+கொய்யா|Guava|KG|
+பப்பாளி|Papaya|KG|
+தர்பூசணி|Watermelon|KG|
+மாம்பழம்|Mango|KG|
+சப்போட்டா|Sapota|KG|
+அன்னாசிப்பழம்|Pineapple|PC|
+பச்சை திராட்சை|Green grapes|KG|
+பன்னீர் திராட்சை|Paneer grapes|KG|
+பலாப்பழம்|Jackfruit|KG|
+வெற்றிலை|Betel leaf|PC|
+பாக்கு|Areca nut|PC|கொட்டைப்பாக்கு
+சுண்ணாம்பு|Lime paste|PC|
+பூ|Flowers|PC|
+மல்லிகைப்பூ|Jasmine|PC|மல்லிப்பூ
+பூமாலை|Garland|PC|மாலை
+டவ் சோப்பு|Dove soap|PC|டவ்
+பியர்ஸ் சோப்பு|Pears soap|PC|பியர்ஸ்
+சந்தூர் சோப்பு|Santoor soap|PC|சந்தூர்
+ரெக்சோனா சோப்பு|Rexona soap|PC|ரெக்சோனா
+மார்கோ சோப்பு|Margo soap|PC|மார்கோ
+லிரில் சோப்பு|Liril soap|PC|லிரில்
+பவர் சோப்பு|Power soap|PC|
+பொன்வண்டு சோப்பு|Ponvandu soap|PC|பொன்வண்டு
+அரசன் சோப்பு|Arasan soap|PC|அரசன்
+ஜான்சன் பேபி சோப்பு|Johnson baby soap|PC|பேபி சோப்பு
+ஜான்சன் பேபி பவுடர்|Johnson baby powder|PC|பேபி பவுடர்
+ஜான்சன் பேபி ஆயில்|Johnson baby oil|PC|பேபி ஆயில்
+ஹேண்ட் வாஷ்|Hand wash|PC|
+டெட்டால் லிக்விட்|Dettol liquid|PC|
+சாவ்லான்|Savlon|PC|
+சானிடைசர்|Sanitizer|PC|
+விம் லிக்விட்|Vim liquid|PC|
+பிரில்|Pril|PC|
+எக்ஸோ|Exo|PC|
+சபீனா|Sabena|PC|
+நிர்மா பவுடர்|Nirma powder|PC|நிர்மா
+வீல் பவுடர்|Wheel powder|PC|வீல்
+ரின் பவுடர்|Rin powder|PC|
+சர்ஃப் எக்செல் சோப்பு|Surf Excel bar|PC|
+ஹென்கோ|Henko|PC|
+உஜாலா|Ujala|PC|நீலம்
+வானிஷ்|Vanish|PC|
+ப்ளீச்சிங் பவுடர்|Bleaching powder|PC|
+டாய்லெட் க்ளீனர்|Toilet cleaner|PC|
+காலின்|Colin|PC|
+ஓடோனில்|Odonil|PC|
+நாப்தலின் உருண்டை|Naphthalene balls|PC|பாச்சை உருண்டை
+ஆசிட்|Acid|PC|
+பெப்சோடென்ட் பேஸ்ட்|Pepsodent paste|PC|பெப்சோடென்ட்
+சென்சோடைன்|Sensodyne|PC|
+டாபர் ரெட் பேஸ்ட்|Dabur Red paste|PC|டாபர் ரெட்
+கோல்கேட் பவுடர்|Colgate powder|PC|
+கோபால் பல்பொடி|Gopal tooth powder|PC|
+டங் கிளீனர்|Tongue cleaner|PC|
+க்ளினிக் ப்ளஸ் ஷாம்பு|Clinic Plus shampoo|PC|க்ளினிக் ப்ளஸ்
+சன்சில்க் ஷாம்பு|Sunsilk shampoo|PC|சன்சில்க்
+ஹெட் அண்ட் ஷோல்டர்ஸ்|Head & Shoulders|PC|
+பாண்டீன் ஷாம்பு|Pantene shampoo|PC|பாண்டீன்
+சிக் ஷாம்பு|Chik shampoo|PC|சிக்
+மீரா சீயக்காய்|Meera shikakai|PC|மீரா
+கார்த்திகா சீயக்காய்|Karthika shikakai|PC|கார்த்திகா
+பாராசூட் எண்ணெய்|Parachute oil|PC|
+விவிடி எண்ணெய்|VVD oil|PC|விவிடி
+ஆம்லா ஆயில்|Amla hair oil|PC|
+நவரத்னா எண்ணெய்|Navratna oil|PC|நவரத்னா
+அஸ்வினி ஆயில்|Ashwini oil|PC|
+ஹேர் டை|Hair dye|PC|
+ஹென்னா|Henna|PC|மருதாணி பொடி
+பாண்ட்ஸ் கிரீம்|Ponds cream|PC|
+ஃபேர் அண்ட் ஹேண்ட்சம்|Fair and Handsome|PC|
+விகோ டர்மரிக்|Vicco Turmeric|PC|விகோ
+போரோலின்|Boroline|PC|
+போரோ ப்ளஸ்|BoroPlus|PC|
+வேஸ்லின்|Vaseline|PC|
+குட்டிகுரா பவுடர்|Cuticura powder|PC|குட்டிகுரா
+யார்ட்லி பவுடர்|Yardley powder|PC|
+கோகுல் சாண்டல் பவுடர்|Gokul Santol powder|PC|கோகுல் சாண்டல்
+கண் மை|Kajal|PC|
+ஸ்டிக்கர் பொட்டு|Bindi|PC|பொட்டு
+நெயில் பாலிஷ்|Nail polish|PC|
+ஷேவிங் கிரீம்|Shaving cream|PC|
+ஜில்லெட் பிளேடு|Gillette blade|PC|பிளேடு
+சீப்பு|Comb|PC|
+ஹேர் பேண்ட்|Hair band|PC|
+சேஃப்டி பின்|Safety pin|PC|ஊக்கு
+காட்டன் பட்ஸ்|Cotton buds|PC|
+பஞ்சு|Cotton|PC|
+பேண்ட் எய்ட்|Band-Aid|PC|
+விக்ஸ்|Vicks|PC|
+அமிர்தாஞ்சன்|Amrutanjan|PC|
+ஜண்டு பாம்|Zandu balm|PC|
+டைகர் பாம்|Tiger balm|PC|
+மூவ்|Moov|PC|
+ஈனோ|Eno|PC|
+கடுக்காய் பொடி|Haritaki powder|PC|
+கோடாலி தைலம்|Axe oil|PC|
+ஓடோமாஸ்|Odomos|PC|
+ஹிட் ஸ்ப்ரே|Hit spray|PC|
+எலி மருந்து|Rat poison|PC|
+கரப்பான் மருந்து|Cockroach killer|PC|
+எறும்பு மருந்து|Ant powder|PC|எறும்பு பவுடர்
+பாத்ரூம் பிரஷ்|Bathroom brush|PC|
+மாப்|Mop|PC|
+தென்னந்துடைப்பம்|Coconut broom|PC|ஈர்க்கு துடைப்பம்
+டஸ்ட் பின்|Dustbin|PC|
+குப்பை பை|Garbage bag|PC|
+ஸ்டீல் ஸ்கிரப்பர்|Steel scrubber|PC|
+அலுமினியம் ஃபாயில்|Aluminium foil|PC|
+டிஷ்யூ பேப்பர்|Tissue paper|PC|
+சில்வர் கப்|Silver cup|PC|
+பிளாஸ்டிக் டம்ளர்|Plastic tumbler|PC|
+ஸ்ட்ரா|Straw|PC|
+ரப்பர் பேண்ட்|Rubber band|PC|
+கயிறு|Rope|PC|
+நூல்|Thread|PC|
+ஊசி|Needle|PC|
+செல்லோ டேப்|Cello tape|PC|
+ஃபெவிகால்|Fevicol|PC|
+ஃபெவிக்விக்|Feviquick|PC|
+எம் சீல்|M-Seal|PC|
+ரப்பர்|Eraser|PC|
+ஸ்கேல்|Scale|PC|
+ஷார்ப்னர்|Sharpener|PC|
+ஸ்கெட்ச் பேனா|Sketch pen|PC|
+மார்க்கர்|Marker|PC|
+கவர்|Envelope|PC|
+பூஜை எண்ணெய்|Pooja oil|L|
+பன்னீர் பாட்டில்|Rose water|PC|ரோஸ் வாட்டர்
+சந்தனம்|Sandal powder|PC|
+மஞ்சள் குங்குமம்|Turmeric kumkum|PC|
+சைக்கிள் ஊதுபத்தி|Cycle incense|PC|சைக்கிள் பிராண்ட்
+தூபம்|Dhoop|PC|
+அகல் விளக்கு|Clay lamp|PC|
+தேங்காய் நார்|Coir|PC|
+சிகரெட் லைட்டர்|Lighter|PC|லைட்டர்
+கேஸ் லைட்டர்|Gas lighter|PC|
+எல்இடி பல்பு|LED bulb|PC|எல்ஈடி
+டார்ச் லைட்|Torch|PC|
+சுவிட்ச்|Switch|PC|
+ரீசார்ஜ்|Recharge|PC|
+மாட்டுத் தீவனம்|Cattle feed|KG|
+தவிடு|Bran|KG|
+பருத்திக்கொட்டை|Cotton seed|KG|
+புண்ணாக்கு|Oil cake|KG|
+கோழித் தீவனம்|Poultry feed|KG|
+நாய் உணவு|Dog food|PC|பெடிகிரி
+கரி|Charcoal|KG|

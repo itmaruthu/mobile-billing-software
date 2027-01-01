@@ -1,0 +1,52 @@
+package com.vaaikanakku.core
+
+/** What a price is quoted for. */
+enum class Base { KG, L, PC }
+
+/** What the shopkeeper said. [milli] = thousandths of the base unit in one of these. */
+enum class Unit_(val base: Base, val milli: Long) {
+    KG(Base.KG, 1000), G(Base.KG, 1), L(Base.L, 1000), ML(Base.L, 1), PC(Base.PC, 1000), DOZEN(Base.PC, 12_000);
+
+    companion object {
+        fun of(base: Base) = when (base) { Base.KG -> KG; Base.L -> L; Base.PC -> PC }
+    }
+}
+
+/** An item the shop sells. Money is always whole paise. [price] is null until the owner has said it once. */
+data class Item(
+    val id: Long,
+    val ta: String,
+    val en: String,
+    val base: Base,
+    val price: Long? = null,
+    val aliases: List<String> = emptyList(),
+    val sold: Int = 0,
+) {
+    /** All its names, made ready once for comparing. */
+    internal val folded by lazy { (listOf(ta, en) + aliases).map(::fold) }
+    internal val sounds by lazy { (listOf(ta, en) + aliases).map(::sound) }
+}
+
+/**
+ * One row of the slip.
+ * [qty] is in thousandths of [unit]. [rate] is a price for this bill only.
+ * [unclearPrice] was spoken but could be for one or for all. [worth] is "20 rupees' worth".
+ */
+data class Line(
+    val id: Long,
+    val itemId: Long? = null,
+    val name: String,
+    val heard: String = name,
+    val qty: Long = 1000,
+    val unit: Unit_ = Unit_.PC,
+    val rate: Long? = null,
+    val unclearPrice: Long? = null,
+    val worth: Long? = null,
+    val options: List<Long> = emptyList(),
+    val checked: Boolean = false,
+    /** A weighed item with a number like 100 and no unit: grams or kilos? */
+    val noUnit: Boolean = false,
+)
+
+/** Why a row is yellow. A bill cannot be made while any row has one. */
+enum class Doubt { WHICH_ITEM, PRICE_FOR_ONE_OR_ALL, NO_PRICE, WRONG_UNIT, SMALL_OR_BIG_UNIT, UNUSUAL }
