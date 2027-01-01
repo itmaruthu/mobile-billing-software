@@ -44,7 +44,9 @@ data class Line(
     val worth: Long? = null,
     val options: List<Long> = emptyList(),
     val checked: Boolean = false,
+    /** A weighed item with a number like 100 and no unit: grams or kilos? */
+    val noUnit: Boolean = false,
 )
 
 /** Why a row is yellow. A bill cannot be made while any row has one. */
-enum class Doubt { WHICH_ITEM, PRICE_FOR_ONE_OR_ALL, NO_PRICE, WRONG_UNIT, UNUSUAL }
+enum class Doubt { WHICH_ITEM, PRICE_FOR_ONE_OR_ALL, NO_PRICE, WRONG_UNIT, SMALL_OR_BIG_UNIT, UNUSUAL }

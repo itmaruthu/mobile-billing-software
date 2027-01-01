@@ -158,6 +158,7 @@ class Words(val lang: Lang) {
     val cameraDenied = w("ஸ்கேன் பண்ண கேமரா அனுமதி வேணும்", "Scanning needs camera permission")
     val packets = w("பாக்கெட் பொருட்கள்", "Packets")
     val checkPacket = w("பாக்கெட்டில் பேரைப் பாருங்க. MRP விலையை ஒரு தடவை போட்டா போதும்.", "Check the name on the packet. Enter the MRP once and it is remembered.")
+    val checkSize = w("எடை தெரியலை. பாக்கெட்டைப் பார்த்து பேரோட சேருங்க.", "The weight is not known. Add it to the name from the packet.")
     val haveIt = w("இது ஏற்கனவே என் லிஸ்டில் இருக்கு", "This is already in my list")
     val newBarcode = w("புது பார்கோடு. இது என்ன பொருள்?", "New barcode. Which item is this?")
     val close = w("மூடு", "Close")

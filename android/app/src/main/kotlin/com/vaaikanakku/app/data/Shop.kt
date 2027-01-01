@@ -105,7 +105,7 @@ class Settings(c: Context) {
     fun saveSlip(slip: Slip, customer: Long?) = p.edit {
         val rows = JSONArray(slip.lines.map { l ->
             JSONObject().put("id", l.id).put("item", l.itemId).put("name", l.name).put("heard", l.heard).put("qty", l.qty).put("unit", l.unit.name)
-                .put("rate", l.rate).put("unclear", l.unclearPrice).put("worth", l.worth).put("options", JSONArray(l.options)).put("checked", l.checked)
+                .put("rate", l.rate).put("unclear", l.unclearPrice).put("worth", l.worth).put("options", JSONArray(l.options)).put("checked", l.checked).put("noUnit", l.noUnit)
         })
         putString("slip", JSONObject().put("customer", customer).put("lines", rows).toString())
     }
@@ -117,7 +117,7 @@ class Settings(c: Context) {
         val lines = (0 until rows.length()).map { rows.getJSONObject(it) }.map { r ->
             val opts = r.getJSONArray("options")
             Line(r.getLong("id"), r.num("item"), r.getString("name"), r.getString("heard"), r.getLong("qty"), Unit_.valueOf(r.getString("unit")),
-                r.num("rate"), r.num("unclear"), r.num("worth"), (0 until opts.length()).map { opts.getLong(it) }, r.getBoolean("checked"))
+                r.num("rate"), r.num("unclear"), r.num("worth"), (0 until opts.length()).map { opts.getLong(it) }, r.getBoolean("checked"), r.optBoolean("noUnit"))
         }
         Slip(lines, (lines.maxOfOrNull { it.id } ?: 0) + 1) to o.num("customer")
     } catch (e: org.json.JSONException) { Slip() to null } catch (e: IllegalArgumentException) { Slip() to null }

@@ -54,17 +54,19 @@ def main(out, paths):
         code = (r.get("code") or "").strip()
         if not code.startswith("890") and "India" not in (r.get("countries_en") or "").split(","):
             continue
-        name, brand = tidy(r.get("product_name") or ""), tidy((r.get("brands") or "").split(",")[0])
+        name, brands = tidy(r.get("product_name") or ""), [tidy(b) for b in (r.get("brands") or "").split(",")]
+        brand = brands[0]
         if not valid(code) or not 3 <= len(name) <= 70 or not re.search("[A-Za-z]{3}", name) or re.search(r"[^\x20-\x7eéèêàâçôûîöüäñ’‘–®™°]", name):
             continue
         flat = lambda s: re.sub("[^a-z0-9]", "", s.lower())
-        if 2 <= len(brand) <= 25 and brand.isascii() and flat(brand) and flat(brand) not in flat(name):
+        known = any(len(flat(b)) > 2 and flat(b) in flat(name) for b in brands)  # "Britannia, Parle" on a Parle-G
+        if not known and 2 <= len(brand) <= 25 and brand.isascii() and flat(brand) and flat(brand) not in flat(name):
             name = brand + " " + name
         elif not brand and " " not in name:
             continue  # "Biscuits" alone says nothing about the packet
         name = re.sub("[®™]", "", name)
         q = size(r.get("quantity") or "")
-        if q and flat(q) in flat(name).replace("gms", "g").replace("gm", "g"):
+        if re.search(r"\d\s*(g|gm|gms|gram|grams|kg|ml|l|ltr|litre|liter)\b", name, re.I):  # what the name says wins
             q = ""
         seen = int(float(r.get("unique_scans_n") or 0))
         if code not in best or seen > best[code][0]:

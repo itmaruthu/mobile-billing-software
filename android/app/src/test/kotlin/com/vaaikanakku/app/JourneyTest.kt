@@ -123,6 +123,10 @@ class JourneyTest {
         ui.runOnUiThread { desk.scanned("8901063139329") }; see(w.haveIt); picture("22-known-packet")
         type("விலை / ஒன்று", "10"); tap(w.save); ui.waitUntil(5000) { total() == 10L }
         ui.runOnUiThread { desk.scanned("8901063139329") }; ui.waitUntil(5000) { total() == 20L }
+        ui.runOnUiThread { desk.scanned("8901719128462") }; see("Parle-G 100g"); picture("25-parle-g")
+        type("விலை / ஒன்று", "10"); tap(w.save); ui.waitUntil(5000) { total() == 30L }
+        ui.runOnUiThread { desk.scanned("8901719128462") }; ui.waitUntil(5000) { total() == 40L }; picture("26-scanned")
+        say("மிளகு 50"); picture("27-grams-or-kilos"); tap("50 கிராம்"); ui.runOnUiThread { desk.remove(desk.slip.lines.last()) }
         // Tamil in English letters
         ui.onNodeWithContentDescription(w.typeItem).performClick(); type(w.find, "sakkarai"); see("Country sugar"); picture("23-tanglish")
         type(w.find, "maggi"); see(w.packets); picture("24-packets"); ui.runOnUiThread { desk.back() }

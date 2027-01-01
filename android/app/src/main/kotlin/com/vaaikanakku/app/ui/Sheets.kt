@@ -159,6 +159,7 @@ fun NewItemSheet(d: Desk, s: Sheet.NewItem) {
     ItemForm(w.addNew, s.name, row?.unit?.base ?: Base.PC, null, hint = {
         if (s.why is Finding.ForBarcode && s.code != null) {
             Text(w.checkPacket, size = 17.sp)
+            if (!hasSize(s.name)) Text(w.checkSize, size = 17.sp, weight = FontWeight.SemiBold)
             TextLink(w.haveIt, { d.sheet = Sheet.Find(s.why) })
         }
     }) { n, b, p -> d.newItem(n, b, p, s.why, s.code) }

@@ -1,6 +1,6 @@
 # Open Food Facts contributors, openfoodfacts.org, Open Database License 1.0. Made by tools/products.py
 80177173	Ferrero Nutella	350g
-6111242100992	Jaouda Perly	100g
+6111242100992	Perly	100g
 3017620425035	Nutella	1kg
 5449000000996	Coca-cola Services Sa/nv Coca-Cola Original	330ml
 8901063139329	Britannia Bourbon	50g
@@ -33,8 +33,8 @@
 8901764061103	Diet Coke	330ml
 7622202225512	Cadbury Original Oreo	41.75g
 8901063371057	Marie Gold	
-8901764032912	Coca-Cola Sprite	250ml
 0075779311145	Florida Crystals Organic Raw Cane Sugar	
+8901764032912	Sprite	250ml
 8906021074766	Ruparel Foods Pvt.ltd Peanut butter	475g
 8901491101844	Lay's Potato Chips	50g
 8906010500368	Balaji Namkeen Tikha Mitha Mix	30g
@@ -45,11 +45,11 @@
 8901058903164	KitKat win gold	38.5g
 8901764112270	Coca Cola Zero Sugar	750ml
 8901009111631	Dabur Miswak	
-8904335603429	Yogabar 26g High Protein Oats Dark Chocolate	1kg
+8904335603429	Yogabar 26g High Protein Oats Dark Chocolate	
 8901262010016	Amul Pasteurized Butter	100g
-3948764032912	Coca-Cola Sprite	250ml
 8901571010790	Eno fruit salt	5g
 8902579002299	Parle Agro Smoodh chocolate	80ml
+3948764032912	Sprite	250ml
 5000171010025	John West Wild Pacific Red Salmon	210g
 8901491361026	Kurkure Masala Munch	41.5g
 8801043018470	Nongshim Toomba spicy & creamy stir fry	137g
@@ -97,16 +97,16 @@
 8901058005233	Kitkat mini chocolate coated wafer	11.9g
 8809416470511	Low PH good morning gel cleanser	150ml
 8902579002121	Parle Agro Appy Fizz Apple Flavoured Sparkling Drink	
-8901491103794	Pepsico Quaker Oats	400g
+8901491103794	Quaker Oats	400g
 8906004560767	Yellow Diamond Chulbule Tangy Tomato	
 8906021073424	Almazrah Peanut Butter	340g
 8901262150088	Amul Milk	200ml
-8901764032905	Coca cola Sprite	2.25l
 8901063093638	Good Day	
 8901030921667	Kissan	
 3168930007432	Lay's Chips barbecue	130g
 8901764362804	Minute Maid Pulpy Orange	250ml
 8901719117183	Parle Hide & Seek	100g
+8901764032905	Sprite	2.25l
 8901030824227	Unilever Boost	17g
 3948764112270	Zero cocacola	750ml
 7622202237416	Bournvita 13.4g	
@@ -123,7 +123,7 @@
 8992760223015	Oreo	119.6g
 8901764032301	Sprite	1l
 8901764972041	Thums Up XForce	400ml
-8906009070834	Unibic cashew badam cookies 500g	450g
+8906009070834	Unibic cashew badam cookies 500g	
 8909106018327	Boost	9g
 0850006000012	Coca Cola Coke Classic	
 8901764042300	Coca-Cola Thums Up	
@@ -272,7 +272,6 @@
 8901719135163	Chupa Chups Parle Monaco	
 8901764011252	Coca cola Original Taste 300ml can	
 8901764032271	Coca Cola Sprite 750ml	
-8901764175022	Coca-Cola Maaza Refresh Mango Drink	150ml
 8901764012303	Coke Coca-Cola	1l
 3282779035576	Eau thermale	50ml
 8904004402421	Haldiram's Halke Fulke Salted Potato Chips	15g
@@ -282,17 +281,18 @@
 8901030902390	knorr sweet corn Veg	
 8901491366229	Kurkure Solid Masti Masala Twisteez Crisps	61g
 8901491981552	Lay’s Chile Limon 20rs	55g
+8901764175022	Maaza Refresh Mango Drink	150ml
 8901058008050	Maggi	
 8901058017670	Maggi 280g	
 8903553601057	Mango Pickle	
 4897036691427	Monster Energy Drink 350ml	
 0733739016614	Now Foods Ultra Omega-3 Fish Oil	
 8901719129988	Parle Happy happy - Parl	31.5g
-8901719125478	Parle-G gold 75g	50g
+8901719125478	Parle-G gold 75g	
 8906032018513	Patanjali Doodh Biscuits	35g
 8906136651975	Pintola High Protein Muesli	
 8901314765352	Strong Teeth	100g
-8903754000062	Tata water 1ltr	1000ml
+8903754000062	Tata water 1ltr	
 8901764048319	Thums Up Charged berry bolt	250ml
 3564706633872	Torti surimi	500g
 8901058005639	2-Minute Noodles Masala	
@@ -347,7 +347,6 @@
 7622202818301	Dairy Milk	6.1g
 8901491990219	Doritos	
 8906120100137	Farmley Chia seeds	200g
-8901058010749	Fassi Maggie	280g
 8904004400755	Haldiram Aloo Bhujia sev	
 8904004403732	Haldiram moong dal	200g
 8909106070561	Horlicks Classic Malt	
@@ -360,6 +359,7 @@
 8901491003124	Lay's West Indies' Hot 'n' Sweet Chilli	90g
 8901764092152	Maaza Original 1.75ltr	
 8901058013665	Maggi Hot and Sweet	
+8901058010749	Maggie	280g
 8996001312490	Mayora Malkist Chocolate Flavored Sandwich Cracker Biscuits	
 8904043551548	Modern 100% Whole Wheat Bread	400g
 4084500488465	Old spice Deodorant	
@@ -376,13 +376,11 @@
 8904109400643	Saundarya aloe vera gel	150ml
 8901138825591	Sparkly White Herbal Toothpaste	75ml
 8908020415014	Ziggy DONUT CAKE	
-8906007283120	Adani Wilmar Fortune Soya Chunks	1kg
 8901262172448	Amul Chocolate Brownie	
 8901262151931	Amul Kadhai Doodh	200ml
 8901262010023	Amul pasteurised butter	
 8901262150064	Amul Taaza 1ltr	
 8901262071703	Amul Twilight Tryst Single Origin Dark Chocolate	
-8906007280969	AWL Agri Business Limited Fortune Premium Kachi Ghani Pure Mustard Oil	1l
 8901725007096	Bingo Potato Chips Salted	21.4g
 8901725118938	Bingo Tedhe Medhe	19.2g
 8901063014145	Britannia Industries Ltd Vita Marie Gold	150g
@@ -398,6 +396,8 @@
 8903363012043	DMart Swaad Makhana	
 8902346012353	Fdc Limited Oral Rehydration Salts I.P. Electral	21.8g
 8000500418512	Ferrero Schokobons crispy	
+8906007280969	Fortune Premium Kachi Ghani Pure Mustard Oil	1l
+8906007283120	Fortune Soya Chunks	1kg
 0051111407592	Freaking Protein Oats Birthday Cake Protein Oats	
 8904063240217	Haldiram's	
 8904004400779	Haldiram's Aloo Bhujia	
@@ -483,7 +483,6 @@
 8901138506377	Himalaya Besleyici El & Vücut Kremi	50ml
 8906067023889	hk vitals Fish Oil	
 8901725015886	Itc Limited Dark Fantasy Choco Fills	
-8901725016562	Itc Sunfeast 5-grain Digestive	800g
 8906041150501	Katraj Dairy Pasteurised Buttermilk	500ml
 8901499027610	Kellogg's Choco Millet Muesli	
 8901499008169	Kellogg's Chocos	
@@ -517,6 +516,7 @@
 8901491103800	Quaker Oats	1kg
 8906152240115	Shree Mahalaxmi Punch Farsan	
 8902579003609	Smoodh Flavoured Milk	80ml
+8901725016562	Sunfeast 5-grain Digestive	800g
 8901725015428	Sunfest Sunfeast marie light Vita Orange	
 8909081005107	Sunfest Sunfeast MOMS MAGIC Ghee Roasted Nuts	
 8901709007753	Sunny Sun Lite Refined Sunflower Oil	
@@ -682,7 +682,6 @@
 7622202304309	Cadbury hot chocolate pwd 200g	
 7622202031618	Cadbury Nutties	30g
 8904132975392	Campa Cola	200ml
-8906013030015	CG Foods Wai Wai	75g
 8906031251263	Chakote Suji Toast	
 8908019319095	Chakote Yummy Tomato Potato Chips	
 8906063160359	Chatpati Bhel	
@@ -696,7 +695,7 @@
 8901207025372	Dabur Honey	500g
 4061445096726	Davidoff Rich aroma	100g
 8901246003492	Del monte	
-8901396354604	Dettol 550ML	550g
+8901396354604	Dettol 550ML	
 8901396324584	Dettol Liquid Handwash	200ml
 8906049252481	Diwadakar's Ajit Sandwich bread	
 8903363008275	Dmart Premia Roasted Yellow Chana	200g
@@ -755,6 +754,7 @@
 8904083300021	Milky Mist Paneer	200g
 8904083302063	Milky Mist Yogurt	
 89008492	Milkybar	10g
+8902080364343	Mountain dew 2ltr	
 8906116957585	Muscle blaze Oats	
 8904327600351	Myfitness Chocolate Peanut butter smooth	
 89080146	Nescafe classic	90g
@@ -775,7 +775,6 @@
 8904422702233	Patanjali Cow Ghee	1l
 8904422711365	Patanjali Nariyal Biscuit	
 8901491002912	PepsiCo 20 RICE, CORN & DAL WITH Kurkure Schezwan Ching's	
-8902080364343	Pepsico Mountain dew 2ltr	
 8908010900636	Pintola Wholegrain brown rice cakes unsalted	
 8903363001108	Premia Badam	
 8886467122392	Pringles ( Original )	107g
@@ -805,6 +804,7 @@
 8906016102665	Varna Dahi	
 8901030913013	Vaseline health brightening	725ml
 8906007780056	Vikram Kadak Dust Tea	
+8906013030015	Wai Wai	75g
 8929752286352	Wheat Flour Superkaki	5kg
 8901491363020	10 Chilli Chatka	
 8901725121747	Aashirvaad Superior MP Atta	1kg
@@ -850,6 +850,7 @@
 8901063012554	Britannia Milk BIKIS CLASSIC	115g
 8901063155497	Britannia Tiger Krunch Coconut	75g
 8901063014459	Britannia Vita Marie GOLD	166.8g
+8901063146488	Britannia winking cow vanilla 180ml	
 7622202030840	Cadbury Bournville 50% Dark	
 7622202818783	Cadbury Cake Choc Layered	19g
 7622202815096	Cadbury Dairy Milk Crackle Chocolate	10.5g
@@ -858,7 +859,7 @@
 7622202216725	Cadbury Gems	
 7622202216749	Cadbury Gems	23.7g
 7622202335488	Cadbury Nutties Chocolate 30G	
-7622201756918	Cadbury Oreo Vanilla 481.25g	581.25g
+7622201756918	Cadbury Oreo Vanilla 481.25g	
 8904132975507	Campa Orange Flavour	500ml
 8902979001724	Cavins Masala Chaasa 180 ml	
 8906005274151	Cetaphil cream	
@@ -917,7 +918,6 @@
 8901138825614	Himalaya herbals	
 8901138110666	Himalaya Liv.52	200ml
 8901138110710	Himalaya Liv.52	
-8901030959776	Hindustan Unilever Ltd Kissan Peanut Butter Crunchy	350g
 8906068761285	Honey organic	
 8901030976063	Horlicks	1kg
 8909106074774	Horlicks	
@@ -930,6 +930,7 @@
 8906003105044	Khatta Meetha	
 8908000848030	Kirti Gold Refined Sunflower Oil	
 8901030831720	Kissan mix fruit jam 700g	
+8901030959776	Kissan Peanut Butter Crunchy	350g
 8901030900297	Knorr Hong Kong Manchow Soup	
 8901719135309	Krack Jack Rs	
 8901491502030	Lay's American Style Cream & Onion Flavour	12.3g
@@ -1028,7 +1029,6 @@
 19015958	Veg hakka	
 4987176191359	Vicks Inhaler	
 8901808000785	WeikField Cocoa powder	50g
-8901063146488	Winkin' Cow Britannia winking cow vanilla 180ml	
 8906095126927	WONDERLAND Foods Zahidi Dates	500g
 89007877	Wrigley-s	
 8906004563539	Yellow Diamond Pipes - Salted Crunch	
@@ -1036,7 +1036,6 @@
 8904335600800	Yoga bar Rolled Oats	400g
 8906089153052	Zaara Basmati Rice	5kg
 8901491000192	20rs Doritod cheese flavor	50g
-8904145911257	Abbott Ensure Vanilla Flavour	375g
 8901512540409	Act Ii Chilli Surprise	
 8901512540102	Act II Classic Salted	40g
 8906127551703	Alpino Oats - Classic Coffee	1kg
@@ -1070,7 +1069,7 @@
 5000159567435	Bounty M Bounty Coconut Bar	
 8901063338593	Britannia 100% Whole Wheat Brown Bread	
 8901063017399	Britannia 5050 maska chaska (300g)	
-8901063017559	Britannia 5050 Potazos 71.5g	29g
+8901063017559	Britannia 5050 Potazos 71.5g	
 8901063401082	Britannia cheese cube	200g
 8901063368750	Britannia Fudge It! Choco Brownie	
 8901063092402	Britannia Good Day	
@@ -1084,7 +1083,6 @@
 7622202309908	Cadbury Bournvita 500g pet	
 7622202329630	Cadbury Brownie	
 7622202274152	Cadbury CHOCO BAKES	
-7622202334009	Cadbury Dairy Milk	11g
 7622202346385	Cadbury Dairy Milk	100g
 7622202271861	Cadbury Dairy Milk Silk Bubbly Chocolate	46g
 7622202290756	Cadbury Dairy Milk Silk Ganache	
@@ -1117,6 +1115,7 @@
 8908001246729	Crax Natkhat Classic	82g
 8901207019234	Dabur Hajmola	
 8901207027321	Dabur Red Paste	
+7622202334009	Dairy Milk	11g
 7622202329555	Dairy Milk Fruit And Nut	
 6291108230541	Date Crown Emirates Dates	
 6291100213146	Date Crown UAE by	500g
@@ -1129,6 +1128,7 @@
 3948764362309	Drink Minute maid pulpy orenge	1l
 8908002192018	Endura Mass Chocolate Flavour	
 8902346050560	Enerzal Orange Flavour	75g
+8904145911257	Ensure Vanilla Flavour	375g
 8906059636936	Epigamia Everyday Yogurt Mango	75g
 8906059635007	Epigamia GREEK YOGURT natural	85g
 8904198805077	Euro Farali Chiwda Mitha	
@@ -1195,7 +1195,7 @@
 0690225101103	KRBL limited India gate super Basmati rice 1.5 kg	
 8901491103046	Kurkure Green chutney	33g
 8901491380010	Kurkure Solid Masti Masala	
-8901491000772	Lays american onion 80gm	82g
+8901491000772	Lays american onion 80gm	
 8901491981538	Lay’s Chile Limon	25g
 8906161390580	Let's Try Potato waffers	60g
 8901764052538	Limca	
@@ -1243,7 +1243,6 @@
 8901058867015	Nescafe Gold Blend Instant Coffee	50g
 8901058898330	Nestle Nescafe choco mocha	180ml
 8901058004809	Nestle nutrition Nestle classic	
-8901014011117	Nissin Top Ramen Atta Masala Noodles	
 6001051000036	Nivea 400ML Cocoa Butter Lotion	
 8904256008198	Nourishing Lotion Body Milk	
 8906032016571	Nutrela Soya Chunks	220g
@@ -1329,6 +1328,7 @@
 8906090575546	Too Yum K-Bomv Ramen	80g
 8906090572118	Too Yumm Karare	70g
 8908007139056	Top Gold Jeera Masala	
+8901014011117	Top Ramen Atta Masala Noodles	
 8908018651530	Troovy The Healthy Ragi Chips	
 8902080002023	Tropicana Mixed Fruit Delight	180ml
 8906009079813	Unibic Choco Chip Cookies	600g
@@ -1526,7 +1526,6 @@
 6926858900948	Dahaoda Butter Seeds of Sunflower	
 8906010916008	Dairy Day Choco Bar ,choco Vanilla Stick	
 7622202237973	Dairy milk	6.3g
-8906048500668	Danone Protinex Rich Chocolate Flavour 400g Jar	
 8909081003844	Dark fantastic Sunfeast sandwich cream	
 8909081003851	Dark Fantasy sandwich cream choco cream	
 8901537074934	Dawat pulav basmati rice 500g	
@@ -1559,7 +1558,6 @@
 8906120108126	Farmley Peri Peri Makhana	
 8906120100151	Farmley Pumpkin Seeds	200g
 4008400351926	Ferrero Hanuta Minis	200g
-8000500066027	Ferrero Kinder Bueno	43g
 8000500126936	Ferrero Rocher	50g
 8906007281089	Filtered Groundnut Oil	
 8906008811117	Fortune Maida Refined Wheat Flour	500g
@@ -1636,7 +1634,6 @@
 8901030872693	Hellmann's Real mayonnaise	800g
 8904089974844	Heritage Milk Shake	180ml
 8901071706834	HERSHEY'S SYRUP 623g	
-3154230805458	Herta Tarte en or	690g
 8901138500306	Himalaya Herbals Ayurvedic Dental Cream	100g
 8901138512187	Himalaya Neem.face Wash 50ML	
 8901138500757	Himalaya Pilex Tab	
@@ -1650,8 +1647,6 @@
 8906002730124	Instant Khaman Mix	
 8901725001308	Itc Bingo Potato Chips Cream & Onion	52g
 8901725004682	Itc farmlite oats & chocolate Cookies	150g
-8909081000867	Itc Right Shift Jaggery Ragi Cookies	
-8909081005077	Itc Sunfeast Glucose Biscuits	92g
 8901725135218	Itc Sunfeast Yippe	
 8908000870178	Jaimin Dry Fruit Samosa	
 0795152983935	Kairali Millet Bread	200g
@@ -1665,6 +1660,7 @@
 8901499010711	Kellogg'sCHOCOS	250g
 8901499023742	Kellogg’s Millet Muesli	1kg
 8904304338307	Kilimaa Feuilles de moringa séchées	100g
+8000500066027	Kinder Bueno	43g
 8906014201209	Kio Karpin Hair Oil	100ml
 8901030980107	Kissan Hazelnut Choco Peanut Spread	
 4901034831706	Kissan Mixed Fruit Jam	500g
@@ -1722,7 +1718,7 @@
 8906098790958	Marbella Peanut Butter	400g
 8906005618177	Marble Cake	
 8904422705319	Marie Biscuit	225g
-8906033741465	McVitie's Mcvitites 959 g	959.1g
+8906033741465	McVitie's Mcvitites 959 g	
 8906033740963	Mcvities BOUrBON	100g
 8908004539101	Merc Corn on cob	
 8906003382247	Miel pur d'abeilles	
@@ -1824,7 +1820,6 @@
 8902579000387	Parle Agro Appy	150ml
 8902579002046	Parle Agro Appy fizz	600ml
 8902579002589	Parle Agro Smoodh Chocolate Hazelnut	80ml
-8902579003654	Parle agro Smoodh toffee caramel	150ml
 8901719122217	Parle Crack jack	
 8902579000738	Parle Frooti	150ml
 8901719135477	Parle G gold	1kg
@@ -1864,6 +1859,7 @@
 8886467129124	Pringles Scorching Red Hot Chilli	
 8906123570036	Pritam's Mast Cha	
 8906029790033	Priyagold Snakker	24g
+8906048500668	Protinex Rich Chocolate Flavour 400g Jar	
 8901774002141	Punjabi Chhole Masala	100g
 8901491702188	Quaker Oats	
 8908012768043	R M Maharaj Kaka Jeera	50g
@@ -1877,6 +1873,7 @@
 8901888040350	Real fruit power mixed fruit 1ktr tpk	1l
 8901888006363	Real mixed fruit tpk	180ml
 8901888090348	Real Orange 1ltr	
+8909081000867	Right Shift Jaggery Ragi Cookies	
 8906009532158	Rite bite Max Protein Ultimate	100g
 8906009537023	RiteBite Max Protein Millet Wafer	
 8906009532882	RiteBite Max Protein Peri Peri 7 Grain Protein Snack	32g
@@ -1899,6 +1896,7 @@
 8902080404117	Slice	1.2kg
 8908006217038	Slurrp farm Choco Ragi Cookies	80g
 8908006217090	Slurrp farm Millet Pancake	
+8902579003654	Smoodh toffee caramel	150ml
 8902579003647	Smoodh Toffee Caramel Milk	85ml
 8906033531394	Snapin Chilli Flakes	7g
 8906064511297	Sneha Select White Eggs	
@@ -1920,6 +1918,7 @@
 8901725112776	Sunfeast Caker 23gm	
 8909081002342	Sunfeast Dark Fantasy Choco Rolls	
 8909081007255	Sunfeast Dark Fantasy ChocoRolls	9g
+8909081005077	Sunfeast Glucose Biscuits	92g
 8909081011863	Sunfeast Mom's Magic Cashew & Almond Cookies	
 8901725004668	Sunfeast Oats & Almonds Cookies	
 8901725019761	Sunfeast Sitaphal Smoothie	
@@ -1930,6 +1929,7 @@
 8906191580067	Sunny Refined Soyabean Oil	
 8908024977747	Super You Yeast Protien Unflavoured	
 8906033592203	Suruchi Tomato Ketchup	
+3154230805458	Tarte en or	690g
 8901052006045	Tata Agni elaichi chai	
 8904043926612	TATA Salt Himalayan Rock Salt	1kg
 8904043902326	Tata Sampann Poha Flaked Rice	1kg
@@ -2191,7 +2191,6 @@
 8901063146457	Britannia winking cow chocolate 180ml	
 8906011145018	British Biologicals B-Protin Chocolate Flavour	200g
 8901030877124	Brooke Bond Red Label	
-8909106024434	Brooke Bond Taaza	33g
 8901030658761	Brooke Bond Taj Mahal tea leaves 500 g	
 8904022900084	Brown Bread	
 0690225106542	Brown Rice India gate 1 kg	
@@ -2228,7 +2227,7 @@
 8901192214119	Catch Chicken Masala	100g
 8901192215864	Catch peri peri	100g
 8901192215802	Catch Schezwan Culinary Paste	
-8902979050883	CavinKare Cavin's Vanilla Milkshake 180ml	200ml
+8902979050883	CavinKare Cavin's Vanilla Milkshake 180ml	
 8902979005326	Cavins Cold Coffee 180ml	
 0842595106121	Cellucor C4	390g
 8901393024814	Center Fresh Mints	
@@ -2296,7 +2295,6 @@
 7622201761530	Dairy Milk Fruit & Nut Silk	
 8901047812064	Dal Palak	300g
 8906048500361	Danone Protinex Original	400g
-8906048502105	Danone Protinex Rich Chocolate Flavour	200g
 6291100212606	Date Crown Bumaan	500g
 8908020017195	Deconstruct Sunscreen	
 8908014463007	Deepak Bhagar 500 g	
@@ -2539,7 +2537,6 @@
 8901030971877	Intensive Care Deep Moisture	600ml
 8906168740968	Isabgol	100g
 8901725121754	Itc Aashirvaad	
-8909081008269	Itc Limited Sunfeast MOM'S MAGIC ghee roasted cashew & almond biscuits	
 9089898000003	J.s. Varakhwala Boby Saffron	
 8904067711164	Jabsons Roasted peanuts Hing Jeera	15g
 8906003511784	Jalani Pudina Aam Panna	500g
@@ -2817,7 +2814,7 @@
 8901719113451	Parle 20-20 Cashew Cookies	
 8901719139994	Parle 20-20 Cashew Cookies	34.4g
 8902579004309	Parle Agro SMOODH Kesar Badam	80ml
-8901719116520	Parle Bode&seek 120g(26)	250g
+8901719116520	Parle Bode&seek 120g(26)	
 8902579107048	Parle Bottled water	500ml
 8901719107870	Parle Choco rolls	12.5g
 8901719656828	Parle Fab !	100g
@@ -2863,7 +2860,6 @@
 8902080404094	PepsiCo Mango Slice	600ml
 8902080000722	Pepsico Slice	125ml
 8902080002528	PepsiCo Sting Blue Current	250ml
-8902080100637	Pepsico Sting Energy Classic Kick	
 8901393004007	Perfetti HappyDent Wave	14.7g
 8901393017953	Perfetti Mentos - Mint Flavour, Chewy Toffee	36.4g
 8908001753722	Pet Sapha Sagar	
@@ -2889,6 +2885,7 @@
 8901117249998	Prolyte ORS Apple Flavour	200ml
 8906112993723	Protein Chef Double Protein Brown Bread	270g
 8906048501450	Protinex creamy vanilla	400g
+8906048502105	Protinex Rich Chocolate Flavour	200g
 8906185460573	proV Indian Raisin	
 8908011491621	proVmini Almonds Roasted and Salted	18g
 8904013000014	Psyllium husk	
@@ -2935,13 +2932,13 @@
 8939115680314	RO RE Energy Drink	
 8904067702537	Roasted Peanuts	
 8908023866073	Roselo Pistachio	
-9003579000410	Royal canin Rc Cat Wet Fcn Hairball 85GR	
+9003579000410	Royal canin Rc Cat Wet Fcn Hairball 85GR	85g
 5410056186699	Royco Minutesoep X3 Groenten Supreme	
 8906032010371	Ruchi No. Q Vanaspati	
 8901088155458	Saffola Gold	3l
 8901088017381	Saffola Gold 1 Ltr pouch	
 8901088068741	Saffola Masala Oats - Peppy Tomato	38g
-8901088129817	Saffola Masala oats 550g	500g
+8901088129817	Saffola Masala oats 550g	
 8901088055772	Saffola Oats	1kg
 8901088155496	Saffola oats	500g
 8901088034593	Saffola Safola Active - Multi-source Edible Oil	1l
@@ -2975,6 +2972,7 @@
 8904083308065	Spiced Butter Milk	
 8901764692017	Sprite Carbonate Water	
 8908002979336	Srilalitha Rice Rawa / Vari Nooka	
+8902080100637	Sting Energy Classic Kick	
 8901662038153	Suhana Instant Mix Khaman Dhokla	200g
 8901662027010	Suhana mutter paneer mix	
 8904132901681	Sun Crush	
@@ -2990,6 +2988,7 @@
 8901725132804	Sunfeast Dark Fantasy Sandwich Crème	
 8909081000300	Sunfeast Dark Fantasy Sandwich Crème Vanilla Flavoured Crème	83g
 8909081002199	Sunfeast Fantastik	
+8909081008269	Sunfeast MOM'S MAGIC ghee roasted cashew & almond biscuits	
 8901725111670	Sunfeast Tricolor pasta	
 8901725135232	Sunfeast Yippe	
 8909081005251	Sunfeast Yippee Noodles	72.6g
@@ -3008,6 +3007,7 @@
 8906169990430	Sweet Karam Coffee Kerala Tapioca Chips	
 8906169990003	Sweet Karam Coffee Ribbon Pakoda	
 8809111630258	T'Best Peace Juice Drink With Real Fruit Pulp	238ml
+8909106024434	Taaza	33g
 8906002005789	Tandoori veg mayonnaise	
 7622202051647	Tang orange 500g pp	
 7622202051609	Tank Lemon	
@@ -3108,7 +3108,7 @@
 8906002488520	Wrigley s Doublemint	
 8902433040207	Wrigley's Boomer Bubble Gum	18.6g
 8906004561061	Yellow Diamond Aloo Bhujia	
-8904335602392	Yoga Bar Daily 10g Protein Bar	50g
+8904335602392	Yoga Bar Daily 10g Protein Bar	
 8904335600329	Yoga Bar Dark Chocolate And Cranberry Muesli	40g
 8904335605737	Yoga Bar High Protein Oats Dark Chocolate	50g
 8904335602606	Yoga Bar Instant Oats+	900g
@@ -3169,7 +3169,6 @@
 8904011302844	Aavin Gold Milk	500ml
 8904011301595	Aavin Green Magic Standardised Milk	500ml
 8902246014273	AB InBev Budweiser Beats	250ml
-8904145912377	Abbott Pedia Sure Vanilla Delight Flavour	400g
 8906019642960	Abbott Solspre	100ml
 8901526599141	Absolut Repair	
 8901512890504	Act 11 Nachos	60g
@@ -3336,7 +3335,6 @@
 8901088116268	Awla Nihar Natural	140ml
 8939120144764	Awsum Mawa Cake	40g
 8909081935756	B Natural	
-8909081006197	B Natural Coconut Water with Litchi	750ml
 8901725105167	B Natural Guava juice	
 8908018963022	Babus Riceflakes Chiwda	
 8901774002455	Badshah Mumbai Bhaji Pav Masala	100g
@@ -3477,6 +3475,7 @@
 8901571000043	Boost Plain	500g
 8410179101118	Borges Extra virgin olive oil	1l
 8901248126373	Boro plus body lotion	
+7622201423155	Bourn vita	500g
 7622202207754	Bourn Vita Biscuits	111.6g
 7622202207778	Bourn Vita BISCUITS	
 7622202850844	Bournvita Zero Added Sugar	
@@ -3524,7 +3523,6 @@
 8901063151321	Britannia Good Day cashew cookies	
 8901063004207	Britannia Good Day Chocochip Cookies	111g
 8901063092433	Britannia Good day cookies	
-8901063091023	Britannia Good Day Harmony	120g
 8901063092747	Britannia Good day Rs, 5	
 8901063029415	Britannia Industries Ltd Jim Jam	150g
 3948063029422	Britannia Jim jam	100g
@@ -3605,7 +3603,6 @@
 8901233036625	Cadbury 5star	25g
 7622202819384	Cadbury 5star Mini Treats 266.6g	
 7622202335624	Cadbury almond treat	
-7622201423155	Cadbury Bourn vita	500g
 7622202325939	Cadbury Bournville	
 7622202325991	Cadbury Bournville 50% Dark Chocolate	
 7622202823831	Cadbury bournville Orange 50%	
@@ -3672,7 +3669,7 @@
 8901192114006	Catch Sprinkler Black Pepper	50g
 3336590080045	Cauvin Huile D'olive Vierge extra	1l
 8902979010559	Cavin's Belgian Chocolate Milkshake	170ml
-8902979050890	Cavin's Strawberry Milkshake 180ml	1l
+8902979050890	Cavin's Strawberry Milkshake 180ml	
 8902979005319	Cavinkare Maa Guva juice	
 8902979007726	Cavinkare Maa Mango Drink	
 8901372204282	Cello Fridge Door Canister	1l
@@ -3739,6 +3736,7 @@
 8901764052279	Coca-Cola Limca lime lemon drink 750ml	
 8906044996106	Coco Frut Stawberry	
 8920059524000	Coconut Toffee	
+8909081006197	Coconut Water with Litchi	750ml
 8901725012953	Coffee-Mate sunfeast Marie light 10 MRP	
 8901117289239	Cofsils Cough Drops	
 8901314009067	Colgate ACTIVE SALT	
@@ -3823,8 +3821,6 @@
 8901207047879	Dabur Honey Squeezy	225g
 3948888005717	Dabur Lemoneez	250ml
 8901207006845	Dabur pudina Hara active	
-8901888005410	Dabur Real activ 100% mixed fruit juice	1l
-8901888005397	Dabur Real active 100% orange juice	1l
 8901207024559	Dabur Real Fruit Power Alphonso Mango Nectar	1l
 4796008920056	Dabur Real Real Fruit Power Orange	1l
 8901207002724	Dabur Trifla Churn	
@@ -3846,7 +3842,6 @@
 8909081010552	Dark Fantasy Swiss Roll	
 8901595852352	Dark Sauce	
 8901725001735	Darkfantasy) Vanilla Creme	
-6291100213160	Date Crown Khenaizi Dates	500g
 8906009994185	Dates ELite	
 8906009994291	Dates Pudding Cake	140g
 8904422704329	Dates Syrup	
@@ -4121,6 +4116,7 @@
 8908018499002	Golden Tree Zahidi Dates	
 8901063093720	Good Day cashew cookies	
 8901063158085	Good day Choco Chunkies	
+8901063091023	Good Day Harmony	120g
 8902901223927	Good Life Almond 500gm	
 8902901231373	Good Life hing	50g
 8902901027945	Good Life Iodised Salt	1kg
@@ -4350,7 +4346,7 @@
 8906008815528	Hyderabadi biryani	
 8906087772941	Hydra gel	50g
 8905532004736	Hygen packs pvt ltd Nafed mango	200ml
-8090011773538	Hyoxy Mineral Water 1 Ltr 20 Rs	1000ml
+8090011773538	Hyoxy Mineral Water 1 Ltr 20 Rs	
 8901544064461	Iconiq White Whiskey	
 8906020580565	Id Creamy Thick Curd	
 8906020580350	iD Fresh Frozen Pineapple Pulp	500ml
@@ -4386,7 +4382,6 @@
 8901725013004	Itc Marie light family pack	924g
 8901725005214	Itc Power up Atta Noodles	298.8g
 8909081001550	Itc Sunfeast Farmlite Digestive High Fibre	133g
-8901725015435	Itc Sunfeast Marie Light Vita Orange	95.6g
 8901725006358	Itc Sunfeast Smoothies Strawberry with Chia Seeds 300ml	
 8904067704920	Jabson's Mathri	
 8904067700137	Jabsons Chana Jor	160g
@@ -4447,7 +4442,7 @@
 8901499009623	Kellogg's Chocos Fills	250g
 8901499011039	Kellogg's Corn Flakes Strawberry Puree	21g
 8901499008381	Kellogg's Corn Flakes with Real Strawberry Puree	
-8901499010216	Kellogg's Corn Flakes1.20 kg	260g
+8901499010216	Kellogg's Corn Flakes1.20 kg	
 8901499008343	Kellogg's CornFlakes Almond Honey	
 8901499010469	Kellogg's muesli nuts delight	
 8901499027511	Kellogg's Multigrain+ Corn Flakes	
@@ -4473,6 +4468,7 @@
 8906044470361	Khamang Chikki	100g
 8906126394592	Khari foods Premium chia seeds	
 8904063231826	Khatta Meetha	
+6291100213160	Khenaizi Dates	500g
 8906156488544	Khetika Premium Mithila Makhana - 200g	
 6262207900062	Kimia Black Dates	500g
 0710497449236	Kimia Gold	500g
@@ -4589,6 +4585,7 @@
 8906006720107	Lion Qyno Dates	250g
 8906006720138	Lion Qyno Dates 500gm	
 8906006720039	Lion Seedless Dates	200g
+8901030779312	Lipton Green Tea	
 8901030987403	Lipton GREEN TEA CLEAR & LIGHT 250 g	
 8901030987397	Lipton green tea clear and light	
 8901030779640	Lipton GREEN TEA LEMON ZEST	
@@ -4760,6 +4757,7 @@
 8906135191601	Moi Soi Popping Bobba Lychee	330ml
 8906065541378	Moisoft Cleanser	125g
 8901138500054	Moisturizing Aloe Vera Face Wash	150ml
+8229300996734	Mokto Mojito	400ml
 8906084414196	MOM (Meal of the Moment) MOM Roasted Makhana Cheddar Cheese	64g
 8901725019334	Mom's Magic	
 8901725119416	Mom's Magic	
@@ -4891,6 +4889,7 @@
 8906099640726	Neo Krunchy	
 8901058016802	Nescafe Classic	
 8901058841114	Nescafe Classic	100g
+89006733	Nescafe Classic Pure Coffee	25g
 8901058864182	Nescafe gold	
 8901058011401	Nescafe Ice Roast	90g
 89008430	Nescafe Iced Latte	180ml
@@ -4904,7 +4903,6 @@
 8901058117226	Nestle Everyday Shahi Ghee 1 Ltr	
 8901058005752	Nestle la laitiere A+ Masala Millet	40g
 8901058100600	Nestle Milkmaid Condensed Milk Tin	
-89006733	Nestle Nescafe Classic Pure Coffee	25g
 8901058001877	Nestle nutrition Nestle Crunch Wafer	8.9g
 8901058869408	Nestle, EveryDay	400g
 8906102430641	Neuherbs Omega 3 Fish Oil Supplemeny	
@@ -4920,7 +4918,6 @@
 8901560230314	NiLoNs	
 8906015580235	Nisha mehndi 15 MRP	
 8901014000401	Nissin Nisina Noodles	400g
-8901014000395	Nissin Top Ramen Curry	
 8906069491433	Nitya Malabar Parotta	
 42204244	Nivea Creme	60ml
 4005900491879	Nivea Deep Impact Roll On	50ml
@@ -5097,14 +5094,13 @@
 8906098790941	Peanut butter crunchy	
 8901030871030	Pears Oil-Clear Glow	75g
 8901030050114	Pear’s Hand Wash	
+8904145912377	Pedia Sure Vanilla Delight Flavour	400g
 8904106855248	Pentonic Ball Pen	
 8901565000486	Peppy Tomato Discs	
 8902080001286	Pepsi black	500ml
 8902080000104	Pepsi Peps	300ml
-8934588232114	Pepsi Sting Energy	320ml
 8901491103787	Pepsico Flocon d'avoine pour poridg	
 8901491981699	Pepsico Lay's magic masala	
-8901030779312	Pepsico Lipton Green Tea	
 8902080204564	Pepsico Mirinda	
 8902080001156	Pepsico Pepsi	
 8901393025798	Perfetti Sour Tubes	
@@ -5134,6 +5130,7 @@
 8906189580857	Pluckk Freshly Frozen Grated Coconut	200g
 8906118414215	Plum Rice Water & Niacinamide 3% Toner	150ml
 89009871	Polo	
+8901030989810	Pond's Bright Miracle Activated Charcoal Detox Face Wash	200g
 8901030865466	Pond's Light Moisturiser for soft glowing skin	50ml
 8901030865411	Pond's Light Moisturizer	200ml
 8901030868986	Pond's Magic	
@@ -5223,6 +5220,8 @@
 8908022408588	RDM Foods RDM Roasted Biscuit Delux	500g
 8901207032493	Re real fruit power ping guava	1l
 8908017667150	Ready to Serve Carbonated Water (Sweetened Carbonated Beverage)	200ml
+8901888005410	Real activ 100% mixed fruit juice	1l
+8901888005397	Real active 100% orange juice	1l
 8906019564316	Real Bites! Chana Jor Garam	400g
 8901888006578	Real Cranberry	180ml
 8901207043208	Real Guava Vitamin Boost	
@@ -5314,7 +5313,6 @@
 8906036300348	Shree Rajgira Laddu	
 8906067210258	Shree Siddhivinayak	
 8906013661431	Silver Soya Refined Soyabean Oil	1l
-8904043906935	Simply Better Tata Simply Cold Press Sesame Oil 1 Ltr	
 8901016000058	Singh Surjeet	
 8908001025010	Siruvani Packaging Drinking Water	
 8906151420020	Sitashree Lakshminarayan Chiwda	500g
@@ -5363,7 +5361,7 @@
 8907525040189	Sprite 1 litre	
 8992761002022	Sprite 390ml	
 8901764031250	Sprite Lemon drink 300ml can	
-8229300996734	Stallion Drinks Mokto Mojito	400ml
+8934588232114	Sting Energy	320ml
 0890497000412	Stone Fire Naan rounds original	360g
 8904272601311	Storia Coconut Water	750ml
 8904272602677	Storia Coconut Water	
@@ -5403,6 +5401,7 @@
 8909081013744	Sunfeast Mango Smoothie with Chunks	
 8901725013028	Sunfeast Marie Light	162g
 8901725114961	Sunfeast Marie Light	1kg
+8901725015435	Sunfeast Marie Light Vita Orange	95.6g
 8901725004545	Sunfeast milk shek 300ml pet	
 8909081008276	Sunfeast mom's magic 183g	
 8901725119423	Sunfeast Moms magic Cashew & Almonds	197g
@@ -5429,7 +5428,6 @@
 8901725000646	Sunfest Mom magic	
 8901725112653	Sunfest Sunfeast Dark Fantasy Choco Nut Fills	
 8908000502147	Sunpure Physically Refined Sunflower Oil	15l
-8904117401670	Suparshva Swabs Limited TULIPS Q-Tips	
 8906121111200	Super Katori	
 8908024977228	Superyou Multigrain Chips	
 8908024977303	Superyou Pro - Unflavoured - Fermented Yeast Protein	
@@ -5480,6 +5478,7 @@
 8904043902319	Tata Sampann Red Rice Aval / Poha	500g
 8904043926322	Tata Sampann Unpolished Moong Dal	500g
 8904043904634	Tata Sampann Whole cashews	500g
+8904043906935	Tata Simply Cold Press Sesame Oil 1 Ltr	
 8906113490825	Tata soulful	35g
 0946223490351	TATA Soulful Millet Muesli	700g
 8906113490788	Tata Soulfull Millet Muesli Crunchy	500g
@@ -5552,6 +5551,7 @@
 8906090572132	Too Yumm Munchy masala	
 8906090570848	Too Yumm Veggie Sticks Sour Cream & Onion	
 8906090574051	Too Yumm! Wafers spicy chilli	
+8901014000395	Top Ramen Curry	
 8904288612028	Tops gold Mixed pickles	
 8904288604023	Tops junior tomato ketchup	85g
 8904288626070	Tops Mixed fruit Jam	
@@ -5586,6 +5586,7 @@
 8901552015530	Truly Indian Madras Plain Poppadums	
 8908012987574	Trunative Whey Protein Blend Pro Strawberry	
 8906018940104	Tuborg Strong Beer	500ml
+8904117401670	TULIPS Q-Tips	
 8908004057018	Tulsi Ricebran Oil	
 8904071704596	Udupi Munch Madras Mix	40g
 0099071001498	Ultimate Nutrition Prostar 100% Whey Protein	
@@ -5613,7 +5614,6 @@
 8906009075839	Unibic Swaadesi Bikaneri Bhujia	
 8906166220189	Unifit Rolled Oats	1kg
 8909106057630	Unilever Dreamflower Pink Lily	
-8901030989810	Unilever Pond's Bright Miracle Activated Charcoal Detox Face Wash	200g
 8909106065468	Unilever Protein Boost	
 8901030819407	Unilever Radiant Body Wash	
 8999999601348	Unilever Royco sapi kecil / rtg	
@@ -5832,6 +5832,7 @@
 8906125981786	4700BC Popped Chips Cheese and Herb flavour	
 8906125982578	4700BC Sweet & Salty Popcorn	
 7622201808044	5 Star	
+8901063017887	5050 Golmaal Butter Garlic	
 8901161105974	507 Gold Lal Qilla Indian Basmati Rice	
 8906021075008	5STAR Creamy Peanut Butter	500g
 8908004415399	5Star Crunchy PENUT BUTTER	340g
@@ -5943,7 +5944,6 @@
 0856023006518	Abbie's Bread Crumbs	200g
 0850020298365	Abbie's Dijon Mustard	370g
 8906019649594	Abbot Cremaffin Plus	
-8904145912469	Abbot PediaSure Chocolate Flavour	375g
 8906019647460	Abbott Digene	
 8906019647477	Abbott Digene	
 8904145912957	Abbott Ensure Chocolate Flavour	1kg
@@ -6230,7 +6230,7 @@
 8901262201162	Amul Misti doi	200ml
 8901262173421	Amul Moroccon Dry Fruit	
 0941402151368	Amul Moti UHT Treated Homogenized Toned Milk	450ml
-8901262151269	Amul Moti125ml	140ml
+8901262151269	Amul Moti125ml	
 4901960000016	Amul Pasteurised Butter	100g
 8901262150569	Amul Pro Chocolate Drink 200 ml	
 8901262200646	Amul Probiotic Buttermilk	
@@ -6644,10 +6644,12 @@
 8908017853003	Barosi A2 Desi Cow Ghee	500ml
 8906006852709	Baskin Robbins Alphonso Mango Ice cream	
 8906006854178	Baskin Robbins Bavarian Chocolate Mega Saver Pack	700ml
+8906006853119	Baskin Robbins Flavored Milk Vanilla Milkshake	1l
 8906006855335	Baskin Robbins Funwhich - Butterscotch & Caramel	
 8906006854758	Baskin Robbins Funwich - Choco Vanilla	
 8906006852457	Baskin Robbins Mississippi Mud Ice Cream	
 8906006852495	Baskin Robins India Dutch Chocolate	
+8906006850828	BaskinRobbins Cotton Candy Ice Cream	450ml
 8901161105011	Basmati rice	
 8906000591789	Basmati Rice	1kg
 8908003050461	Basmati Rice	
@@ -6821,7 +6823,6 @@
 8906020462106	Bimbo Crem Treat	50g
 0014087006114	Bimbo Kitty Premium Sandwich Bread	
 8904043500713	Bimbo Modern Crem Bite	150g
-8904043551876	Bimbo Modern Wow Pav (Bun)	280g
 8902027006121	Bimbo Real Bake White Sliced Bread	
 8906020461185	Bimbo Suji Rusk	250g
 8908000589292	Bindu Fizz Jeera Masala	300ml
@@ -6868,7 +6869,7 @@
 8901928131505	Bisk Farm Nice	
 8901928753004	Bisk farm Rich Marie	300g
 8901928683004	Bisk Farm Sugar Free Marie	
-8901928302509	Bisk Farm Top Gold 189 g	200g
+8901928302509	Bisk Farm Top Gold 189 g	
 8906017862438	Bisk Farm Wafer Chocolate	
 8901928023701	Bisk Fram Eat-Fit Biscuts	
 8901928152500	Biskfarm Mast Jeera	
@@ -6972,8 +6973,6 @@
 7622202026645	Bournvita 14.4g pp	
 7622202319921	Bournvita 750g	
 8908009092601	Boyini, Pochamallu	
-8906006853119	Br Baskin Robbins Flavored Milk Vanilla Milkshake	1l
-8906006850828	Br BaskinRobbins Cotton Candy Ice Cream	450ml
 8906014082266	Brahmins Coconut Chutney Powder	150g
 8906014080064	Brahmins Fied Rawa	500g
 8906014080057	Brahmins Fried Rava	1kg
@@ -7018,7 +7017,6 @@
 8901063016859	Britannia 50 50 Sweet & Salty	
 8901063017481	Britannia 50-50 Maska Chaska	45.5g
 8901063017795	Britannia 5050 Golmaal	
-8901063017887	Britannia 5050 Golmaal Butter Garlic	
 8901063016781	Britannia 5050(72g)	
 8901063341241	Britannia Atta Kulcha Bread	250g
 8901063365216	Britannia Biscafe	29.5g
@@ -7121,7 +7119,6 @@
 8901063136861	Britannia NutriChoice	
 8901063136403	Britannia nutriCHOICE 5 Grain Digestive Biscuit	300g
 8901063142367	Britannia NutriChoice oats chocolate & almond	75g
-8901719128462	Britannia Parle-G	100g
 8901063338494	Britannia Pav	200g
 8901063017504	Britannia Potazos	
 8901063325760	Britannia Premium Bake Rusk	
@@ -7193,7 +7190,6 @@
 8901030439537	Brooke Bond Taaza Dust	250g
 8901030831102	Brooke Bond Taaza Flavoured Tea	
 8909106051966	Brooke Bond Taj Mahal	
-8901030681547	Brooke bond Taj Mahal tea bags	
 8901030194160	Brooke Bond Three Roses Tea	
 8906006854888	Brooklyn Creamery Keto Hazelnut Rocher ChocoBar	
 8901063163355	Brota Tiger 25	
@@ -7226,8 +7222,6 @@
 8801073212664	Buldak - Cup Noodles Black	
 8908021745363	Buldhana Urban Chana Papad	
 0694365849482	Bundeli Jeeraa	
-8906014643016	Bunge Gagan Vansaspati	4465g
-8906014643047	Bunge Gagan vanspati	
 8906069402682	Burger Veeba Mayonnaise	
 8901662024583	Butter Chicken Mix	
 14210259	Butter cookies	
@@ -7274,7 +7268,6 @@
 7622201442071	Cadbury Chocobakes Choc layered Cakes	21g
 7622202324369	Cadbury Chocolairs	
 7622202031496	Cadbury Cocoa powder 150g pet	
-7622201675660	Cadbury Cricket Edition Oreo Original	
 7622201150181	Cadbury Dairy Milk	36g
 7622201440046	Cadbury Dairy Milk	12g
 7622201442019	Cadbury Dairy Milk	23g
@@ -7439,8 +7432,8 @@
 8902979022781	CavinKare Meera Shampoo	180ml
 8902979052405	Cavins butterscotch milkshake	180ml
 8902979052399	Cavins chocolate	
-8902979050906	Cavins kaju Butterscotch Milkshake 180ml	200ml
-8902979005623	Cavins Rabdi Milkshake 170ml	180ml
+8902979050906	Cavins kaju Butterscotch Milkshake 180ml	
+8902979005623	Cavins Rabdi Milkshake 170ml	
 8902979052412	Cavins strawberry	
 6939639500411	CC Stick	
 8904137451068	CD Garam masala whole	
@@ -7545,7 +7538,7 @@
 8901595972531	Chings Paneer Chili Masala Mix	
 8901595934683	Chings Secret Chowmein	
 8906064650040	Chipotle mayo	
-8906064656721	CHIPOTLE MAYO 180 g	200g
+8906064656721	CHIPOTLE MAYO 180 g	
 8904198800133	Chips - Tingling Tomato	
 8906111540539	Chips Fun Flips Puffs Tango	
 8901414043657	Chips tangy tomato	
@@ -7648,7 +7641,6 @@
 8901764111112	Coca-Cola Coke Zero	
 8901764112263	Coca-Cola Coke Zero	400ml
 8901764022883	Coca-Cola Company Fanta Orange Flavoured	740ml
-8901764421273	Coca-Cola Company Maaza can	300ml
 8901764062704	Coca-Cola Diet Coke Mobile Pack	500ml
 8907525000145	Coca-Cola original test 400ml	
 8901764112751	Coca-Cola Zero Sugar	500ml
@@ -7835,6 +7827,7 @@
 8906078261430	Cremica trufills choco-filled indulgence cookies	160g
 8906078261447	Cremica trufills choco-filled indulgence cookies	160g
 0853382004087	Cremoc	200g
+7622201675660	Cricket Edition Oreo Original	
 8906064701773	Crispy Ripe Jackfruit	100g
 4987176239976	CrissCross Deep Clean Anti-Plaque Toothbrush	
 0745125232195	Crisspy Dosa batter	900ml
@@ -7942,7 +7935,6 @@
 8901207001826	Dabur Nature care isabgol	375g
 8901207500053	Dabur Odomos 100g	
 8901207029912	Dabur Odonil Jasmine Mist	50g
-8901207504006	Dabur Odonil Lavender Mist	700ml
 8901207050671	Dabur Real	
 8901207032677	Dabur Real Activ Coconut Water	200ml
 8901207032127	Dabur Real fruit pomegranate 180ml tpk	
@@ -7959,7 +7951,6 @@
 8901207002731	Dabur Triphala Churna	500g
 8901207044502	Dabur Vatika	
 8901207038440	Dabur Vatika ENRICHd HAIR OL	300ml
-8901207038457	Dabur Vatika Enriched Coconut Hair Oil	405ml
 8901207027383	DaburRED PASTE FOR TEETH & GUMS	600g
 8901058022384	Dahi	
 8901262202602	Dahi Buffalo Milk, Curd Yogurt	
@@ -8002,7 +7993,6 @@
 8906048501672	Danone Protinex	18g
 8906048501948	Danone Protinex	1kg
 8906048501634	Danone Protinex Classic Bitter	750g
-8906048500903	Danone Protinex Mama	250g
 8904109450679	Dant Kanti	150g
 8906044919839	Daravit forte	
 8901548310021	Dark chocolate	
@@ -8061,7 +8051,6 @@
 8904293725898	DELISH Mayonnaise	750g
 8906060311181	Deluxe Elaichi Rusk	
 8906060310023	Deluxe Sliced White Sandwich Bread	
-8410125245170	Deoleo Figaro Olive Oil	100ml
 8997011931626	Desaku Bumbu balado	
 8997011931954	Desaku Cabe Bubuk	
 8997011931565	Desaku kunyit bubuk	
@@ -8276,7 +8265,6 @@
 8908019293043	Dyfix Kadam	15g
 0705016600502	Dymatize Eite 100% Whey Protein Powder Rich Chocolate	
 8904044240755	Dyna Thumb Spica Brace	
-1234567899992	Eagle Brand Jasmine Rice	
 8906032550464	Eagle Garam Masala	50g
 8904391103970	Earth Rythm Sunscreen Spray	
 8908013621460	Eastea Harmony Leaf Tea	250g
@@ -8521,7 +8509,6 @@
 8906097590009	Fast and Up Electrolyte Bottle	
 8906097590221	Fast n Up Charge Immunity Booster	
 8901248306010	Fast Relief	
-8906097592911	Fast&Up goodeatz Lentil Soup	22g
 8906097592485	Fast&up L-Carnitine Tartrate	
 8906097590153	Fast&Up Multivitamins + Beetroot supplements	
 8906097599712	Fast&Up Reload Instant Electrolytes	
@@ -8537,6 +8524,7 @@
 8901860010302	Fevikwik Gel	
 8901725928346	Fiama Shower Gel Blackcurrant & Bearberry Radiant Glow	
 8410125246344	Figaro oil	
+8410125245170	Figaro Olive Oil	100ml
 8906000210307	Fillsbury chakki atta	
 8906004620188	Filtered peanut oil	
 8901882000756	Fine Cacuum Salt	
@@ -8581,7 +8569,6 @@
 8904293723368	Flipkart Grocery Raw Peanuts	1kg
 8904293727236	Flipkart Grocery Sona Masoori Rice (Steam)	10kg
 8904293723443	Flipkart Grocery White Peas	500g
-8904293731691	Flipkart Indie Flavours Bombay Mixture	
 8904293730977	Flipkart SmartBuy Dishwash Gel	5l
 8904293718166	Flipkart Supermart Dishwash Gel	2l
 8904293710467	Flipkart Wheat Pasta	
@@ -8683,6 +8670,8 @@
 8906033951369	G. Pulla Reddy Gongura Red Chilli Pickle	400g
 8906137330411	G2 Wheels	
 8904082760017	Gaay Besan gram flour	1kg
+8906014643016	Gagan Vansaspati	4465g
+8906014643047	Gagan vanspati	
 8906058612016	Gaia Cookies Ragi	200g
 8906058610708	Gaia Crunchy Muesli	1kg
 8908000097643	Gaia Crunchy Muesli Diet 1 kg	
@@ -8878,7 +8867,6 @@
 8906016410081	Godrej Jersey Standardized Milk	500g
 8906016413112	Godrej Jersey Thick Shake Chocolate Flavour	180ml
 8906016410241	Godrej Jersey Toned Milk	500g
-8906016415253	Godrej Jersey Toned Milk	
 8901023029509	Godrej Magic Ready to Mix Floor Cleaner	55ml
 8901023029547	Godrej Magic Ready to Mix Hand Wash	45g
 8906016413778	Godrej Mango Fruit Yoghurt	100g
@@ -8999,6 +8987,7 @@
 8904256704229	GoodDiet Roasted Pumpkin Seeds	125g
 0850015415975	Gooddot Unmutton Dhaba Curry KIT	
 8904281904670	Gooddot Vegetarian Bytz	
+8906097592911	goodeatz Lentil Soup	22g
 8902901062281	GoodLife Barley	200g
 8904132926813	Goodlife Besan	500g
 0610825925084	Goodmylk Mylk	200ml
@@ -9051,7 +9040,6 @@
 8906010369705	Grb Sambar Powder	
 8906010362621	Grb Soan Papdi	
 8906010367879	Grb Soan Papdi	200g
-8906010366834	Grb Town Bus Rice Kodubale	135g
 0732940998436	Greek Yogurt Natural	
 8904288611403	Green chilli pickle	1kg
 8903553821370	Green chilli sauce	
@@ -9078,7 +9066,6 @@
 8908017333031	Grow vita	
 8908017333314	Grow Vita	
 8901571005994	Gsk Horlicks	1kg
-8901571004836	Gsk Sensodyne Rapid Relief 80g	
 8908010875408	Guava Drink	
 8906125670420	Gula's Jaggery Powder	500g
 8906014882019	Gulab Groundnut oil filtered	15kg
@@ -9514,8 +9501,6 @@
 8901071733038	Hershey's Milkshake coffee mocha flavor	
 8901071732468	Hershey's Milkshake vanilla Ice cream flavor	180ml
 8901071302111	Hershey's Sofit Soya Chocolate Flavor Drink	1l
-8901071732802	Hershey's Sofit Soya Chocolate Flavor Drink	
-8901071359108	Hershey's Sofit Soya Drink Vanilla Flavour 1ltr	
 8901071701983	Hershey-s	
 8901071705721	Hersheys Creamy Milk Chocolate bar	
 6942836715182	Hersheys syrup indulgent caramel flavor	623g
@@ -9750,6 +9735,7 @@
 8906068352179	Indian Gooseberry	
 8906016011813	Indian kishmish	
 8906089151737	Indian rice basmati first class	1kg
+8904293731691	Indie Flavours Bombay Mixture	
 8908018014007	Indigenous Honey Certified Organic Wild Honey	530g
 8908006646388	Indigo Makhan (S&P)	
 8908000106055	Indira Foods Pvt.Ltd Indiras ragi huri hittu	400g
@@ -9788,12 +9774,7 @@
 8906065169671	ITC Master Chef Desi Style Chicken Patty	
 8901725113186	ITC Master Chef Paneer Makhni	
 8909081000270	Itc Sanfeast Dark fantasy chocolate cream	
-8905110003168	Itc Savlon germ protection wipes	
 8906065169930	Itc Spicy Chicken Grill Patty	
-8901725006969	Itc Sunfeast All Rounder Chatpata	
-8901725004996	Itc Sunfeast Thin Arrowroot	
-8901725116729	Itc Sunfeast Yippee! noodles Magic Masala	405g
-8901781000550	Itc Sunrise Biryani Masala	50g
 8901725003319	Itc Yippe noodles	60g
 8901725181529	Itc Yippe noodles	74.5g
 8909081001475	Itc Yippee Score Pasta Masla	70g
@@ -9853,10 +9834,12 @@
 8904018621757	Jeera goli	
 8908000729100	Jeera soda	
 8906007670593	Jeeves Herbal Hair Oil	100ml
+0096619121731	Jelly Belly	
 8903363008817	Jelly Mazza chatpati imli	
 8906016412870	Jersey Badam milk	100ml
 8906016413259	Jersey Curd	480g
 8906016414904	Jersey Juice	160ml
+8906016415253	Jersey Toned Milk	
 4906089411385	Jersey Toned Milk Curd	1kg
 7903404415810	Jersy Badam flavoured milk	110ml
 8901937571019	Jethalal Jeera Masala	
@@ -9890,7 +9873,6 @@
 8901399031397	Jo Soap	
 8901326035825	Jockey Pyjama 9009	
 8901326030189	Jockey Vest 8820	
-8906023892085	John Phillips WhatsApp Perfume	60ml
 8901012350041	Johnson & Johnson ORSL Plus Electrolyte Drink Orange	200ml
 8901012116845	Johnson's baby lotion	
 8901012116852	Johnson's baby lotion	
@@ -9987,7 +9969,6 @@
 8904405902452	Karimnagar Dairy Curd	200g
 8904405902513	Karminnagar Diary Milk	
 8901153008764	Karmiq 500g	
-8908002180367	Kashmir Walnut Group Tim Tim walnut	250g
 8901786411009	Kashmiri Red Chilli Powder Everest	100g
 8901662017516	Kasoori methi	
 8901774001038	Kasuri Methi	
@@ -10095,7 +10076,6 @@
 8907525100180	Kinley 1 Liter	
 8901764082252	Kinley water	
 8901764082306	Kinley with Minerals	
-0096619121731	Kirkland Signature Jelly Belly	
 8901030926518	Kisan sweet and spicy	
 8906003927875	Kishlay	
 8909106069114	Kissan Chilli Peanut Thecha Chutney	
@@ -10258,6 +10238,7 @@
 8901030978609	Lakme 9To5 Sun Expert Sunscreen Lotion	50ml
 8901030943584	Lakme anti Aging mask	
 8901030864599	Lakme blush & glow pink	
+8909106050792	Lakme CC cream	9g
 8901030175664	Lakme foundation NATURAL PEARL	
 8901030873300	Lakme Milk Fresh	
 8906053370652	Lakshya Dahi	
@@ -10434,6 +10415,7 @@
 8906084412918	M.O.M Nut Mix	
 8906084412291	M.o.m Roasted Makhana Smoky BBQ	
 8908015770159	Maayka Cocoa	
+8901764421273	Maaza can	300ml
 8901725111472	Mad angles 50	130g
 8906075172623	Madhur Pineapple Chat	
 8906026900046	Madhur Pure & Hygienic Sugar	1kg
@@ -10462,6 +10444,7 @@
 8901058892789	Maggi	
 8901058896152	Maggi	
 89080450	Maggi	
+8901058875324	Maggi - Desi Cheesy	60.5g
 6001068587209	Maggi 2 Minute Noodles Beef 1 x 73G (Single)	
 4901472017793	Maggi 2-minute noodles	450g
 8901058901511	Maggi 2-minute Noodles Masala	
@@ -10533,7 +10516,7 @@
 8901716110620	mahabub Hasan	
 8906133331269	Mahalakshmi Mixed Masala Powder	
 8906063863137	Mahalakshmi Ritkawali	
-8906008440171	Mahalaxmi Murena gajak 500g	7l
+8906008440171	Mahalaxmi Murena gajak 500g	
 8906011772351	Mahanand Masala Chaas	
 8908003331430	Maharani's Tenali Double Horse	1kg
 0120822490299	Maharishi Toothpaste	
@@ -10663,7 +10646,6 @@
 00024907	Marks & Spencer Teriyaki Dip Sauce Marinade	305g
 5000159558709	Mars Miniatures 220g	
 6294001821458	Mars nederland Bounty minis	427.5g
-8452433000232	Mars Snickers Almond	20g
 8906160220017	Mars Surge Max	
 50166480	Mars Twix	20g
 8901052005468	Marsala Chai	100g
@@ -10738,9 +10720,9 @@
 8906033745357	McVitie's Rich tea biscuits	
 8906033744718	McVitie's Tasties Coconut Cookies 66 gm	
 8906033743803	Mcvities Bourboan	47.2g
-8906033745050	Mcvities Butter Cookie 68 GR	
+8906033745050	Mcvities Butter Cookie 68 GR	68g
 8906033740833	Mcvities Digestive	400g
-8906033740031	Mcvities Digestive Cookies 230 G	253.3g
+8906033740031	Mcvities Digestive Cookies 230 G	
 8906033746460	McVities Digestive Creams Chocolate Flavoured	
 8906033740871	McVities Digestive mini	32.5g
 8906033744084	McVities Digestive Minis	
@@ -10936,6 +10918,7 @@
 8904043551616	Modern Sandwich Bread	
 8904043500393	Modern Sunbake Rusk	
 8904043551920	Modern Sunbake Rusk	200g
+8904043551876	Modern Wow Pav (Bun)	280g
 8908000863057	Modi naturals Pipo diet popcorn	40g
 8906186941422	Modicare Shiftlife Pea based protein powder belgian chocolate flavour	500g
 8850389106907	Mogu mogu	
@@ -11050,7 +11033,7 @@
 8906001052265	Mother's Recipe Coriander Chutney	250g
 8907316007285	Mother's Recipe Dhaniya pudina	
 8906001050865	Mother's Recipe Green Chilli Pickle	400g
-8906001051145	mother's recipe Gujarati chhundo pickle 300gm	350g
+8906001051145	mother's recipe Gujarati chhundo pickle 300gm	
 8906001055334	Mother's recipe Lime pickle (hot)	300g
 8906001050667	Mother's recipe Mango pickle	
 8906001005278	Mother's Recipe Mixed pickle	
@@ -11372,14 +11355,13 @@
 4901059046345	Nestle Kitkat Butterscotch Flavour	27.5g
 8901058008944	Nestle KitKat Cookie Crumble	
 8901058003215	Nestle Lactogrow	
-8901058875324	Nestle Maggi - Desi Cheesy	60.5g
 8901058005424	Nestle Maggie Koriean Spicy Cheesy	71.5g
 8901058856293	Nestle Masala Magic	78g
 8901058890860	Nestle Milky bar	10g
 89008478	Nestle Milkybar	
 8901058904017	Nestle Milo	0.8g
 7901011018448	Nestle munch king size	17.8g
-8901058022162	Nestle Munch Pouch 160 g	168.3g
+8901058022162	Nestle Munch Pouch 160 g	
 8901058010701	Nestle Munch Vanilla Flavour	14g
 8901058859737	Nestle Nan	
 8901058891430	Nestle nutrition 2-minutes Masala Noodles	280g
@@ -11520,7 +11502,6 @@
 8903363010025	Nutri Delite Muesli	
 8903363008770	Nutri Delite Oats	
 0787099827861	Nutribee Whole Wheat Bread	300g
-8906048500651	Nutrica Protinex Chocolate Flavour	250g
 8908009670021	Nutricane OMG! Oh My Ganna Cumin Crush	250ml
 8908005543459	Nutricharge Veg Omega	
 8906048501887	Nutricia Aptagrow chocolate 400g	
@@ -11569,6 +11550,7 @@
 8901207033735	Odonil Citrus Fresh	
 8901207043475	Odonil gel froral valley	
 8901207043482	Odonil gel wild forest	
+8901207504006	Odonil Lavender Mist	700ml
 8901207033704	Odonil Rose Garden	
 8901207034046	Odonil Sandal Bouquet	
 8904359402091	Ol'tymes Punjabi Masala Traditional Urad Crisps	200g
@@ -11910,6 +11892,7 @@
 8901719101007	Parle-g	188g
 8901719104640	Parle-G	70g
 8901719124723	Parle-g	
+8901719128462	Parle-G	100g
 8901719255144	Parle-G	
 8901719904561	Parle-G	40g
 8901719907074	Parle-G	
@@ -12027,6 +12010,7 @@
 8904145912056	PediaSure 7+ Chocolate Flavour	200g
 8904145912025	PediaSure 7+ Vanilla flavour 400g Cbd	
 8904145911875	Pediasure Abbott	1kg
+8904145912469	PediaSure Chocolate Flavour	375g
 8904145912360	Pediasure vanilla	200g
 8904145912384	PediaSure Vanilla Delight flavour 400g cbd	
 8906002483006	Pedigree puppy pink 2.8 kg	
@@ -12145,6 +12129,7 @@
 8920102038027	Pomegranate Flavour Arogya Nutra- Dailyvita Gummies	
 8906080601637	Pomo juice	
 8901030868979	POND S MAGIC freshness talcum POWder	50g
+8901030837418	POND'S BRIGHT BEAUTY Face Scrub	50g
 8901030989827	Pond's Bright Beauty Niacinamide Anti-Dullness Face Wash	50g
 8906073148217	Pond's Dream Flower Pond's	100g
 8901030999505	pond's Sun miracle spf 50	
@@ -12264,7 +12249,6 @@
 8904117900104	Pro Nature org urad blk split 500gm	
 8908003398020	Pro Plant Tofu	
 0946450090775	Processed Cheese Slices	400g
-4987176115065	Procter & Gamble Tide double power	
 8901090212323	Product of india Cafe Roma	50g
 8901117278134	Prolyte Gluco-D++ Regular Flavour	
 4901412250006	Prolyte Ors	
@@ -12275,9 +12259,11 @@
 8901030825552	Protein Plus	
 8906143891760	Protein Powder	210g
 8902269502399	Protichem (CHOCOLATE)	
+8906048500651	Protinex Chocolate Flavour	250g
 8906048501382	Protinex Chocolate Flavour	18g
 8906048501900	Protinex diabetes care	
 8906048501894	Protinex diabetes care 200g cbd	
+8906048500903	Protinex Mama	250g
 8908019758276	proV Almonds	500g
 8908011491218	proV California Almonds	
 8908011491386	proV Chia Seed	
@@ -12543,7 +12529,7 @@
 8906012460486	Ris basmati	
 8908011566022	Rishta Idli Dosa Batter	1kg
 8906009534497	Rite Bite Max Pro Chse&Jalapeno	150g
-8906009532912	Rite bite Max Protein No Maida 7 Grains Choco Chips 10g Protein Cookies	55g
+8906009532912	Rite bite Max Protein No Maida 7 Grains Choco Chips 10g Protein Cookies	
 8906009534367	Ritebite Chocolate Peanut Spread Max protein	
 8906009532837	RiteBite Max protein (7 grain protein snack)	60g
 8906009534732	RiteBite Max protein 7 grain breakfast cookie	55g
@@ -12731,6 +12717,7 @@
 8902901223798	Sava Rice	
 8906055780510	Savji Masale savji mutton masala 10 MRP	
 8901725973117	Savlon antiseptic liquid	50ml
+8905110003168	Savlon germ protection wipes	
 8901725971250	Savlon Moisture Shield Handwash	200ml
 8703510010522	Savorit shell Pasta	
 8906020730786	Savour Spice Valley Green Cardamom	
@@ -12771,6 +12758,7 @@
 8901571013661	sensodine 20 MRP	20g
 4901971004614	Sensodyne Fresh Gel toothpaste	75g
 8901571013272	Sensodyne Mouthwash	100ml
+8901571004836	Sensodyne Rapid Relief 80g	
 8908012471004	Sepoy & Co Indian tonic water	
 8901138170714	Septilin 100 Tabs	
 8888166607613	Serena Indopangan K-fox	300g
@@ -12924,6 +12912,7 @@
 8906033534074	Snappin Street Jaljeera	5g
 6285835000461	Sneakers Mini	
 8906064511273	Sneha Select Eggs	
+8452433000232	Snickers Almond	20g
 8902433000416	Snickers Almond	
 8902433005824	Snickers Berry Wh	
 8902433003998	Snickers Kesar Pista	42g
@@ -12956,9 +12945,11 @@
 8901095003018	Society tea 500 g	
 8901071732512	Sofit Almond Milk	
 8901071732833	Sofit Almond Unsweetened	
+8901071732802	Sofit Soya Chocolate Flavor Drink	
 8901071301107	Sofit Soya drink	
 8901071302036	Sofit Soya Drink Chocolate	200ml
 8901071359023	Sofit Soya Drink Vanilla Flavour	200ml
+8901071359108	Sofit Soya Drink Vanilla Flavour 1ltr	
 8901071301022	Sofit Soya Milk	200ml
 8901071732826	Sofit soya vanilla fflvr drnk 180ml	
 8906032090137	Softy Pav	
@@ -13028,7 +13019,7 @@
 8906071564279	Sterill-G Handrub	500ml
 8908014124038	Stevia Powder	
 8902080495023	Sting Energy Drink	250ml
-8904272600130	Storia Badam Shake 180ml pet	200ml
+8904272600130	Storia Badam Shake 180ml pet	
 8904272600062	Storia Banana Shake 180ml	
 8904272600093	Storia Coffee Shake 180ml	
 8904272600055	Storia mango shake	
@@ -13109,6 +13100,7 @@
 8901512141804	Sundrop Peanut Butter	200g
 8901512140609	Sundrop Peanut spread	
 8901725116071	Sunfeast All Rounder	75g
+8901725006969	Sunfeast All Rounder Chatpata	
 8901725015442	Sunfeast all, rounder sweet	
 8901725134723	Sunfeast Bounce Choco Twist	82g
 8909081001208	Sunfeast Bounce DAY & NIGHT	
@@ -13161,6 +13153,7 @@
 8901725000295	Sunfeast Sunfast glucose 1 kg	
 8901725132767	Sunfeast Sunfeat Biscuits	60g
 8901725000592	Sunfeast Sunfest Marie Light	
+8901725004996	Sunfeast Thin Arrowroot	
 8901725012731	Sunfeast Yipee Noodles	
 8901725005979	Sunfeast Yippee	480g
 8901725018993	Sunfeast Yippee	480g
@@ -13168,7 +13161,7 @@
 8901725117092	Sunfeast Yippee magic masala noodles four in one pack	
 8909081007903	Sunfeast Yippee Noodles	350g
 8901725111168	Sunfeast Yippee tricolour pasta	74.7g
-8901725019754	Sunfeast Yippee! Korean Fiery Hot	
+8901725116729	Sunfeast Yippee! noodles Magic Masala	405g
 8901725005948	Sunfeast yippeei 360g	
 8909081001154	Sunfest Bounce Pinple Crem	
 8901725016302	Sunfest Dark entasy Bourbon	
@@ -13193,6 +13186,7 @@
 8901058015461	Sunrise	3.4g
 8901058904192	Sunrise	95g
 8901781000536	sunrise Aloo dum masala	50g
+8901781000550	Sunrise Biryani Masala	50g
 8901781000055	Sunrise chat masala	7g
 8901781001137	Sunrise haldi	200g
 8901781000369	Sunrise jeera powder	50g
@@ -13289,6 +13283,7 @@
 8906038741255	Tadaa Boiled sweet corn	
 8906023417745	Tadka chaach	
 8901552020497	Tadka dal	300g
+8901030681547	Taj Mahal tea bags	
 0811307031709	Talli peanuts masala	
 8906127700002	Talod Nylon Khaman Flour	
 8906127700019	Talod Nylon Khaman Flour	
@@ -13509,6 +13504,7 @@
 8000500366769	Tic Tac	
 8000500367599	Tic Tac Seeds saunf flavoured	7.2g
 8000500410974	Tic tac strawberry	
+4987176115065	Tide double power	
 4987176068897	Tide Double Power+ Jasmine and Rose	500g
 8908001925020	Tiffin Wet Idly Batter	1l
 8901483002395	Tify Jalapeno Slices	190g
@@ -13520,6 +13516,7 @@
 8901144312009	Tilda Basmati Rice	
 8906036300126	Tillie (Sesame) Chikki	
 8906002663323	Tilnad Sesame Oil	182g
+8908002180367	Tim Tim walnut	250g
 8908005583189	Time Out Cheese Balls	55g
 8906025201786	Tip Top Roasted Dalia	500g
 8908015676215	To Be Honest Crunchies Purple Sweet Potato with Panipuri Masala	75g
@@ -13590,6 +13587,7 @@
 8906010366841	Town Bus Madras Mixture	135g
 8906010366643	Town Bus Moong Dal	
 8906010366506	Town Bus Rice Kodubale	
+8906010366834	Town Bus Rice Kodubale	135g
 8906010366940	Town Bus TOWABUS alooo bhujiya	135g
 8906010363413	TownBus Moong Dal	45g
 8902852229047	Toyo Kombucha	330ml
@@ -13621,7 +13619,7 @@
 8902080013036	Tropicana Apple Juice 100%	
 8902080002689	Tropicana Appletini	180ml
 8902080002740	Tropicana Appletini	
-8902080013272	Tropicana Litchi Delight Juice 1Ltr (Pckt)	200ml
+8902080013272	Tropicana Litchi Delight Juice 1Ltr (Pckt)	
 8902080013258	Tropicana Mango Delight	1l
 8902080000906	Tropicana Mixed fruit delight	200ml
 8902080011513	Tropicana Mixed Fruit Delight	200ml
@@ -13767,13 +13765,9 @@
 8851932426862	Unilever Flawless Radiance Even Tone Facial Foam	
 8901030957048	Unilever Gluta hya dewy radicance	200ml
 8901030825545	Unilever Horlicks Horlicks Protein Plus Vanilla Flavour	200g
-8909106050792	Unilever Lakme CC cream	9g
 8909106057470	Unilever Magic Lavender Bloom	
-8901030837418	Unilever POND'S BRIGHT BEAUTY Face Scrub	50g
 8909106061781	Unilever Refreshing Facial Wash	
 8909106041868	Unilever Serum Bar	
-8901030971921	Unilever Vaseline	600ml
-8901030890772	Unilever Vaseline Daily Brightening triple sunscreens	400ml
 8906105100374	Uniliver Careline Horlics	
 8906009079707	Unions Fruit And Nut Energy Bar	
 8903666002765	UniTaste Palada Payasam Mix	300g
@@ -13819,11 +13813,14 @@
 8901777317082	Vanilla Quick Treat Methi Mutter Malai	284g
 8901396040705	Vanish Stain Remover	400ml
 8906022340013	Varalakshmi Sabudana	
+8901030971921	Vaseline	600ml
 8901030978456	Vaseline Cocoa Glow	90ml
 8901030997266	Vaseline Daily Brightening	45ml
+8901030890772	Vaseline Daily Brightening triple sunscreens	400ml
 8901030912344	Vaseline Intensive Care Cocoa Glow	100ml
 8908010819044	Vastu Ghee	
 8906071270293	Vasundhara Jowar Kichadi Mix	
+8901207038457	Vatika Enriched Coconut Hair Oil	405ml
 8903023005255	Vedaka Carom (Ajwain)	100g
 8903023006184	Vedaka Cashews - Broken	200g
 8903023012017	Vedaka Extra Strong Tea	
@@ -14014,6 +14011,7 @@
 8901491001816	West indies hot n sweet chilli lays	
 8908016363008	What's Up Eye Health Zeaxanthin & Lutein Gummies	
 8908016363039	What's Up Wellness Multivitamin Gummies	
+8906023892085	WhatsApp Perfume	60ml
 8905507000367	Wheat atta 10kg(3)	
 8905507000374	Wheat atta 5kg(5)	
 8901030997723	Wheel Detergent Powder	
@@ -14140,6 +14138,7 @@
 8901725019747	Yippee Noodles	
 8901725181222	Yippee noodles	
 8901725005993	Yippee noodles Mood masala	72.6g
+8901725019754	Yippee! Korean Fiery Hot	
 6901045144350	Yoga bar	45g
 8904335604969	Yoga bar 10g Protein Bar Coffee Crush	
 8908005144175	Yoga bar 20G protein bar almond fudge	
@@ -14769,7 +14768,6 @@
 0732940998429	Agapi Mango Flavoured Greek Yogurt	
 0732940998450	Agapi Peach Greek Yogurt	
 8904320018856	Agaro Egg Boiler & Poacher	
-8901052034161	Agni Tata tea Strong Dust	
 8904004406382	Agra taj petha	350g
 8906075080515	Agree Bakers Khari - With Pure Ghee	
 8906027773441	Agririch Nylon Til Dal	250g
@@ -15249,6 +15247,7 @@
 8906069611206	Anand BIKANERI BHUJIA	
 8906069722186	Anand Cashew Pakoda	
 8906069725736	Anand Chak Now Masala Green Pea	30g
+8906069612142	Anand Chakli	
 8906069725934	Anand Dry Fruits Laddu	
 8787760053584	Anand Finger Millet Flour	
 8906069611725	Anand FULWADI	
@@ -17006,7 +17005,6 @@
 8909106014565	Brooke Bond Red label natural care	575g
 8909106014572	Brooke bond Red label natural care	575g
 8901030083037	Brooke Bond Red Label Tea	450g
-8901030992056	Brooke Bond Red Label Tea	
 8901030893568	Brooke Bond Red Label Tea 1kg	
 4901034823879	Brooke Bond Taaza Masala chaska Elaichi	100g
 8901030823886	Brooke Bond taaza masala Chaska Elaichi	
@@ -17171,7 +17169,6 @@
 7622202324512	Cadbury Dairy Milk Chocolate	
 7622202842450	Cadbury Dairy Milk Dairy milk silk roast almond	36g
 7622202210365	Cadbury Dairy Milk Maha 40RS	1.38kg
-7622202847653	Cadbury Dairy milk Milkinis	17g
 8901233024257	Cadbury Dairy Milk Oreo	
 8901233024233	Cadbury Dairy Milk Oreo 60Gr	
 8901233022086	Cadbury Dairy Milk Silk Bubbly	50g
@@ -17234,7 +17231,6 @@
 8906121210101	Calcutta Elaichi Chai	
 8908007152000	CaliBar Protein Berry Almond Crispy Bar	
 8904395001036	California almond	
-12345762	California Walnut	
 8906191550077	Call Me Chunky Fudgy Rocky Road Ice Cream	
 8906191550084	Call Me Chunky Rock Road	
 8901111210116	Calrithromycin 500	
@@ -18095,7 +18091,7 @@
 8906082571525	Cornitos Tortilla Wraps	
 0072512051412	Correction Pen	
 8906112611580	Cortipra 500 Mg 1 Vial I.m/lv	
-8906068240001	Cosme Cosmosilky 40G	4g
+8906068240001	Cosme Cosmosilky 40G	
 8909340000058	Cosmic Plant Protein Powder	
 8903236700244	Cosmix Coffee Booster	
 8909340001567	Cosmix Fermented Yeast Protein	
@@ -18463,6 +18459,7 @@
 6348042025426	Dairy Milk CHOCOLATE	134g
 7622201452674	Dairy milk chocolate fruit and nut 55g	
 7622202303197	Dairy milk hezelnut	
+7622202847653	Dairy milk Milkinis	17g
 7622202225123	Dairy Milk Plum Cake Silk Desserts	
 8901233021942	Dairy Milk Silk 60GM	
 8901233034263	Dairy Milk Silk Roast Almond	
@@ -18513,8 +18510,6 @@
 8904234004143	Dankaram gur evri	
 8906048502174	Danone Aptamil Gold	
 8906048502075	Danone Aptamil Gold 2	1.2kg
-8906048502099	Danone Protinex vanilla	
-8906048502501	Danone Protinex Vanilla flavour	1.5kg
 8908000998827	Danone Sweet Lassi	
 0060390900762	Dantruff Shampoo	100ml
 8901302202425	Dapzin 10	
@@ -19054,7 +19049,6 @@
 5009446003472	Dr. Sandwich and spread kachumbar and carrot	
 8906002413461	Dr. Wash	
 8906002001613	Dr.oetkars Burger Mayonnaise	1kg
-0903009006236	Dr.Oetker Funfoods Peanut Butter Creamy	375g
 8906002008995	Dr.Oetker Kuppies Waffles Apple Cinnamon	
 0890600200494	Dr.Oetker Veg Mayonnaise	250g
 8906117254690	Dr.Rashel Beauty Elixirs White Skin - Nose Pore Strips	
@@ -19372,7 +19366,7 @@
 8906078160061	Ene Bhut jolokia	200g
 8906078160078	Ene Bhut jolokia	200g
 8906078160030	Ene bohut jolokia	
-8906078160085	Ene bohut jolokia sauce 210 g	200g
+8906078160085	Ene bohut jolokia sauce 210 g	
 8908016763150	Energy Max Aata	500g
 8902346050379	Enerzal	500g
 0300875127650	Enfagrow Essential 3	
@@ -19694,7 +19688,7 @@
 8905110010159	Fiama Bathing bar	
 8905110008439	Fiama Gel Bar	625g
 8905110001232	Fiama lemongrass & jojoba	
-8905110001263	Fiama shop 125g x3	375g
+8905110001263	Fiama shop 125g x3	
 8901725928377	Fiama Shower Gel	250ml
 8908020493401	Fidel Cheese Spread	
 8908020493180	Fidelo Almond Milk	
@@ -20056,6 +20050,7 @@
 8904286204140	Fun It	
 8906002006830	Funfoods Mustard English	
 8906002008292	FUNFOODS Pasta&pizza white sauce	
+0903009006236	Funfoods Peanut Butter Creamy	375g
 8906002000104	FunFoods Sandwiche Spread	300g
 8904134912357	Fungistop 150	
 9243178622372	Funky Dips Strawberry Sherbet with Candy Dipstick	
@@ -20722,7 +20717,7 @@
 8902901222609	GOOD Life Chilli Guntur withstem	100g
 8902901222258	Good life chilli powder	500g
 6001941222258	Good life chilly powder	500g
-8902901224092	Good life chironji 100gm	200g
+8902901224092	Good life chironji 100gm	
 8902901222951	Good life Coconut dry powder	250g
 8902901222203	Good life coriander powder	100g
 8902901222265	Good life coriander powder	500g
@@ -21349,7 +21344,7 @@
 8904063252548	Haldiram's Haldiram Gulab Jamun	
 8904004407365	Haldiram's Haldiram Khus 700Ml 700Ml	
 8901721002842	Haldiram's Haldiram Lemon Pickle 350Gm 350Ml	
-8904004407426	Haldiram's Haldiram Mango 700Mls	
+8904004407426	Haldiram's Haldiram Mango 700Mls	700ml
 8901721002767	Haldiram's Haldiram Mango Pickle350Gm 350G	
 8904063255013	Haldiram's Haldiram Minute Khana	650g
 8904004407310	Haldiram's Haldiram Orange Squash 700Ml	
@@ -21769,8 +21764,6 @@
 8904089993562	Heritage ghee 750ml	
 8904089919241	Heritage Golden Cow Milk	
 8904089994354	Heritage Lite Fit Milk	
-8904089995368	Heritage Livo Mango Yogurt	
-8904089995337	Heritage Livo Strawberry Yogurt	
 8904089974820	Heritage milk shake	
 8904089995399	Heritage Partly Skimmed Yogurt	
 8904089920551	Heritage probiotic curd	400g
@@ -22392,7 +22385,7 @@
 8906085401461	Indo Garden white Vinegar	
 8908011214008	Indocan Honey Indian natural honey	
 8906016611150	Indochem Zecal-Gold	
-8902281608925	Indoco CLOBENG 5gCREAM	
+8902281608925	Indoco CLOBENG 5gCREAM	5g
 8902281320094	Indoco SENSODENT KF odium Monofluorophos NSODENT KF edFoaming Dental Gel)	50g
 6957148427807	Indonesia China Jalan	
 8906080232459	Induben Instant Upma Mix	
@@ -22534,7 +22527,6 @@
 8909081001758	ITC mint-o fresh	350g
 8901725000851	Itc Sunfeast all rounder chatpata	
 8901725181420	ITC Sunfeast Sunfeast Yippee Noodles	70g
-8901781000772	Itc Sunrise Sambar Masala	50g
 8909081009020	Itc Tom Yum	73g
 7524341327808	Itc Veda Digestive	100g
 8901725119195	Itc Yippee! noodles mood masala	70g
@@ -22789,7 +22781,6 @@
 8904078277918	Johnson's promotion 7918	
 8904078283650	Johnson's soft cream promotion	
 8908019803143	Jojoba Oil	
-8906069612142	Jolliz Anand Chakli	
 5012209059043	Jovan body spray	150ml
 8906007676984	Jovees Face Wash	120ml
 8906007670111	jovees Herbal	
@@ -22897,7 +22888,7 @@
 8906135620392	Kakaji Punjabi Tadka	
 8904132981478	Kala Chana	
 8908016420091	Kalash Maida	
-0682564048096	Kaleva boondi 110g *2	220g
+0682564048096	Kaleva boondi 110g *2	
 8908005654117	Kaleva Classic Rose Sharbat 1 kg	
 8908014480080	Kali Mark Bovonto	1.5l
 8908002515701	Kalimark Choco Blast Flavored Milk	
@@ -23882,6 +23873,8 @@
 8906124050612	Liveasy Cotton Creep Bandage	
 8906124050605	Liveasy Hot Water Bag 2LITR	
 8906134257346	Liverich syrup	200ml
+8904089995368	Livo Mango Yogurt	
+8904089995337	Livo Strawberry Yogurt	
 8901088200073	LIVON serum	50ml
 8908026104844	Livyor Raw Unroasted Sunflower Seeds	
 0677937725636	Livyor Raw, Unroasted Basil Seeds	400g
@@ -24106,7 +24099,7 @@
 8901058896961	Maggi Magic Cubes Chicken 40 gm	
 8901058897005	Maggi Magic Cubes Vegetarian 40 gm	
 8901058008012	Maggi Masala - Shahi Gravy Magic	10g
-8901058861051	Maggi Masala 4x70g	280g
+8901058861051	Maggi Masala 4x70g	
 8901058890341	Maggi Masala A Magic 120 gm	
 8901058904383	Maggi Masala A Magic 50 gm	
 8901058128819	Maggi Masala Cuppa Noodles 70.5g	
@@ -24426,7 +24419,6 @@
 8904386115209	Mars liptint	
 8904386100083	Mars Mascara	
 8902433001932	Mars Miniatures Chocolates - Irresistible Treats	
-8902433030604	Mars Snickers	460g
 6952841912100	Marshmallow Candy	150g
 8908010525198	Maruti Bread 30	
 8908010525303	Maruti Bread 60	
@@ -24558,7 +24550,6 @@
 6073000050836	Mazoon Long Life Full Fat Milk	200ml
 8906116955475	MB Fit High Protein Muesli Fruits and Nut	
 8906198981652	Mb Iso Zero Blue Tokai	
-8906067023049	Mb MuscleBlaze Gold Whey Rich Chocolate	
 8906165789489	Mb Whey Protein	
 8906000612842	Mc Cain Aalo tikki	
 8906000610336	Mc Cain Aloo Tikki	
@@ -24771,6 +24762,8 @@
 0107010207013	Milaf Cola	
 8901001555723	Mild Curry Paste	
 0081712116814	Mildness Baby cream	50g
+8901747006459	Mili elaichiti Tea	250g
+8901747002086	Mili premium Strong Leaf Tea	
 8906032341048	Milk - Ma Coconut Cookies	200g
 8908001631013	Milk aroma HOMOGENISED STANDARDISED PASTEURISED	
 8908014705329	Milk baby rusk	
@@ -25122,7 +25115,7 @@
 8901396513605	Mortein 2 IN 1 Mosquito & Cockroach Killer	200ml
 8901396513704	Mortein 2in1 Insect Killer	425ml
 8908004203026	Morton brand Ghee 200ml	
-8908004203033	Morton brand Ghee 500ml	450g
+8908004203033	Morton brand Ghee 500ml	
 8904336700356	Morton Ghee	
 4970027933000	Morton Ghee 100gm	
 8901439000215	Morton pineapple slices	
@@ -25341,7 +25334,7 @@
 8901042969602	Mtr	
 8901042968971	Mtr 3 Minute Breakfast - Kesari Halwa	
 8901042968957	MTR 3 Minute Breakfast Magic Masala Upma	60g
-8901042971704	Mtr 3 Minute Breakfast Quick Cooking (Seviyan Upma) 65 gm	60g
+8901042971704	Mtr 3 Minute Breakfast Quick Cooking (Seviyan Upma) 65 gm	
 8901042969046	Mtr 3 Minute Breakfast Vegetable Upma	230g
 8901042971469	Mtr Akki Roti	
 8901042969770	MTR asafoetida	
@@ -25488,6 +25481,7 @@
 8906198986329	Muscleblaze Creatine Chews	
 8906067025821	Muscleblaze Fish Oil	
 8906067024381	MuscleBlaze Fish Oil 1000mg	
+8906067023049	MuscleBlaze Gold Whey Rich Chocolate	
 8906067023001	Muscleblaze High Calorie Gainer, Chocolate Flavour	
 4906537989848	MuscleBlaze High Protein Oats (Dark Chocolate)	
 8906165785061	Muscleblaze Icy Orange	
@@ -25893,6 +25887,7 @@
 8901058845693	Nescafe Chilled Latte	
 8901058904338	Nescafe Classic	
 8901058016895	Nescafe Classic Coffee	
+8901058817836	Nescafe Classic Coffee	100g
 8901058021356	Nescafe Classic Coffee 180 Gm (jar)	
 89080597	Nescafe Classic Coffee 90 gm	
 6161106960194	Nescafe Coffee classic instant 1.6gm sachet	
@@ -25936,7 +25931,6 @@
 8901058905588	Nestle Munch 48g inner24	
 8901058020304	Nestle Munch max butterscotch	
 8901058798487	nestle Nan pro formula milk	
-8901058817836	Nestle Nescafe Classic Coffee	100g
 8901058902938	Nestle Nescafe Sunrise	5g
 5907459005028	Nestle Oats Millet Maggi	
 8901058890716	Nestle Optifast	
@@ -26261,7 +26255,7 @@
 0706502242497	Oat clusters and Ragi flakes eith strawberry	
 8906033740574	Oat cookies	
 8908020248056	Oatish Plast Based Chocolate Drink	
-8901499011381	Oats 1 kg	900g
+8901499011381	Oats 1 kg	
 8906112668799	Oats atta	
 8906094490180	Oats noodles	
 8906010913908	Ob & Gob Ice Cream Tiramisu & Fudge	
@@ -27694,6 +27688,8 @@
 8906048501627	Protinex Chocolate Flavour	750g
 8906048500897	Protinex Mother's Chocolate Flavour 250 gm	
 8906048501955	Protinex Original	1kg
+8906048502099	Protinex vanilla	
+8906048502501	Protinex Vanilla flavour	1.5kg
 8908019040289	Protyze Clear whey	
 8908019040203	Protyze Clear Whey Protein	
 8908019040258	Protyze Clear Whey Protein	
@@ -28146,6 +28142,7 @@
 8901030877513	Red label	
 8901030877148	Red label 1 kg	
 8909106014558	Red Label Natural Care	
+8901030992056	Red Label Tea	
 8903386501456	Red mukhwas	200g
 8904018675910	Red mukhwas	
 8906063130093	Red Pearls Pomegranate Aril	75g
@@ -28296,7 +28293,6 @@
 8908014100391	Riz rozana	
 8906032430117	Rkg 500 ml	
 8901745101507	RKG PURE Ghee	
-8905632021107	Rmha Spoton Jucie	200ml
 5065005986228	Roam Pork Bar	
 8906013814707	Roast & Tasty Quinoa Chikki	
 8906091900200	Roast Foods Jowar Puffs Cheese & Herbs	
@@ -29235,6 +29231,7 @@
 8906033530113	Snapin thyme 6g	
 6287047770637	Snax Pufak	
 8902433004001	Snickers	
+8902433030604	Snickers	460g
 8902433005411	Snickers 13x Family treats	156g
 8902433030154	Snickers 5 in 1	
 8902433031656	Snickers Almond Bar	
@@ -29414,6 +29411,7 @@
 8904206004317	Spirulina Powder	
 8908000106086	Splitz Tomato Ketchup	
 8908015543418	Sport Green Protein	33g
+8905632021107	Spoton Jucie	200ml
 8908014841058	Spotted Cow Cream Chese Herbs	
 8908014841041	Spotted Cow Fromagerie Fresh Cheese	
 8906091681215	Spr/g Yuzu jpan citrus imp	120g
@@ -29649,7 +29647,7 @@
 8901030764806	Sun Expert	
 8961014269284	Sun Miracle Detan Facewash with Niacinamide + Vitamin C	
 8908002622089	Sun premium oil	1l
-8908002622096	Sun premium sun flower oil 5ltrs	
+8908002622096	Sun premium sun flower oil 5ltrs	5l
 8907555002263	Sun Protection	
 8906157900571	Sun Scoop	125ml
 8906050562005	Sun screen	
@@ -29781,6 +29779,7 @@
 8901781001021	Sunrise pure panch phoran	25g
 8901781000758	Sunrise Sabji Masala	50g
 8901781000789	sunrise Sahi garam masala	
+8901781000772	Sunrise Sambar Masala	50g
 8901781002622	Sunrise Sarsoo	50g
 3948781002721	Sunrise Saunf	50g
 8901781000796	Sunrise Shukto Masala	50g
@@ -30233,6 +30232,7 @@
 8901052030361	Tata Tea premium Desh Ki Chai	250g
 8901052030460	Tata Tea Premium Desh Ki Chai	500g
 8901052030330	Tata Tea Premium Tea	250g
+8901052034161	Tata tea Strong Dust	
 8901052003846	Tata tea Strong leaf tea	1kg
 8681277120244	Tatco oil	
 8908001503099	Tatsa's Taza Salt	1kg
@@ -30915,7 +30915,7 @@
 8906188960520	Unibic Fruit & Nut Cookies	
 7906048075181	Unibic Fruit N Nut 140g	
 8906188960117	Unibic Honey Oatmeal Cookies	67.5g
-8906009072036	Unibic Jeera Cookies - 67.50 gm	67.5g
+8906009072036	Unibic Jeera Cookies - 67.50 gm	
 8906009070490	UNIBIC Milk Cookies	
 8906009079677	Unibic Multigrain	
 4906409079462	Unibic oats digestive 600g	
@@ -31556,10 +31556,8 @@
 8901747005599	Wagh Bakri Instant Saffron Tea	260g
 8901747002987	Wagh Bakri Instant Sugar-free Elaichi Tea	
 8901747000556	WAGH BAKRI Masala Chai Tea Bags	
-8901747006459	Wagh Bakri Mili elaichiti Tea	250g
 8901747000259	Wagh bakri Mili PREMIUM	250g
 3948747000341	Wagh bakri Mili premium leaf tea	1kg
-8901747002086	Wagh Bakri Mili premium Strong Leaf Tea	
 3948747000259	Wagh bakri Mili premium tea	250g
 8901747000518	Wagh Bakri navchetan strong leaf tea	
 8901747001539	Wagh Bakri premium leaf tea	
@@ -31582,7 +31580,6 @@
 8906013030312	Wai wai X press noodles	25g
 8906013032613	Wai xpress delight	
 0667557912714	Waikiki Beach Coconut Body Lotion	
-12345748	Walis FREEDA Tasty &mix	
 5000328078489	Walkers Bangers & Mash Crisps	
 8904355404082	Walnut Face Scrub	60g
 8904245755928	Wanderlust Dreaming of Paris Moisturizing Body Lotion	
@@ -31734,7 +31731,7 @@
 8901725150112	Whole wheat flour	
 8904083512400	Whole wheat flour	
 8906143042506	Whole Wheat Fusilli	
-8906143892187	WholeTruth Unflavoured 30g Pure Whey Protein Isolate	2kg
+8906143892187	WholeTruth Unflavoured 30g Pure Whey Protein Isolate	
 4906419566310	Wholewheat Cookies	
 0769807194632	Whyte Farms Cottage Cheese	
 8906029110022	Wibs Sliced Bread	

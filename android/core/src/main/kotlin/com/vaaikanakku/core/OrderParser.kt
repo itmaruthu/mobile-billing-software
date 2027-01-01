@@ -121,10 +121,6 @@ class OrderParser(private val finder: ItemFinder) {
 
         private fun unit(w: String): Unit_? = fold(w).let { f -> UNITS[f] ?: if (typed && isLatin(f) && !finder.isName(f)) UNITS_BY_SOUND[sound(f)] else null }
 
-        /** "100 கிராம்பு" is 100 grams, unless an amount of its own follows: "முட்டை 10 கிராம்பு 50 கிராம்". */
-        private fun meansGram(v: Long, w: List<String>, i: Int) =
-            v >= 5000 && fold(w[i]) in GRAM_LIKE && !(w.getOrNull(i + 1)?.let(::number) != null && w.getOrNull(i + 2)?.let { unit(it) != null || fold(it) in GRAM_LIKE } == true)
-
         private fun split(w: List<String>, piece: List<Int>): List<Said> {
             val out = mutableListOf<Bit>()
             val from = mutableListOf<Int>()
@@ -155,11 +151,6 @@ class OrderParser(private val finder: ItemFinder) {
                             g in WORTH -> { i++; Worth(v!! / 10) }
                             g in RUPEES -> { i++; Price(v!! / 10) }
                             g != null && unit(w[i]) != null -> Qty(v!!, unit(w[i++]))
-                            g != null && meansGram(v!!, w, i) -> {
-                                // "50 கிராம்பு" with no other item in sight: 50 grams of cloves
-                                if (i + 1 < w.size || out.any { it is Thing }) i++
-                                Qty(v, Unit_.G)
-                            }
                             else -> Qty(v!!, null)
                         }
                     }

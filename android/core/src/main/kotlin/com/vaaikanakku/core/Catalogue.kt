@@ -1,5 +1,9 @@
 package com.vaaikanakku.core
 
+private val SIZE = Regex("\\d\\s*(g|gm|gms|gram|grams|kg|ml|l|ltr|litre|liter)\\b", RegexOption.IGNORE_CASE)
+/** True if a packet's name says how much is in it. */
+fun hasSize(name: String) = SIZE.containsMatchIn(name)
+
 /**
  * Packets on sale in India, from Open Food Facts (see tools/products.py). Names were typed in by volunteers, so the
  * owner always sees one before it becomes an item of the shop. No prices: MRP changes and is on the packet.

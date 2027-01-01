@@ -24,6 +24,7 @@ data class Slip(val lines: List<Line> = emptyList(), private val nextId: Long = 
             var line = Line(
                 id = s.nextId, itemId = it?.id, name = it?.ta ?: h.said, heard = h.said, qty = h.qty ?: 1000,
                 unit = h.unit ?: Unit_.of(base), worth = h.worth, options = if (it == null) h.options else emptyList(),
+                noUnit = h.qty != null && h.unit == null && base != Base.PC && h.qty >= 10_000,
             )
             if (h.price != null) line = line.withSpokenPrice(h.price, h.priceIsForOne, it)
             val same = s.lines.firstOrNull { l -> l.canGrowBy(line) }
@@ -45,7 +46,7 @@ data class Slip(val lines: List<Line> = emptyList(), private val nextId: Long = 
 
 private fun Line.canGrowBy(o: Line) = plain && o.plain && unit == o.unit &&
     (if (itemId != null) itemId == o.itemId else o.itemId == null && fold(name) == fold(o.name))
-private val Line.plain get() = rate == null && unclearPrice == null && worth == null && options.isEmpty()
+private val Line.plain get() = rate == null && unclearPrice == null && worth == null && options.isEmpty() && !noUnit
 
 /** Quantity in thousandths of the unit the price is quoted for. */
 val Line.baseQty: Long get() = qty * unit.milli / 1000
@@ -73,6 +74,7 @@ fun Line.settlePrice(forAll: Boolean): Line {
 fun Line.doubt(item: Item?): Doubt? = when {
     options.isNotEmpty() -> Doubt.WHICH_ITEM
     item != null && unit.base != item.base -> Doubt.WRONG_UNIT
+    noUnit && !checked -> Doubt.SMALL_OR_BIG_UNIT
     unclearPrice != null -> Doubt.PRICE_FOR_ONE_OR_ALL
     price(item) == null || price(item) == 0L -> Doubt.NO_PRICE
     !checked && worth == null && baseQty > USUAL.getValue(unit.base) -> Doubt.UNUSUAL

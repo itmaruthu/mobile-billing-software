@@ -120,7 +120,7 @@ private fun SlipRow(d: Desk, l: Line) {
         drawLine(Margin, Offset(MARGIN.toPx(), 0f), Offset(MARGIN.toPx(), size.height), 2.dp.toPx())
     }.ruleBelow()) {
         Row(Modifier.fillMaxWidth().heightIn(min = ROW).clickable(role = Role.Button) { ask(d, l) }, verticalAlignment = Alignment.CenterVertically) {
-            Text(if (l.worth != null) rupees(l.worth!!) else "${quantity(l.qty)} ${w.unit(l.unit)}".trim(), Modifier.width(MARGIN).padding(start = 12.dp, end = 6.dp), 18.sp, Ink, FontWeight.SemiBold, family = AnekNarrow)
+            Text(if (l.worth != null) rupees(l.worth!!) else if (doubt == Doubt.SMALL_OR_BIG_UNIT) quantity(l.qty) else "${quantity(l.qty)} ${w.unit(l.unit)}".trim(), Modifier.width(MARGIN).padding(start = 12.dp, end = 6.dp), 18.sp, Ink, FontWeight.SemiBold, family = AnekNarrow)
             Column(Modifier.weight(1f).padding(horizontal = 10.dp, vertical = 6.dp)) {
                 if (doubt == null) Text(d.nameOf(l), size = 19.sp, color = Ink) else Marked(d.nameOf(l), 19.sp)
                 val small = when {
@@ -148,6 +148,8 @@ private fun SlipRow(d: Desk, l: Line) {
                     if (l.itemId == null) Choice(w.whichItem, { d.sheet = Sheet.Find(Finding.ForRow(l)) })
                 }
                 Doubt.WRONG_UNIT -> Choice(w.unitAsk, { d.sheet = Sheet.Row(l) })
+                Doubt.SMALL_OR_BIG_UNIT -> for (u in if (l.unit.base == Base.KG) listOf(Unit_.G, Unit_.KG) else listOf(Unit_.ML, Unit_.L))
+                    Choice("${quantity(l.qty)} ${w.unit(u)}", { d.change(l.copy(unit = u, noUnit = false, checked = true)) })
                 Doubt.UNUSUAL -> {
                     Choice(w.yes("${quantity(l.qty)} ${w.unit(l.unit)}".trim()), { d.change(l.copy(checked = true)) })
                     Choice(w.change, { d.sheet = Sheet.Row(l) })

@@ -43,7 +43,7 @@ class SpeakTest {
         ui.waitUntil(5000) { desk.mic == Mic.READY }
 
         ui.onNodeWithText(w.speak).performClick()
-        hear("கடுகு 100 கிராம்பு. அவ்வளவுதான்."); ui.waitUntil(5000) { desk.mic == Mic.READY && desk.slip.lines.size == 4 } // "that is all"
+        hear("கடுகு 100 கிராம். அவ்வளவுதான்."); ui.waitUntil(5000) { desk.mic == Mic.READY && desk.slip.lines.size == 4 } // "that is all"
         assertEquals("Mustard" to 100_000L, rows().last())
         ui.runOnUiThread { desk.undo(desk.message!!.undo!!) }; assertEquals(3, desk.slip.lines.size)
 

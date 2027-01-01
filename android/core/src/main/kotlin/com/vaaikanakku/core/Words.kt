@@ -78,11 +78,8 @@ internal fun withoutDone(s: String) = DONE.fold(s) { t, d -> if (fold(t).endsWit
 /** True if [text] ends with "that is all". */
 fun saysDone(text: String) = fold(text.trimEnd(' ', '.', ',', '!', '?')).let { t -> DONE.any { t.endsWith(it) } }
 
-/**
- * "கிராம்" is often heard as "கிராம்பு", cloves. After an amount like 100 it is grams.
- * The bare forms are never an item, so they are always grams.
- */
-internal val GRAM_LIKE = set("கிராம்பு கிராம்பூ கிராம்ப கிராம்பா grambu krambu kirambu")
+/** "கிராம்பு" is cloves, an item, and "கிராம்" is a weight. They only sound alike; one is never read as the other. */
+private val GRAM_LIKE = set("கிராம்பு")
 internal val RUPEES = set("ரூபாய் ரூபா ரூவா rupees rupee rs")
 internal val WORTH = set("ரூபாய்க்கு ரூபாக்கு ரூவாக்கு")
 internal val REMOVE = set("வேண்டாம் வேணாம் cancel remove")

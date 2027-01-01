@@ -79,16 +79,21 @@ class OrderTest {
         for (s in listOf("", "...", "ரெண்டு கிலோ", "ரூபாய்", "வேண்டாம்", "₹", "9999999999")) parser.parse(s)
     }
 
-    @Test fun `grams heard as cloves`() = check(
-        "சீரகம் 100 கிராம்பு" to "Cumin 100G",
-        "சீரகம் நூறு கிராம்பு மிளகு ஐம்பது கிராம்பு" to "Cumin 100G|Pepper 50G",
-        "இருநூறு கிராம்பு கடுகு" to "Mustard 200G",
-        "கிராம்பு 50 கிராம்" to "Clove 50G",
-        "50 கிராம் கிராம்பு" to "Clove 50G",
-        "50 கிராம்பு" to "Clove 50G",
-        "முட்டை 10 கிராம்பு 50 கிராம்" to "Egg 10|Clove 50G",
-        "சீரகம் 100 கிராமு" to "Cumin 100G",
-    )
+    @Test fun `cloves are an item and gram is a weight`() {
+        check(
+            "சீரகம் 100 கிராம் கிராம்பு 50 கிராம்" to "Cumin 100G|Clove 50G",
+            "50 கிராம் கிராம்பு" to "Clove 50G",
+            "100 கிராம்பு" to "Clove 100",
+            "சீரகம் 100 கிராம்பு" to "Cumin 100|Clove",
+            "சீரகம் 100 கிராமு" to "Cumin 100G",
+        )
+        // no unit was heard: 50 of pepper must not become 50 kilos
+        val priced = { id: Long -> byId[id]?.copy(price = 10000) }
+        val l = Slip().write(parser.parse("மிளகு 50"), priced).slip.lines.single()
+        assertEquals(Doubt.SMALL_OR_BIG_UNIT, l.doubt(priced(l.itemId!!)))
+        assertNull(l.copy(unit = Unit_.G, noUnit = false).doubt(priced(l.itemId!!)))
+        for (fine in listOf("மிளகு 50 கிராம்", "சர்க்கரை 2", "முட்டை 30")) Slip().write(parser.parse(fine), priced).slip.lines.single().let { assertNull(it.doubt(priced(it.itemId!!)), fine) }
+    }
 
     @Test fun `a long list with pauses`() {
         check(
@@ -129,6 +134,9 @@ class OrderTest {
         assertEquals("Britannia Bourbon 50g", c.byBarcode("8901063139329")?.name)
         assertEquals(c.byBarcode("0716270001660"), c.byBarcode("716270001660"))
         assertNull(c.byBarcode("8900000000000"))
+        assertEquals("Parle-G 100g", c.byBarcode("8901719128462")?.name)
+        assertEquals("Parle-G gold 75g", c.byBarcode("8901719125478")?.name)
+        assertTrue(hasSize("Parle-G 100g") && hasSize("Parle g 800 g") && !hasSize("Parle-G") && !hasSize("50 50 Gold"))
         for (q in listOf("aachi sambar", "maggi", "horlicks", "ஹார்லிக்ஸ்", "மேகி", "surf excel", "colgate")) assertTrue(c.search(q, search(items, q)).isNotEmpty(), q)
         assertTrue(c.search("ab").isEmpty())
     }
