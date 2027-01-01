@@ -2,7 +2,11 @@ package com.vaaikanakku.app.data
 
 import android.content.Context
 import androidx.room.*
+import androidx.room.migration.AutoMigrationSpec
+import androidx.sqlite.db.SupportSQLiteDatabase
 import com.vaaikanakku.core.Base
+import com.vaaikanakku.core.Category
+import com.vaaikanakku.core.barcodeKey
 import com.vaaikanakku.core.PayKind
 import com.vaaikanakku.core.Unit_
 import kotlinx.coroutines.flow.Flow
@@ -17,14 +21,40 @@ data class ItemRow(
     val price: Long?,
     val sold: Int = 0,
     val hidden: Boolean = false,
+    val mrp: Long? = null,
+    /** When the price was last set. */
+    val priceAt: Long? = null,
+    val productId: Long? = null,
+    @ColumnInfo(defaultValue = "") val hsn: String = "",
+    val gst: Int? = null,
 )
+
+/** What a packet is, apart from any shop: nothing private and no prices, so that it can be shared between shops later. */
+@Entity(tableName = "product")
+data class ProductRow(
+    @PrimaryKey(autoGenerate = true) val id: Long = 0,
+    val name: String,
+    val brand: String,
+    val packQty: Long?,
+    val packUnit: Unit_?,
+    val category: Category?,
+    val source: Source,
+    /** When an owner last compared it with the packet. */
+    val checkedAt: Long,
+)
+enum class Source { CATALOGUE, OWNER }
+
+/** What was changed about an item, and from what. Never edited. */
+@Entity(tableName = "change", indices = [Index("itemId")])
+data class ChangeRow(@PrimaryKey(autoGenerate = true) val id: Long = 0, val itemId: Long, val at: Long, val what: What, val before: String?, val after: String?)
+enum class What { PRICE, MRP, NAME, BARCODE }
 
 /** Another name for an item: from the starter list, or learned when the owner corrects a row. */
 @Entity(tableName = "alias", primaryKeys = ["itemId", "text"])
 data class AliasRow(val itemId: Long, val text: String)
 
 @Entity(tableName = "barcode", indices = [Index("itemId")])
-data class BarcodeRow(@PrimaryKey val code: String, val itemId: Long)
+data class BarcodeRow(/** As made by [barcodeKey]. */ @PrimaryKey val code: String, val itemId: Long)
 
 @Entity(tableName = "customer")
 data class CustomerRow(@PrimaryKey(autoGenerate = true) val id: Long = 0, val name: String, val mobile: String?)
@@ -78,6 +108,7 @@ data class FullBill(
 data class ItemWithNames(
     @Embedded val item: ItemRow,
     @Relation(parentColumn = "id", entityColumn = "itemId") val names: List<AliasRow>,
+    @Relation(parentColumn = "productId", entityColumn = "id") val product: ProductRow?,
 )
 
 private const val OWES = """(SELECT COALESCE(SUM(CASE WHEN p.billNo IS NULL THEN -p.paise WHEN p.kind = 'CREDIT' AND b.cancelledAt IS NULL THEN p.paise ELSE 0 END), 0)
@@ -93,13 +124,22 @@ interface ShopDao {
     @Insert suspend fun addItem(i: ItemRow): Long
     @Insert suspend fun addItems(i: List<ItemRow>)
     @Update suspend fun updateItem(i: ItemRow)
-    @Query("UPDATE item SET price = :price WHERE id = :id") suspend fun setPrice(id: Long, price: Long)
+    @Query("SELECT * FROM item WHERE id = :id") suspend fun item(id: Long): ItemRow?
+    @Insert suspend fun addProduct(p: ProductRow): Long
+    @Update suspend fun updateProduct(p: ProductRow)
+    @Query("SELECT * FROM product WHERE id = :id") suspend fun product(id: Long): ProductRow?
+    @Insert suspend fun addChange(c: ChangeRow)
+    @Query("SELECT * FROM change WHERE itemId = :item ORDER BY id DESC LIMIT 5") fun changes(item: Long): Flow<List<ChangeRow>>
     @Query("UPDATE item SET hidden = 1 WHERE id = :id") suspend fun hideItem(id: Long)
     @Query("UPDATE item SET sold = sold + 1 WHERE id = :id") suspend fun countSale(id: Long)
     @Insert(onConflict = OnConflictStrategy.IGNORE) suspend fun addNames(a: List<AliasRow>)
 
     @Query("SELECT i.id FROM barcode b JOIN item i ON i.id = b.itemId WHERE b.code = :code AND i.hidden = 0") suspend fun itemByBarcode(code: String): Long?
-    @Insert(onConflict = OnConflictStrategy.REPLACE) suspend fun addBarcode(b: BarcodeRow)
+    /** The item that has this barcode, also if it was taken off the list. */
+    @Query("SELECT i.* FROM barcode b JOIN item i ON i.id = b.itemId WHERE b.code = :code") suspend fun barcodeOwner(code: String): ItemRow?
+    @Insert suspend fun addBarcode(b: BarcodeRow)
+    @Query("DELETE FROM barcode WHERE code = :code") suspend fun removeBarcode(code: String)
+    @Query("SELECT code FROM barcode WHERE itemId = :item ORDER BY code") fun barcodes(item: Long): Flow<List<String>>
 
     @Query("SELECT c.*, $OWES AS owes FROM customer c ORDER BY owes DESC, c.name") fun customers(): Flow<List<CustomerOwes>>
     @Query("SELECT $OWES FROM customer c WHERE c.id = :id") suspend fun owes(id: Long): Long?
@@ -111,6 +151,9 @@ interface ShopDao {
     @Insert suspend fun addLines(l: List<BillLineRow>)
     @Insert suspend fun addPayments(p: List<PaymentRow>)
     @Transaction @Query("SELECT * FROM bill WHERE no = :no") suspend fun bill(no: Long): FullBill?
+    @Query("SELECT COUNT(*) FROM bill") suspend fun billCount(): Long
+    @Query("SELECT COUNT(*) FROM bill WHERE at > :from") fun billsAfter(from: Long): Flow<Long>
+    @Transaction @Query("SELECT * FROM bill WHERE no > :after ORDER BY no LIMIT 500") suspend fun billsFrom(after: Long): List<FullBill>
     @Query("SELECT COALESCE(MAX(no), 0) FROM bill") fun lastBillNo(): Flow<Long>
     @Query("SELECT * FROM bill WHERE at >= :from ORDER BY no DESC") fun billsSince(from: Long): Flow<List<BillRow>>
     @Query("SELECT p.kind AS kind, SUM(p.paise) AS paise FROM payment p JOIN bill b ON b.no = p.billNo WHERE b.at >= :from AND b.cancelledAt IS NULL GROUP BY p.kind")
@@ -119,14 +162,25 @@ interface ShopDao {
 }
 
 @Database(
-    entities = [ItemRow::class, AliasRow::class, BarcodeRow::class, CustomerRow::class, BillRow::class, BillLineRow::class, PaymentRow::class],
-    version = 1,
+    entities = [ItemRow::class, AliasRow::class, BarcodeRow::class, ProductRow::class, ChangeRow::class, CustomerRow::class, BillRow::class, BillLineRow::class, PaymentRow::class],
+    version = ShopDb.VERSION,
+    autoMigrations = [AutoMigration(1, 2, spec = Barcodes::class)],
 )
 abstract class ShopDb : RoomDatabase() {
     abstract fun dao(): ShopDao
 
     companion object {
+        const val VERSION = 2
         const val FILE = "shop.db"
         fun open(c: Context) = Room.databaseBuilder(c, ShopDb::class.java, FILE).build()
+    }
+}
+
+/** Version 1 kept barcodes as the camera read them, so one packet could be there twice. The first one stays. */
+class Barcodes : AutoMigrationSpec {
+    override fun onPostMigrate(db: SupportSQLiteDatabase) {
+        val old = db.query("SELECT code, itemId FROM barcode ORDER BY rowid").use { c -> buildList { while (c.moveToNext()) add(c.getString(0) to c.getLong(1)) } }
+        db.execSQL("DELETE FROM barcode")
+        for ((code, item) in old) db.execSQL("INSERT OR IGNORE INTO barcode (code, itemId) VALUES (?, ?)", arrayOf<Any>(barcodeKey(code), item))
     }
 }

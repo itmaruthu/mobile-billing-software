@@ -27,8 +27,8 @@ private val QUICK = mapOf(
 )
 
 @Composable
-private fun <T> ChipRow(options: List<T>, chosen: T?, label: (T) -> String, onPick: (T) -> Unit) = Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-    for (o in options) Chip(label(o), o == chosen, { onPick(o) }, Modifier.weight(1f))
+fun <T> ChipRow(options: List<T>, chosen: T?, label: (T) -> String, tight: Boolean = false, onPick: (T) -> Unit) = Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+    for (o in options) Chip(label(o), o == chosen, { onPick(o) }, Modifier.weight(1f), tight)
 }
 
 @Composable
@@ -57,6 +57,7 @@ fun RowSheet(d: Desk, l: Line) {
             Text(d.nameOf(l), Modifier.weight(1f), 23.sp, weight = FontWeight.Bold)
             TextLink(w.otherItem, { d.sheet = Sheet.Find(Finding.ForRow(l)) })
         }
+        if (item?.mrp != null) Text("MRP ${rupees(item.mrp!!)}", size = 17.sp, color = Pencil)
         for (four in QUICK.getValue(unit?.base ?: base).chunked(4)) ChipRow(four, four.firstOrNull { it.second == unit && milli(qty) == it.first * 1000L }, { (n, u) -> "$n ${w.unit(u)}".trim() }) { (n, u) -> qty = "$n"; unit = u; error = null }
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.Bottom) {
             Field(qty, { qty = it.take(8); error = null }, w.quantity, Modifier.width(120.dp), keyboard = KeyboardType.Decimal)
@@ -100,13 +101,17 @@ fun FindSheet(d: Desk, why: Finding) {
         Text(when (why) { Finding.ToAdd -> w.typeItem; is Finding.ForRow -> w.whichItem; is Finding.ForBarcode -> w.newBarcode }, Modifier.padding(bottom = 10.dp), 22.sp, weight = FontWeight.Bold)
         // "sugar 2 kg" typed whole goes the same way as speech
         Field(q, { q = it }, w.find, showLabel = false, onDone = { if (why == Finding.ToAdd && q.isNotBlank()) scope.launch { if (d.write(q)) d.sheet = null } })
+        val addNew = @Composable { TextLink(w.addNamed(q.trim()), { d.sheet = Sheet.NewItem(q.trim(), why, (why as? Finding.ForBarcode)?.code) }, Modifier.padding(vertical = 6.dp)) }
+        if (why is Finding.ForBarcode && q.isNotBlank()) addNew() // most likely here, so not under the guesses
         LazyColumn(Modifier.weight(1f).padding(top = 6.dp)) {
             items(hits, { it.id }) { i -> ItemRow(d, i) { d.found(why, i) } }
             if (packets.isNotEmpty()) item { Text(w.packets, Modifier.padding(top = 18.dp, bottom = 4.dp), 17.sp, Pencil, FontWeight.SemiBold) }
             items(packets, { it.code }) { p ->
-                Text(p.name, Modifier.fillMaxWidth().ruleBelow().clickable(role = Role.Button) { d.sheet = Sheet.NewItem(p.name, why, p.code) }.heightIn(min = 56.dp).wrapContentHeight().padding(vertical = 8.dp), 18.sp)
+                Text(p.name, Modifier.fillMaxWidth().ruleBelow().clickable(role = Role.Button) { d.pick(p, why) }.heightIn(min = 56.dp).wrapContentHeight().padding(vertical = 8.dp), 18.sp)
             }
-            if (q.isNotBlank()) item { TextLink(w.addNamed(q.trim()), { d.sheet = Sheet.NewItem(q.trim(), why) }, Modifier.padding(vertical = 6.dp)) }
+            val code = q.filterNot(Char::isWhitespace)
+            if (validGtin(code) && why !is Finding.ForBarcode) item { TextLink("${w.barcode} $code", { d.sheet = null; d.scanned(code) }, Modifier.padding(vertical = 6.dp)) }
+            else if (q.isNotBlank() && why !is Finding.ForBarcode) item { addNew() }
         }
     }
 }
@@ -128,52 +133,6 @@ fun TwoSides(left: String, small: String?, right: String?, none: String = "", on
         if (small != null && small != left) Text(small, size = 15.sp, color = Pencil)
     }
     if (right != null) Text(right, size = 18.sp, weight = FontWeight.SemiBold) else if (none.isNotEmpty()) Text(none, size = 16.sp, color = Pencil)
-}
-
-@Composable
-private fun ItemForm(title: String, startName: String, startBase: Base, startPrice: Long?, extra: @Composable () -> Unit = {}, hint: @Composable () -> Unit = {}, onSave: (String, Base, Long?) -> Unit) {
-    val w = LocalWords.current
-    var name by remember { mutableStateOf(startName) }
-    var base by remember { mutableStateOf(startBase) }
-    var price by remember { mutableStateOf(startPrice?.let(::plainRupees) ?: "") }
-    var error by remember { mutableStateOf<String?>(null) }
-    fun save() {
-        val p = if (price.isBlank()) null else paise(price)?.takeIf { it > 0 }
-        if (name.isBlank() || (p == null && price.isNotBlank())) error = w.badNumberField else onSave(name.trim(), base, p)
-    }
-    Column(Modifier.verticalScroll(rememberScrollState()), Arrangement.spacedBy(14.dp)) {
-        Text(title, size = 22.sp, weight = FontWeight.Bold)
-        hint()
-        Field(name, { name = it.take(60) }, w.name)
-        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) { Text(w.soldBy, size = 17.sp); ChipRow(Base.entries, base, w::base) { base = it } }
-        Field(price, { price = it.take(9); error = null }, w.priceFor(base), before = "₹", keyboard = KeyboardType.Decimal, onDone = ::save)
-        Note(error)
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) { extra(); BigButton(w.save, ::save, Modifier.weight(1f)) }
-    }
-}
-
-@Composable
-fun NewItemSheet(d: Desk, s: Sheet.NewItem) {
-    val row = (s.why as? Finding.ForRow)?.line
-    val w = LocalWords.current
-    ItemForm(w.addNew, s.name, row?.unit?.base ?: Base.PC, null, hint = {
-        if (s.why is Finding.ForBarcode && s.code != null) {
-            Text(w.checkPacket, size = 17.sp)
-            if (!hasSize(s.name)) Text(w.checkSize, size = 17.sp, weight = FontWeight.SemiBold)
-            TextLink(w.haveIt, { d.sheet = Sheet.Find(s.why) })
-        }
-    }) { n, b, p -> d.newItem(n, b, p, s.why, s.code) }
-}
-
-@Composable
-fun EditItemSheet(d: Desk, i: Item) {
-    val w = LocalWords.current
-    val tamil = w.lang == Lang.TA
-    ItemForm(d.nameOf(i), d.nameOf(i), i.base, i.price, extra = { LineButton(w.hide, { d.hideItem(i) }, Modifier.width(150.dp), color = Night) }) { n, b, p ->
-        // An item the owner added has one name for both languages.
-        val same = i.ta == i.en
-        d.saveItem(i.copy(ta = if (tamil || same) n else i.ta, en = if (!tamil || same) n else i.en, base = b, price = p))
-    }
 }
 
 @Composable
@@ -208,6 +167,18 @@ fun CustomerPicker(d: Desk, modifier: Modifier = Modifier, onPick: (Long) -> Uni
             items(hits, { it.customer.id }) { c -> TwoSides(c.customer.name, c.customer.mobile, if (c.owes > 0) rupees(c.owes) else null) { onPick(c.customer.id) } }
         }
         LineButton(w.newCustomer, { adding = true }, Modifier.fillMaxWidth().padding(top = 12.dp))
+    }
+}
+
+/** Only the same number opens the book again, so say so before the door closes. */
+@Composable
+fun SignOutSheet(d: Desk) = Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
+    val w = LocalWords.current
+    Text(w.signOutAsk("+91 ${d.settings.mobile}"), size = 19.sp)
+    TextLink(w.changeNumber, { d.sheet = null; d.page = Page.ChangeNumber })
+    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        LineButton(w.keep, { d.sheet = null }, Modifier.weight(1f).heightIn(min = 60.dp))
+        BigButton(w.signOut, { d.sheet = null; d.signOut() }, Modifier.weight(1f))
     }
 }
 

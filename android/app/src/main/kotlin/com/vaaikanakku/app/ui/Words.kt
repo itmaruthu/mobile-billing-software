@@ -1,7 +1,9 @@
 package com.vaaikanakku.app.ui
 
 import androidx.compose.runtime.staticCompositionLocalOf
+import com.vaaikanakku.app.Table
 import com.vaaikanakku.core.Base
+import com.vaaikanakku.core.Category
 import com.vaaikanakku.core.PayKind
 import com.vaaikanakku.core.Unit_
 
@@ -157,8 +159,77 @@ class Words(val lang: Lang) {
     val point = w("பார்கோடை காட்டுங்க. பில் கீழேயே இருக்கும்.", "Point at a barcode. The bill stays in view.")
     val cameraDenied = w("ஸ்கேன் பண்ண கேமரா அனுமதி வேணும்", "Scanning needs camera permission")
     val packets = w("பாக்கெட் பொருட்கள்", "Packets")
-    val checkPacket = w("பாக்கெட்டில் பேரைப் பாருங்க. MRP விலையை ஒரு தடவை போட்டா போதும்.", "Check the name on the packet. Enter the MRP once and it is remembered.")
-    val checkSize = w("எடை தெரியலை. பாக்கெட்டைப் பார்த்து பேரோட சேருங்க.", "The weight is not known. Add it to the name from the packet.")
+    val checkPacket = w("பாக்கெட்டோட ஒப்பிட்டுப் பாருங்க. MRP-யை ஒரு தடவை போட்டா போதும்.", "Compare with the packet. Enter the MRP once and it is remembered.")
+    val checkSize = w("பாக்கெட்டில் இருக்கிற அளவைப் போடுங்க", "Enter the size printed on the packet")
+    val newPacket = w("புது பாக்கெட்", "New packet")
+    val packSize = w("அளவு", "Size")
+    fun packUnit(u: Unit_) = when (u) { Unit_.G -> "g"; Unit_.KG -> "kg"; Unit_.ML -> "ml"; Unit_.L -> "L"; else -> "pcs" }
+    val yourPrice = w("உங்க விலை", "Your price")
+    val price = w("விலை", "Price")
+    val none = w("இல்லை", "none")
+    val brand = w("பிராண்ட்", "Brand")
+    val kind = w("வகை", "Kind")
+    fun category(c: Category) = when (c) {
+        Category.FOOD -> w("உணவு", "Food"); Category.SNACKS -> w("நொறுக்கு", "Snacks"); Category.DRINKS -> w("பானம்", "Drinks")
+        Category.DAIRY -> w("பால்", "Dairy"); Category.SPICES -> w("மசாலா", "Spices"); Category.SOAP -> w("சோப்பு", "Soap")
+        Category.BEAUTY -> w("அழகு", "Beauty"); Category.HOME -> w("வீடு", "Home"); Category.OTHER -> w("மற்றவை", "Other")
+    }
+    val more = w("GST, மற்ற விவரம்", "GST and other details")
+    val less = w("விவரத்தை மறை", "Hide details")
+    val gst = w("GST விகிதம்", "GST rate")
+    val hsn = w("HSN எண்", "HSN code")
+    val gstNote = w("நீங்க வாங்கின பில்லைப் பார்த்துப் போடுங்க. பில்லில் GST இன்னும் அச்சாகாது.", "Copy these from your purchase invoice. The bill does not print GST yet.")
+    val badHsn = w("HSN எண் 4, 6 அல்லது 8 இலக்கம்", "An HSN code has 4, 6 or 8 digits")
+    val needItemName = w("பொருள் பெயரை எழுதுங்க", "Write the item name")
+    fun overMrp(m: String) = w("MRP $m-ஐ விட அதிக விலை போட முடியாது", "The price cannot be more than the MRP of $m")
+    fun already(n: String) = w("இது ஏற்கனவே இருக்கு: $n", "You already have this: $n")
+    val useThat = w("அதையே பயன்படுத்து", "Use that one")
+    val keepBoth = w("தனியா சேர்", "Keep as a separate item")
+    fun atMrp(m: String) = w("MRP $m போடு", "Charge MRP $m")
+    fun newMrp(m: String) = w("புது MRP $m", "New MRP $m")
+    val barcode = w("பார்கோடு", "Barcode")
+    val typeCode = w("பார்கோடு எண்ணை எழுது", "Type the barcode number")
+    val badCode = w("எண் சரியில்லை. கோட்டுக்குக் கீழே இருக்கிற எல்லா எண்ணையும் போடுங்க", "A digit is wrong. Enter every number under the lines")
+    val codeTaken = w("இந்த பார்கோடு வேற பொருளில் இருக்கு. அதில் எடுத்துட்டு மறுபடி ஸ்கேன் பண்ணுங்க", "Another item has this barcode. Remove it there, then scan again")
+    val torch = w("லைட்", "Light")
+
+    // keeping the book safe
+    val safe = w("பேக்கப்", "Backup")
+    val neverBacked = w("இன்னும் பேக்கப் எடுக்கலை", "No backup yet")
+    fun lastBacked(t: String) = w("கடைசியா $t", "Last one $t")
+    fun backUpNow(n: Long) = w("$n பில் பேக்கப் எடுக்கலை. இப்போ எடுங்க", "$n bills are not backed up. Do it now")
+    val safeWhy = w("போன் தொலைஞ்சாலும் கணக்கு போகாது. பில், பாக்கி, விலை எல்லாம் ஒரே ஃபைலில் சேமிக்கும். அதை Google Drive-ல வைங்க.", "If the phone is lost, your book is not. Bills, credit and prices go into one file. Keep it in Google Drive.")
+    val password = w("பாஸ்வேர்டு", "Password")
+    val newPassword = w("பாஸ்வேர்டு (8 எழுத்து)", "Password (8 or more letters)")
+    val passwordAgain = w("மறுபடி அதே பாஸ்வேர்டு", "Same password again")
+    val passwordWarn = w("பாஸ்வேர்டை எழுதி வைங்க. மறந்தா யாராலும் திறக்க முடியாது.", "Write the password down. Without it nobody can open the file, not even us.")
+    val shortPassword = w("குறைஞ்சது 8 எழுத்து வேணும்", "Use at least 8 letters or numbers")
+    val notSame = w("ரெண்டு பாஸ்வேர்டும் ஒண்ணா இல்லை", "The two passwords are different")
+    val show = w("காட்டு", "Show")
+    val hidePassword = w("மறை", "Hide")
+    val backUp = w("பேக்கப் எடு", "Back up now")
+    val working = w("நடக்குது…", "Working…")
+    fun backedUp(n: Long) = w("பேக்கப் ஆச்சு. திறந்து சரி பார்த்தாச்சு: $n பில்", "Backed up. Opened it again to check: $n bills")
+    val backupFailed = w("பேக்கப் ஆகலை. வேற இடத்தில் சேமிச்சுப் பாருங்க", "The backup failed. Try saving it somewhere else")
+    val restoreTitle = w("பழைய கணக்கைத் திரும்பக் கொண்டு வா", "Bring a book back")
+    val restoreWhy = w("புது போனிலோ, ஆப்பை மறுபடி போட்டாலோ, பேக்கப் ஃபைலைத் தேர்ந்தெடுங்க.", "On a new phone, or after installing again, choose your backup file.")
+    val restore = w("பேக்கப் ஃபைலைத் தேர்ந்தெடு", "Choose the backup file")
+    val restoreYes = w("கொண்டு வா", "Bring it back")
+    val openIt = w("திற", "Open")
+    val oldPhone = w("பழைய போன் பேக்கப் இருக்கு", "I have a backup from my old phone")
+    fun inside(b: Long, i: Long, c: Long) = w("$b பில், $i பொருள், $c வாடிக்கையாளர்", "$b bills, $i items, $c customers")
+    fun willReplace(n: Long) = w("இந்த போன்ல இருக்கிற $n பில் அழிஞ்சு, பேக்கப்ல இருக்கிறது வரும்", "The $n bills on this phone will be deleted and replaced by the backup")
+    val wrongPassword = w("பாஸ்வேர்டு தப்பு", "Wrong password")
+    val notBackup = w("இந்த ஃபைல் சரியில்லை. வேற ஃபைலைப் பாருங்க", "This file is damaged or is not a backup. Try another")
+    val newerBackup = w("இது புது ஆப்பில் எடுத்தது. முதல்ல ஆப்பை அப்டேட் பண்ணுங்க", "This was made by a newer app. Update the app first")
+    val excel = "Excel"
+    val excelWhy = w("ஆடிட்டருக்கு அனுப்பலாம். இந்த ஃபைலுக்கு பாஸ்வேர்டு இல்லை.", "For your accountant. These files have no password.")
+    fun table(t: Table) = when (t) { Table.BILLS -> w("எல்லா பில்களும்", "All bills"); Table.PRICES -> prices; Table.DUES -> toCollect }
+    val exported = w("சேமிச்சாச்சு", "Saved")
+    fun otherBook(last4: String) = w("இந்த போன்ல …$last4 நம்பரோட கணக்கு இருக்கு. அந்த நம்பரைப் போடுங்க", "This phone holds the book of the number ending $last4. Use that number")
+    val newNumber = w("உங்க புது நம்பர்", "Your new number")
+    val numberChanged = w("நம்பர் மாத்தியாச்சு", "Number changed")
+    fun signOutAsk(n: String) = w("மறுபடி உள்ளே வர $n-க்கு OTP வரும். இந்த நம்பர் உங்ககிட்ட இருக்கா?", "To get back in you need an OTP on $n. Do you still have this number?")
     val haveIt = w("இது ஏற்கனவே என் லிஸ்டில் இருக்கு", "This is already in my list")
     val newBarcode = w("புது பார்கோடு. இது என்ன பொருள்?", "New barcode. Which item is this?")
     val close = w("மூடு", "Close")

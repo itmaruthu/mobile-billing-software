@@ -1,16 +1,20 @@
 package com.vaaikanakku.app
 
 import android.app.Application
+import android.net.Uri
 import android.util.Log
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
+import com.vaaikanakku.app.data.Backup
 import com.vaaikanakku.app.data.CustomerOwes
 import com.vaaikanakku.app.data.FullBill
+import com.vaaikanakku.app.data.Source
 import com.vaaikanakku.app.ui.Lang
 import com.vaaikanakku.app.ui.Words
 import com.vaaikanakku.core.*
@@ -20,7 +24,11 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.async
 import kotlinx.coroutines.channels.Channel
+import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
+import java.io.IOException
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
@@ -33,6 +41,8 @@ sealed interface Page {
     data object Book : Page
     data class Account(val customer: Long) : Page
     data object Prices : Page
+    data object Safe : Page
+    data object ChangeNumber : Page
 }
 
 /** What the search sheet is being used for. */
@@ -45,14 +55,19 @@ sealed interface Finding {
 sealed interface Sheet {
     data class Row(val line: Line) : Sheet
     data class Find(val why: Finding) : Sheet
-    data class NewItem(val name: String, val why: Finding?, val code: String? = null) : Sheet
+    data class NewItem(val name: String, val why: Finding?, val code: String? = null, val packet: Packet? = null) : Sheet
     data class EditItem(val item: Item) : Sheet
     data object Who : Sheet
     data object Licences : Sheet
+    data object TypeCode : Sheet
+    data object SignOut : Sheet
+    data class Restore(val file: Uri) : Sheet
     data object Printers : Sheet
 }
 
 data class Message(val text: String, val undo: Slip? = null, val action: Pair<String, () -> Unit>? = null)
+/** What can be taken out for Excel. */
+enum class Table { BILLS, PRICES, DUES }
 enum class Mic { READY, OPENING, LISTENING, WRITING, BROKEN }
 
 /** The shop counter: the slip being written, and everything the owner can do with it. */
@@ -90,6 +105,7 @@ class Desk(app: Application) : AndroidViewModel(app) {
     fun openCatalogue() { reading }
 
     init {
+        if (settings.owner.isEmpty()) settings.owner = settings.mobile // from a version that did not note it
         settings.loadSlip().let { (s, c) -> slip = s; customerId = c }
         viewModelScope.launch {
             settings.starterItems = shop.stockNames(settings.starterItems)
@@ -174,7 +190,8 @@ class Desk(app: Application) : AndroidViewModel(app) {
     /** From the row sheet: a price is remembered unless it is for this bill only. */
     fun saveRow(l: Line, price: Long?, thisBillOnly: Boolean) {
         val i = l.itemId?.let(::item)
-        val keep = i != null && price != null && !thisBillOnly && price != i.price
+        val overMrp = i?.mrp != null && price != null && price > i.mrp!! // the row asks; it is not remembered before the answer
+        val keep = i != null && price != null && !thisBillOnly && price != i.price && !overMrp
         change(l.copy(checked = true, unclearPrice = null, rate = if (price == null || (i != null && (keep || price == i.price))) null else price))
         if (keep) items = items?.plus(i.id to i.copy(price = price)) // so the row is not yellow until the database answers
         if (keep) viewModelScope.launch { shop.setPrice(i.id, price) }
@@ -195,26 +212,122 @@ class Desk(app: Application) : AndroidViewModel(app) {
         when (why) {
             Finding.ToAdd -> add(i)
             is Finding.ForRow -> setItem(why.line, i)
-            is Finding.ForBarcode -> { add(i); viewModelScope.launch { shop.learnBarcode(why.code, i.id) } }
+            is Finding.ForBarcode -> viewModelScope.launch {
+                if (shop.learnBarcode(why.code, i.id)) add(i) else message = Message(words.codeTaken)
+            }
         }
     }
 
-    fun newItem(name: String, base: Base, price: Long?, why: Finding?, code: String? = null) = viewModelScope.launch {
-        val id = shop.addItem(name.trim(), base, price)
-        if (code != null) shop.learnBarcode(code, id)
-        items = shop.items.first { l -> l.any { it.id == id } }.associateBy { it.id }
-        if (why == null) sheet = null else found(why, item(id)!!)
+    /** Something else in the shop that goes by the same name. */
+    fun sameName(i: Item): Item? = nameKey(i.ta).let { k -> if (k.isEmpty()) null else items.orEmpty().values.firstOrNull { it.id != i.id && (nameKey(it.ta) == k || nameKey(it.en) == k) } }
+
+    private var adding = false
+    fun newItem(i: Item, why: Finding?, code: String?, source: Source = Source.OWNER) {
+        if (adding) return // a second tap while the first is being saved
+        adding = true
+        viewModelScope.launch {
+            try {
+                val id = shop.addItem(i, code, source)
+                items = shop.items.first { l -> l.any { it.id == id } }.associateBy { it.id }
+                if (why == null) sheet = null else found(why, item(id)!!)
+            } catch (e: IllegalStateException) {
+                if (e is CancellationException) throw e
+                message = Message(words.codeTaken); sheet = null
+            } finally { adding = false }
+        }
     }
 
     fun saveItem(i: Item) = viewModelScope.launch { shop.changeItem(i); sheet = null }
     fun hideItem(i: Item) = viewModelScope.launch { shop.hide(i.id); sheet = null }
+    fun removeBarcode(code: String, i: Item) = viewModelScope.launch { shop.removeBarcode(code, i.id) }
 
+    /** New stock came with a higher MRP. */
+    fun newMrp(l: Line, mrp: Long) {
+        val i = l.itemId?.let(::item) ?: return
+        items = items?.plus(i.id to i.copy(mrp = mrp, price = mrp))
+        change(l.copy(rate = null))
+        viewModelScope.launch { shop.setMrp(i.id, mrp, mrp) }
+    }
+
+    /** True: on the slip. False: the app has a question. */
+    val beeps = MutableSharedFlow<Boolean>(extraBufferCapacity = 4)
+    private val scans = Mutex()
+
+    /** Packets seen close together wait for each other. While the owner answers about one, others are not read. */
     fun scanned(code: String) {
         if (sheet != null || items == null) return
         viewModelScope.launch {
-            val i = shop.byBarcode(code)?.let(::item)
-            val why = Finding.ForBarcode(code)
-            if (i != null) add(i) else sheet = reading.await().byBarcode(code)?.let { Sheet.NewItem(it.name, why, code) } ?: Sheet.Find(why)
+            scans.withLock {
+                if (sheet != null) return@withLock
+                val i = shop.byBarcode(code)?.let(::item)
+                if (i == null) ask(reading.await().byBarcode(code)?.packet(), Finding.ForBarcode(code), code)
+                else {
+                    add(i)
+                    val n = slip.lines.firstOrNull { it.id in touched }?.takeIf { it.unit == Unit_.PC }?.qty ?: 0
+                    if (n > 1000) message = message?.copy(text = words.addedItem("${nameOf(i)} × ${quantity(n)}"))
+                    beeps.emit(true)
+                }
+            }
+        }
+    }
+    private suspend fun ask(p: Packet?, why: Finding, code: String) {
+        sheet = if (p != null) Sheet.NewItem(p.title, why, code, p) else Sheet.Find(why)
+        beeps.emit(false)
+    }
+
+    /** A packet from the big list: the shop's own item if its barcode is known here, else a new one. */
+    fun pick(p: Catalogue.Product, why: Finding) = viewModelScope.launch {
+        val own = shop.byBarcode(p.code)?.let(::item)
+        if (own != null) found(why, own) else sheet = Sheet.NewItem(p.name, why, p.code, p.packet())
+    }
+
+    // ---- keeping the book safe
+
+    var busy by mutableStateOf(false); private set
+    var backedUpAt by mutableLongStateOf(settings.backedUpAt); private set
+    var opened by mutableStateOf<Backup.Inside?>(null); private set
+    var billsHere by mutableLongStateOf(0); private set
+    var backupError by mutableStateOf<String?>(null)
+    private val files get() = getApplication<App>().contentResolver
+
+    /** Saves the book and opens the file again: a backup that cannot be read is worse than none. */
+    fun backUp(to: Uri, password: String) = work({ message = Message(words.backupFailed) }) {
+        val at = System.currentTimeMillis()
+        val n = withContext(Dispatchers.IO) {
+            home.backup.write(files.openOutputStream(to, "wt") ?: throw IOException("No file"), password, at)
+            try { home.backup.open(files.openInputStream(to) ?: throw IOException("No file"), password).bills } finally { home.backup.discard() }
+        }
+        settings.backedUpAt = at
+        backedUpAt = at
+        message = Message(words.backedUp(n))
+    }
+
+    fun openBackup(from: Uri, password: String) = work({ e ->
+        backupError = when (e) { is Sealed.WrongPassword -> words.wrongPassword; is Backup.TooNew -> words.newerBackup; else -> words.notBackup }
+    }) {
+        backupError = null
+        billsHere = shop.billCount()
+        val found = withContext(Dispatchers.IO) { home.backup.open(files.openInputStream(from) ?: throw IOException("No file"), password) }
+        if (sheet is Sheet.Restore) opened = found else withContext(Dispatchers.IO) { home.backup.discard() } // closed meanwhile
+    }
+
+    fun closeBackup() { if (opened != null) home.backup.discard(); opened = null; backupError = null }
+    fun acceptBackup() { home.backup.accept(); opened = null; home.restart() }
+
+    fun export(t: Table, to: Uri) = work({ message = Message(words.backupFailed) }) {
+        withContext(Dispatchers.IO) {
+            (files.openOutputStream(to, "wt") ?: throw IOException("No file")).bufferedWriter().use { o ->
+                when (t) { Table.BILLS -> shop.billsCsv(o); Table.PRICES -> shop.pricesCsv(o); Table.DUES -> shop.duesCsv(o) }
+            }
+        }
+        message = Message(words.exported)
+    }
+
+    private fun work(failed: (Exception) -> Unit, what: suspend () -> Unit) {
+        if (busy) return
+        busy = true
+        viewModelScope.launch {
+            try { what() } catch (e: CancellationException) { throw e } catch (e: Exception) { Log.e("Desk", "backup", e); failed(e) } finally { busy = false }
         }
     }
 
@@ -345,11 +458,17 @@ class Desk(app: Application) : AndroidViewModel(app) {
 
     // ---- the owner
 
+    /** One phone holds one shop's book, and only its owner's number opens it. */
+    fun belongsToOther(mobile: String) = settings.owner.isNotEmpty() && settings.owner != mobile
+
     fun signedIn(mobile: String) {
+        if (belongsToOther(mobile)) return
+        settings.owner = mobile
         settings.mobile = mobile
         page = if (settings.shopName.isEmpty()) Page.ShopDetails(true) else Page.Slip
     }
     /** The shop's book stays on the phone. */
+    fun numberChanged(mobile: String) { settings.owner = mobile; settings.mobile = mobile; page = Page.Book; message = Message(words.numberChanged) }
     fun signOut() { settings.mobile = ""; page = Page.SignIn }
 
     fun back(): Boolean {
@@ -359,7 +478,7 @@ class Desk(app: Application) : AndroidViewModel(app) {
             Page.SignIn, Page.Slip -> return false
             is Page.ShopDetails -> if (p.first) return false else Page.Book
             is Page.Receipt -> if (p.fromBook) Page.Book else Page.Slip
-            is Page.Account, Page.Prices -> Page.Book
+            is Page.Account, Page.Prices, Page.Safe, Page.ChangeNumber -> Page.Book
             Page.Pay, Page.Book -> Page.Slip
         }
         return true

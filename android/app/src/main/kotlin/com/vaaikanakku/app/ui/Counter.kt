@@ -34,13 +34,14 @@ import kotlinx.coroutines.delay
 @Composable
 fun Counter(d: Desk) = CompositionLocalProvider(LocalWords provides d.words) {
     val page = d.page
+    val blue = page is Page.SignIn || page is Page.ChangeNumber
     BackHandler(d.sheet != null || d.scanning || !(page is Page.Slip || page is Page.SignIn || (page is Page.ShopDetails && page.first))) { d.back() }
     LaunchedEffect(d.message) { if (d.message != null) { delay(6000); d.message = null } }
     val window = androidx.activity.compose.LocalActivity.current?.window
-    LaunchedEffect(page is Page.SignIn) {
-        window?.let { WindowCompat.getInsetsController(it, it.decorView) }?.run { isAppearanceLightStatusBars = page !is Page.SignIn; isAppearanceLightNavigationBars = page !is Page.SignIn }
+    LaunchedEffect(blue) {
+        window?.let { WindowCompat.getInsetsController(it, it.decorView) }?.run { isAppearanceLightStatusBars = !blue; isAppearanceLightNavigationBars = !blue }
     }
-    Box(Modifier.fillMaxSize().background(if (page is Page.SignIn) Ink else Paper).safeDrawingPadding()) {
+    Box(Modifier.fillMaxSize().background(if (blue) Ink else Paper).safeDrawingPadding()) {
         when (page) {
             Page.SignIn -> SignInPage(d)
             is Page.ShopDetails -> ShopDetailsPage(d, page.first)
@@ -50,6 +51,8 @@ fun Counter(d: Desk) = CompositionLocalProvider(LocalWords provides d.words) {
             Page.Book -> BookPage(d)
             is Page.Account -> AccountPage(d, page.customer)
             Page.Prices -> PricesPage(d)
+            Page.Safe -> SafePage(d)
+            Page.ChangeNumber -> SignInPage(d, changing = true)
         }
         if (page != Page.Slip) d.message?.let { MessageBar(d, Modifier.align(Alignment.BottomCenter).padding(12.dp)) }
         d.sheet?.takeIf { it != Sheet.Printers }?.let { s -> SheetFrame(d) { SheetContent(d, s) } }
@@ -64,6 +67,9 @@ private fun SheetContent(d: Desk, s: Sheet) = key(s) {
         is Sheet.NewItem -> NewItemSheet(d, s)
         is Sheet.EditItem -> EditItemSheet(d, s.item)
         Sheet.Who -> WhoSheet(d)
+        Sheet.TypeCode -> TypeCodeSheet(d)
+        Sheet.SignOut -> SignOutSheet(d)
+        is Sheet.Restore -> RestoreSheet(d, s)
         Sheet.Licences -> LicencesSheet()
         Sheet.Printers -> Unit // shown by the receipt, which knows what to print
     }

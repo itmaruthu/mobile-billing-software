@@ -100,6 +100,25 @@ class ShopTest {
         shop.hide(sugar().id); assertNull(shop.byBarcode("8901"))
     }
 
+    @Test fun `a barcode moves only when the owner takes it off`() = runBlocking {
+        val code = "8901719128462"
+        val a = shop.addItem(Item(0, "a", "a", Base.PC, 1000), code); val b = shop.addItem(Item(0, "b", "b", Base.PC, 1000))
+        assertTrue(shop.learnBarcode(code, a)); assertFalse(shop.learnBarcode(code, b)); assertEquals(a, shop.byBarcode(code))
+        assertFails { shop.addItem(Item(0, "c", "c", Base.PC), code) }; assertEquals(2, items().size)     // not half an item
+        shop.removeBarcode(barcodeKey(code), a); assertTrue(shop.learnBarcode(code, b)); assertEquals(b, shop.byBarcode(code))
+        shop.hide(b); assertTrue(shop.learnBarcode(code, a)); assertEquals(a, shop.byBarcode("0$code"))
+        assertEquals(listOf(null to barcodeKey(code), barcodeKey(code) to null, null to barcodeKey(code)), shop.changes(a).first().map { it.before to it.after })
+    }
+
+    @Test fun `price changes are noted`() = runBlocking {
+        val p = Packet("Soap", Pack(100_000, Unit_.G), "X")
+        val id = shop.addItem(Item(0, p.title, p.title, Base.PC, 1000, mrp = 1000, packet = p))
+        shop.setPrice(id, 900); shop.setPrice(id, 900); shop.setMrp(id, 1200, 1200)
+        shop.changeItem(items()[id]!!.copy(packet = p.copy(category = Category.SOAP)))
+        assertEquals(listOf("PRICE 1000 900", "PRICE 900 1200", "MRP 1000 1200"), shop.changes(id).first().reversed().map { "${it.what} ${it.before} ${it.after}" })
+        assertEquals(Category.SOAP, items()[id]!!.packet!!.category); assertEquals(1200, items()[id]!!.mrp)
+    }
+
     @Test fun `twenty rupees' worth is billed as twenty rupees`() = runBlocking {
         shop.stockNames(0); shop.setPrice(sugar().id, 4600)
         val b = shop.makeBill(slipOf("இருபது ரூபாய்க்கு சர்க்கரை"), items(), null, Settlement(2000, null, PayKind.UPI), 1)

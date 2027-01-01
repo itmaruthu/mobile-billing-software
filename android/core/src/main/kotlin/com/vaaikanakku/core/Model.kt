@@ -20,7 +20,14 @@ data class Item(
     val base: Base,
     val price: Long? = null,
     val aliases: List<String> = emptyList(),
+    /** How often it was billed, for putting the usual ones first. Not a quantity. */
     val sold: Int = 0,
+    /** Printed on the packet; it may not be sold for more. */
+    val mrp: Long? = null,
+    val packet: Packet? = null,
+    val hsn: String = "",
+    /** GST in hundredths of a percent: 5% is 500. */
+    val gst: Int? = null,
 ) {
     /** All its names, made ready once for comparing. */
     internal val folded by lazy { (listOf(ta, en) + aliases).map(::fold) }
@@ -49,4 +56,4 @@ data class Line(
 )
 
 /** Why a row is yellow. A bill cannot be made while any row has one. */
-enum class Doubt { WHICH_ITEM, PRICE_FOR_ONE_OR_ALL, NO_PRICE, WRONG_UNIT, SMALL_OR_BIG_UNIT, UNUSUAL }
+enum class Doubt { WHICH_ITEM, PRICE_FOR_ONE_OR_ALL, NO_PRICE, WRONG_UNIT, SMALL_OR_BIG_UNIT, ABOVE_MRP, UNUSUAL }

@@ -77,6 +77,7 @@ fun Line.doubt(item: Item?): Doubt? = when {
     noUnit && !checked -> Doubt.SMALL_OR_BIG_UNIT
     unclearPrice != null -> Doubt.PRICE_FOR_ONE_OR_ALL
     price(item) == null || price(item) == 0L -> Doubt.NO_PRICE
+    item?.mrp != null && price(item)!! > item.mrp -> Doubt.ABOVE_MRP
     !checked && worth == null && baseQty > USUAL.getValue(unit.base) -> Doubt.UNUSUAL
     else -> null
 }
@@ -84,11 +85,18 @@ fun Line.doubt(item: Item?): Doubt? = when {
 /** Beyond this a grocery quantity is more likely misheard ("400" as "4,000") than real, so ask once. */
 private val USUAL = mapOf(Base.KG to 50_000L, Base.L to 20_000L, Base.PC to 100_000L)
 
-/** Whole rupees in paise. A row that still has a question counts as nothing. */
+/**
+ * In paise. Weighed goods come to whole rupees, as shops round them; packets are exact, so that ₹4.50 never becomes more than its MRP.
+ * A row that still has a question counts as nothing.
+ */
 fun Line.amount(item: Item?): Long {
     if (doubt(item) != null) return 0
     worth?.let { return it }
-    return Math.round(price(item)!! * (baseQty / 1000.0) / 100.0) * 100
+    val exact = price(item)!! * (baseQty / 1000.0)
+    val rupees = Math.round(exact / 100.0) * 100
+    // "3 for 10 rupees" is kept as 3.33 each: still 10 rupees
+    val split = rate != null && kotlin.math.abs(rupees - exact) <= baseQty / 2000.0
+    return if (unit.base == Base.PC && !split) Math.round(exact) else rupees
 }
 
 /** For "20 rupees' worth": how much to weigh out, in thousandths of the base unit. */

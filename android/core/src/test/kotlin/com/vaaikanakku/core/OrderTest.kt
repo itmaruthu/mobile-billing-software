@@ -136,7 +136,7 @@ class OrderTest {
         assertNull(c.byBarcode("8900000000000"))
         assertEquals("Parle-G 100g", c.byBarcode("8901719128462")?.name)
         assertEquals("Parle-G gold 75g", c.byBarcode("8901719125478")?.name)
-        assertTrue(hasSize("Parle-G 100g") && hasSize("Parle g 800 g") && !hasSize("Parle-G") && !hasSize("50 50 Gold"))
+        assertEquals(Packet("Parle-G", Pack(100_000, Unit_.G), "Parle"), c.byBarcode("8901719128462")?.packet())
         for (q in listOf("aachi sambar", "maggi", "horlicks", "ஹார்லிக்ஸ்", "மேகி", "surf excel", "colgate")) assertTrue(c.search(q, search(items, q)).isNotEmpty(), q)
         assertTrue(c.search("ab").isEmpty())
     }

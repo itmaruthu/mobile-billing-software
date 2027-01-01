@@ -1,6 +1,8 @@
 package com.vaaikanakku.app.ui
 
 import android.Manifest
+import android.media.AudioManager
+import android.media.ToneGenerator
 import androidx.compose.animation.core.*
 import androidx.compose.foundation.*
 import androidx.compose.foundation.layout.*
@@ -36,6 +38,7 @@ private val ROW = 58.dp
 fun SlipPage(d: Desk) {
     val w = LocalWords.current
     LaunchedEffect(Unit) { d.openEars() }
+    Beeps(d)
     val scan = withPermission(d, Manifest.permission.CAMERA, w.cameraDenied) { d.message = null; d.openCatalogue(); d.scanning = true }
     Column(Modifier.fillMaxSize()) {
         Row(Modifier.fillMaxWidth().ruleBelow(Ink, 2).padding(start = 14.dp, end = 6.dp).heightIn(min = 64.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -48,9 +51,15 @@ fun SlipPage(d: Desk) {
             IconButton(Icons.book, w.book, { d.scanning = false; d.page = Page.Book })
         }
         if (d.scanning) Box(Modifier.fillMaxWidth().height(210.dp).background(Night)) {
-            Scanner(Modifier.fillMaxSize().clipToBounds(), d::scanned)
+            var torch by remember { mutableStateOf(false) }
+            var hasTorch by remember { mutableStateOf(false) }
+            Scanner(Modifier.fillMaxSize().clipToBounds(), torch, { hasTorch = it }, d::scanned)
+            Row(Modifier.align(Alignment.TopStart).padding(8.dp), Arrangement.spacedBy(8.dp)) {
+                if (hasTorch) OnCamera(Icons.light, w.torch, torch) { torch = !torch }
+                OnCamera(Icons.keys, w.typeCode) { d.sheet = Sheet.TypeCode }
+            }
             Text(w.point, Modifier.align(Alignment.BottomStart).fillMaxWidth().background(Night.copy(alpha = .75f)).padding(12.dp, 8.dp), 16.sp, Paper)
-            Box(Modifier.align(Alignment.TopEnd).padding(8.dp).clip(Corner).background(Night.copy(alpha = .75f)).size(48.dp).clickable(onClickLabel = w.close) { d.scanning = false }, Alignment.Center) { Icon(Icons.close, w.close, Paper) }
+            Box(Modifier.align(Alignment.TopEnd).padding(8.dp)) { OnCamera(Icons.close, w.close) { d.scanning = false } }
         }
         Box(Modifier.weight(1f)) {
             Rows(d)
@@ -77,6 +86,20 @@ fun SlipPage(d: Desk) {
                 ) { Icon(Icons.scan, w.scan) }
             }
         }
+    }
+}
+
+@Composable
+private fun OnCamera(icon: androidx.compose.ui.graphics.vector.ImageVector, label: String, on: Boolean = false, onClick: () -> Unit) =
+    Box(Modifier.clip(Corner).background(if (on) Mark else Night.copy(alpha = .75f)).size(48.dp).clickable(role = Role.Button, onClick = onClick), Alignment.Center) { Icon(icon, label, if (on) Night else Paper) }
+
+/** The owner looks at the packet, not the phone: one short beep when it is on the slip, two when the app has a question. */
+@Composable
+private fun Beeps(d: Desk) {
+    val buzz = LocalHapticFeedback.current
+    LaunchedEffect(d) {
+        val tone = try { ToneGenerator(AudioManager.STREAM_MUSIC, 80) } catch (e: RuntimeException) { null } // no free sound channel
+        try { d.beeps.collect { added -> tone?.startTone(if (added) ToneGenerator.TONE_PROP_BEEP else ToneGenerator.TONE_PROP_BEEP2); buzz.performHapticFeedback(HapticFeedbackType.LongPress) } } finally { tone?.release() }
     }
 }
 
@@ -150,6 +173,12 @@ private fun SlipRow(d: Desk, l: Line) {
                 Doubt.WRONG_UNIT -> Choice(w.unitAsk, { d.sheet = Sheet.Row(l) })
                 Doubt.SMALL_OR_BIG_UNIT -> for (u in if (l.unit.base == Base.KG) listOf(Unit_.G, Unit_.KG) else listOf(Unit_.ML, Unit_.L))
                     Choice("${quantity(l.qty)} ${w.unit(u)}", { d.change(l.copy(unit = u, noUnit = false, checked = true)) })
+                Doubt.ABOVE_MRP -> {
+                    val mrp = item!!.mrp!!
+                    val p = l.price(item)!!
+                    Choice(w.atMrp(rupees(mrp)), { d.change(l.copy(rate = if (item.price == mrp) null else mrp)) })
+                    Choice(w.newMrp(rupees(p)), { d.newMrp(l, p) })
+                }
                 Doubt.UNUSUAL -> {
                     Choice(w.yes("${quantity(l.qty)} ${w.unit(l.unit)}".trim()), { d.change(l.copy(checked = true)) })
                     Choice(w.change, { d.sheet = Sheet.Row(l) })

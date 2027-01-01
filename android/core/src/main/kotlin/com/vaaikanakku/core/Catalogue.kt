@@ -1,26 +1,22 @@
 package com.vaaikanakku.core
 
-private val SIZE = Regex("\\d\\s*(g|gm|gms|gram|grams|kg|ml|l|ltr|litre|liter)\\b", RegexOption.IGNORE_CASE)
-/** True if a packet's name says how much is in it. */
-fun hasSize(name: String) = SIZE.containsMatchIn(name)
-
 /**
  * Packets on sale in India, from Open Food Facts (see tools/products.py). Names were typed in by volunteers, so the
  * owner always sees one before it becomes an item of the shop. No prices: MRP changes and is on the packet.
  */
 class Catalogue(rows: Sequence<String>) {
-    class Product(val code: String, name: String, size: String) {
+    class Product(val code: String, name: String, size: String, val brand: String) {
         val name = if (size.isEmpty()) name else "$name $size"
+        fun packet() = splitPack(name).let { (n, p) -> Packet(n, p, brand) }
         internal val sound = sound(this.name)
     }
 
     /** Most often looked up first. */
-    private val all = rows.filter { it.isNotEmpty() && it[0] != '#' }.map { val (c, n, q) = it.split('\t'); Product(c, n, q) }.toList()
-    private val byCode = all.associateBy { it.code.trimStart('0') }
+    private val all = rows.filter { it.isNotEmpty() && it[0] != '#' }.map { val (c, n, q, b) = it.split('\t'); Product(c, n, q, b) }.toList()
+    private val byCode = all.associateBy { barcodeKey(it.code) }
     val size get() = all.size
 
-    /** A 12-digit UPC is the same packet as the 13-digit code with a 0 in front. */
-    fun byBarcode(code: String): Product? = byCode[code.trimStart('0')]
+    fun byBarcode(code: String): Product? = byCode[barcodeKey(code)]
 
     /** Packets are listed in English, so a search in Tamil letters also tries the English names of the [near]est items of the shop. */
     fun search(text: String, near: List<Item>, limit: Int = 25): List<Product> =
