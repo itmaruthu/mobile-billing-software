@@ -8,6 +8,9 @@ plugins {
     id("com.google.devtools.ksp")
 }
 
+// The Firebase project that sends the sign-in SMS. Without this file the test build accepts 123456 and the release build lets nobody in.
+if (file("google-services.json").exists()) apply(plugin = "com.google.gms.google-services")
+
 val speechCommit = "c2e03f26442ab2e4b9e14c3919a85eede2f86d84"
 
 /** Rust target for each kind of phone. For the emulator: ./gradlew -Pemulator :app:assembleDebug */
@@ -118,6 +121,7 @@ dependencies {
     implementation("androidx.camera:camera-lifecycle:1.5.1")
     implementation("androidx.camera:camera-view:1.5.1")
     implementation("com.google.mlkit:barcode-scanning:17.3.0")
+    implementation("com.google.firebase:firebase-auth:24.0.1")
     implementation("com.google.zxing:core:3.5.3")
 
     testImplementation(kotlin("test-junit"))

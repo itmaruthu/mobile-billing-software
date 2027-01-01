@@ -24,6 +24,8 @@ class Words(val lang: Lang) {
     val enterOtp = w("OTP போடுங்க", "Enter the OTP")
     fun sentTo(n: String) = w("அனுப்பிய நம்பர் $n", "Sent to $n")
     val wrongOtp = w("OTP தப்பு. SMS-ஐப் பார்த்து மறுபடி போடுங்க", "That OTP does not match. Check the SMS and try again")
+    val otpExpired = w("இந்த OTP காலாவதி ஆயிடுச்சு. மறுபடி அனுப்புங்க", "This OTP has expired. Send it again")
+    val otpTooMany = w("நிறைய தடவை கேட்டாச்சு. கொஞ்ச நேரம் கழிச்சு முயற்சி பண்ணுங்க", "Too many tries. Please wait a while and try again")
     val otpOffline = w("இன்டர்நெட் இல்லை. இணைச்சுட்டு மறுபடி அனுப்புங்க", "No internet. Connect and send again")
     val otpNotReady = w("SMS சேவை இன்னும் இணைக்கலை", "The SMS service is not connected yet")
     val otpTest = w("சோதனை ஆப்: SMS வராது. 123456 போடுங்க", "Test app: no SMS is sent. Use 123456")

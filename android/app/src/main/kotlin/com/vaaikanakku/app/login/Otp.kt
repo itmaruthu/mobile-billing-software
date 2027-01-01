@@ -1,11 +1,20 @@
 package com.vaaikanakku.app.login
 
-/** Sends and checks the SMS code. The debug build has a stand-in; the release build needs a real SMS service. */
+import android.app.Activity
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+
+/** Sends and checks the SMS code. */
 interface Otp {
     /** False when no SMS is really sent, so the screen can say so. */
     val real: Boolean
-    suspend fun send(mobile: String): Result
+    /** The code, when the phone could read it from the SMS by itself. */
+    val arrived: StateFlow<String?> get() = NOTHING
+    suspend fun send(screen: Activity, mobile: String): Result
     suspend fun check(mobile: String, code: String): Result
 
-    enum class Result { OK, WRONG_CODE, NO_INTERNET, NOT_READY }
+    /** VERIFIED: the number was proved without a code, as some phones can. */
+    enum class Result { OK, VERIFIED, WRONG_CODE, EXPIRED, TOO_MANY, NO_INTERNET, NOT_READY }
+
+    private companion object { val NOTHING = MutableStateFlow<String?>(null) }
 }

@@ -17,7 +17,7 @@ import org.robolectric.annotation.GraphicsMode
 import java.io.File
 import kotlin.test.assertEquals
 
-class TestApp : App() {
+open class TestApp : App() {
     /** What the engine will hear next, one entry for each stretch of speech. */
     val speech = java.util.concurrent.ConcurrentLinkedQueue<String>()
     @Volatile var busy = false

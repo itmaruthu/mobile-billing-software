@@ -17,7 +17,7 @@ open class App : Application() {
     val shop by lazy { Shop(db) }
     val backup by lazy { Backup(this, db, settings) }
     val settings by lazy { Settings(this) }
-    open val otp: Otp by lazy { otpService() }
+    open val otp: Otp by lazy { otpService(this) }
     open fun recorder() = Recorder()
     /** A restored book is put in place while the app starts. */
     open fun restart() {

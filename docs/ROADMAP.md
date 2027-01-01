@@ -20,7 +20,7 @@ From the code and business review of 1 January 2027. Grocery shops first; superm
 
 ## Before pilot shops depend on it
 
-- SMS for the OTP in the release build: provider account and DLT registration.
+- SMS for the OTP: the app is ready for Firebase; it needs the Firebase project and its `google-services.json` (steps in `android/README.md`).
 - Release signing key, privacy policy.
 - Try 3 cheap phones, 2 printers and 5 shops. Note scans known and unknown, wrong lines, time for a bill, time to enter prices.
 

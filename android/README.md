@@ -26,10 +26,14 @@ The first build downloads the 38 MB Tamil model and checks it. The app tests sav
 
 ## Before shop owners use it
 
-- **Sign-in SMS.** The test build sends no SMS and accepts `123456`. The release build lets nobody in until an SMS service is connected in `app/src/release/.../OtpService.kt`.
+- **Sign-in SMS.** Firebase phone sign-in sends the code (`FirebaseOtp.kt`). Put `google-services.json` in `app/`; it is not kept in git. Without it the test build sends nothing and accepts `123456`, and the release build lets nobody in. In Firebase:
+  1. Use a project of its own, on the same billing account as your other apps, so that shop owners and another app's users do not mix. Phone SMS needs the Blaze plan.
+  2. Add two Android apps, `com.vaaikanakku.grocery` and `com.vaaikanakku.grocery.test`, each with the SHA-1 and SHA-256 of the key that signs it (`./gradlew :app:signingReport`; for Play, the key shown in Play Console).
+  3. Turn on Authentication, Phone. Allow SMS to India only, add a test number with a fixed code, and set a budget alert.
+  4. Turn on the Play Integrity API in the same Google Cloud project, then download `google-services.json`, which covers both apps.
 - **Release key.** Release builds are unsigned. `debug.keystore` is public and signs test builds only.
 - **Backup.** The owner saves a file locked with a password (`Backup.kt`, `Sealed.kt`); the app opens it again to check it. A forgotten password cannot be reset. Android's own Google backup is also on.
-- **Privacy.** Speech never leaves the phone. Google's barcode reader sends Google anonymous usage figures; say so in the privacy policy.
+- **Privacy.** Speech never leaves the phone. Google's barcode reader sends Google anonymous usage figures, and Firebase receives the owner's mobile number to send the OTP; say so in the privacy policy.
 - **Try on real phones:** hearing in a noisy shop, speed on a cheap phone, a real 58 mm printer, scanning, WhatsApp.
 
 ## Rules the code keeps

@@ -24,6 +24,7 @@ import kotlinx.coroutines.launch
 fun SignInPage(d: Desk, changing: Boolean = false) {
     val w = LocalWords.current
     val scope = rememberCoroutineScope()
+    val screen = androidx.activity.compose.LocalActivity.current!!
     var mobile by rememberSaveable { mutableStateOf("") }
     var code by rememberSaveable { mutableStateOf("") }
     var sent by rememberSaveable { mutableStateOf(false) }
@@ -31,6 +32,7 @@ fun SignInPage(d: Desk, changing: Boolean = false) {
     var error by remember { mutableStateOf<String?>(null) }
     var busy by remember { mutableStateOf(false) }
 
+    fun enter() = if (changing) d.numberChanged(mobile) else d.signedIn(mobile)
     fun ask(what: suspend () -> Result, ok: () -> Unit) {
         if (busy) return
         busy = true
@@ -38,6 +40,9 @@ fun SignInPage(d: Desk, changing: Boolean = false) {
         scope.launch {
             when (what()) {
                 Result.OK -> ok()
+                Result.VERIFIED -> enter()
+                Result.EXPIRED -> { error = w.otpExpired; code = "" }
+                Result.TOO_MANY -> error = w.otpTooMany
                 Result.WRONG_CODE -> { error = w.wrongOtp; code = "" }
                 Result.NO_INTERNET -> error = w.otpOffline
                 Result.NOT_READY -> error = w.otpNotReady
@@ -46,8 +51,11 @@ fun SignInPage(d: Desk, changing: Boolean = false) {
         }
     }
     fun send() = if (validMobile(mobile) && !changing && d.belongsToOther(mobile)) error = w.otherBook(d.settings.owner.takeLast(4))
-    else if (validMobile(mobile)) ask({ d.otp.send(mobile) }) { sent = true; code = ""; wait = 30 } else error = w.badNumber
-    fun check(c: String) = ask({ d.otp.check(mobile, c) }) { if (changing) d.numberChanged(mobile) else d.signedIn(mobile) }
+    else if (validMobile(mobile)) ask({ d.otp.send(screen, mobile) }) { sent = true; code = ""; wait = 30 } else error = w.badNumber
+    fun check(c: String) = ask({ d.otp.check(mobile, c) }, ::enter)
+    // the phone read the SMS: no typing
+    val arrived by d.otp.arrived.onScreen(null)
+    LaunchedEffect(arrived, sent) { arrived?.let { if (sent) { code = it; check(it) } } }
     LaunchedEffect(sent, wait) { if (wait > 0) { delay(1000); wait-- } }
 
     Column(Modifier.fillMaxSize().background(Ink).verticalScroll(rememberScrollState()).padding(16.dp)) {
