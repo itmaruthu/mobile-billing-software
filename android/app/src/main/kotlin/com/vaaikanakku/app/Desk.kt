@@ -42,6 +42,7 @@ sealed interface Page {
     data class Account(val customer: Long) : Page
     data object Prices : Page
     data object Safe : Page
+    data object Offers : Page
     data object ChangeNumber : Page
 }
 
@@ -58,6 +59,8 @@ sealed interface Sheet {
     data class NewItem(val name: String, val why: Finding?, val code: String? = null, val packet: Packet? = null) : Sheet
     data class EditItem(val item: Item) : Sheet
     data object Who : Sheet
+    /** [only]: opened from one row. */
+    data class Discount(val only: Long? = null) : Sheet
     data object Licences : Sheet
     data object TypeCode : Sheet
     data object SignOut : Sheet
@@ -93,7 +96,13 @@ class Desk(app: Application) : AndroidViewModel(app) {
 
     val customer by derivedStateOf { customers.firstOrNull { it.customer.id == customerId } }
     val total by derivedStateOf { slip.total(::item) }
+    /** How much less than the actual prices. */
+    val saved by derivedStateOf { slip.actualTotal(::item) - total }
     val doubt by derivedStateOf { if (items == null) null else slip.firstDoubt(::item) }
+
+    /** A discount on the whole shop rides along on every item. */
+    var shopOff by mutableStateOf(settings.shopOff); private set
+    private fun withShopOff(i: Item) = i.copy(shopOff = shopOff)
 
     fun item(id: Long): Item? = items?.get(id)
     fun nameOf(l: Line) = l.itemId?.let(::item)?.let(::nameOf) ?: l.name
@@ -109,7 +118,7 @@ class Desk(app: Application) : AndroidViewModel(app) {
         settings.loadSlip().let { (s, c) -> slip = s; customerId = c }
         viewModelScope.launch {
             settings.starterItems = shop.stockNames(settings.starterItems)
-            launch { shop.items.collect { list -> items = list.associateBy { it.id }; parser = null } }
+            launch { shop.items.collect { list -> items = list.associateBy({ it.id }, ::withShopOff); parser = null } }
             launch { shop.customers.collect { customers = it } }
             launch { shop.lastBillNo.collect { nextBill = it + 1 } }
         }
@@ -190,17 +199,30 @@ class Desk(app: Application) : AndroidViewModel(app) {
     /** From the row sheet: a price is remembered unless it is for this bill only. */
     fun saveRow(l: Line, price: Long?, thisBillOnly: Boolean) {
         val i = l.itemId?.let(::item)
-        val overMrp = i?.mrp != null && price != null && price > i.mrp!! // the row asks; it is not remembered before the answer
-        val keep = i != null && price != null && !thisBillOnly && price != i.price && !overMrp
-        change(l.copy(checked = true, unclearPrice = null, rate = if (price == null || (i != null && (keep || price == i.price))) null else price))
-        if (keep) items = items?.plus(i.id to i.copy(price = price)) // so the row is not yellow until the database answers
-        if (keep) viewModelScope.launch { shop.setPrice(i.id, price) }
+        val own = l.unit.base == i?.base
+        val saved = l.savedPrice(i)
+        val overMrp = own && i?.mrp != null && price != null && price > i.mrp!! // the row asks; it is not remembered before the answer
+        val keep = i != null && price != null && !thisBillOnly && price != saved && !overMrp
+        change(l.copy(checked = true, noUnit = false, unclearPrice = null, rate = if (price == null || (i != null && (keep || price == saved))) null else price))
+        if (keep) items = items?.plus(i.id to if (own) i.copy(price = price) else i.copy(otherBase = l.unit.base, otherPrice = price)) // so the row is not yellow until the database answers
+        if (keep) viewModelScope.launch { if (own) shop.setPrice(i.id, price) else shop.setOtherPrice(i.id, l.unit.base, price) }
         sheet = null
     }
 
+    // ---- discount
+
+    fun discount(s: Slip) { put(s, words.discountDone); sheet = null }
+
+    /** On every bill from now on. [which] null: the whole shop. */
+    fun keepDiscount(off: Int?, which: Set<Long>?) {
+        if (which == null) { settings.shopOff = off; shopOff = off; items = items?.mapValues { withShopOff(it.value) } }
+        else { items = items?.mapValues { (id, i) -> if (id in which) i.copy(off = off) else i }; viewModelScope.launch { shop.setDiscount(which, off) } }
+        message = Message(if (off == null) words.discountGone else words.discountKept(com.vaaikanakku.app.ui.percentText(off)))
+    }
+
     fun setCustomer(id: Long?) { customerId = id; settings.saveSlip(slip, id) }
-    fun newCustomer(name: String, mobile: String?, then: (Long) -> Unit = ::setCustomer) = viewModelScope.launch {
-        val id = shop.addCustomer(name.trim(), mobile)
+    fun saveCustomer(known: Long?, name: String, mobile: String?, then: (Long) -> Unit = ::setCustomer) = viewModelScope.launch {
+        val id = shop.saveCustomer(known, name.trim(), mobile)
         shop.customers.first { list -> list.any { it.customer.id == id } }.let { customers = it }
         then(id)
     }
@@ -234,7 +256,7 @@ class Desk(app: Application) : AndroidViewModel(app) {
         viewModelScope.launch {
             try {
                 val id = shop.addItem(i, code, source)
-                items = shop.items.first { l -> l.any { it.id == id } }.associateBy { it.id }
+                items = shop.items.first { l -> l.any { it.id == id } }.associateBy({ it.id }, ::withShopOff)
                 if (why == null) sheet = null else found(why, item(id)!!)
             } catch (e: IllegalStateException) {
                 if (e is CancellationException) throw e
@@ -485,6 +507,7 @@ class Desk(app: Application) : AndroidViewModel(app) {
             is Page.ShopDetails -> if (p.first) return false else Page.Book
             is Page.Receipt -> if (p.fromBook) Page.Book else Page.Slip
             is Page.Account, Page.Prices, Page.Safe, Page.ChangeNumber -> Page.Book
+            Page.Offers -> Page.Prices
             Page.Pay, Page.Book -> Page.Slip
         }
         return true

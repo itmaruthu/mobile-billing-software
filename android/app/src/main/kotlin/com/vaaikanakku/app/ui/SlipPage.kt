@@ -22,6 +22,8 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -31,7 +33,9 @@ import com.vaaikanakku.app.*
 import com.vaaikanakku.app.scan.Scanner
 import com.vaaikanakku.core.*
 
-private val MARGIN = 100.dp
+private val MARGIN = 92.dp
+private val ACTUAL = 62.dp
+private val OURS = 72.dp
 private val ROW = 58.dp
 
 @Composable
@@ -45,7 +49,9 @@ fun SlipPage(d: Desk) {
             Column(Modifier.weight(1f).clickable(role = Role.Button) { d.sheet = Sheet.Who }.heightIn(min = 60.dp), Arrangement.Center) {
                 Text(d.customer?.customer?.name ?: w.walkIn, size = 19.sp, weight = FontWeight.Bold, maxLines = 1)
                 val owes = d.customer?.owes ?: 0
-                if (owes > 0) Text(w.oldDue(rupees(owes)), size = 16.sp, weight = FontWeight.SemiBold) else Text(w.bill(d.nextBill), size = 16.sp, color = Pencil)
+                if (owes > 0) Text(w.oldDue(rupees(owes)), size = 16.sp, weight = FontWeight.SemiBold)
+                else if (d.customer != null) Text(d.customer?.customer?.mobile ?: w.bill(d.nextBill), size = 16.sp, color = Pencil)
+                else Row { Text(w.bill(d.nextBill), size = 16.sp, color = Pencil); Text("+ ${w.nameAndNumber}", Modifier.padding(start = 12.dp), 16.sp, Ink, FontWeight.SemiBold, maxLines = 1) }
             }
             IconButton(Icons.pen, w.typeItem, { d.sheet = Sheet.Find(Finding.ToAdd) })
             IconButton(Icons.book, w.book, { d.scanning = false; d.page = Page.Book })
@@ -61,21 +67,29 @@ fun SlipPage(d: Desk) {
             Text(w.point, Modifier.align(Alignment.BottomStart).fillMaxWidth().background(Night.copy(alpha = .75f)).padding(12.dp, 8.dp), 16.sp, Paper)
             Box(Modifier.align(Alignment.TopEnd).padding(8.dp)) { OnCamera(Icons.close, w.close) { d.scanning = false } }
         }
+        if (d.slip.lines.isNotEmpty()) Row(Modifier.fillMaxWidth().background(Wash).ruleBelow().padding(vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+            Text(w.quantity, Modifier.width(MARGIN).padding(start = 12.dp), 14.sp, Pencil)
+            Text(w.item, Modifier.weight(1f).padding(start = 10.dp), 14.sp, Pencil)
+            Text(w.actual, Modifier.width(ACTUAL), 14.sp, Pencil, align = androidx.compose.ui.text.style.TextAlign.End)
+            Text(w.ours, Modifier.width(OURS).padding(end = 10.dp), 14.sp, Ink, FontWeight.SemiBold, androidx.compose.ui.text.style.TextAlign.End)
+        }
         Box(Modifier.weight(1f)) {
             Rows(d)
             MessageBar(d, Modifier.align(Alignment.BottomCenter).padding(12.dp))
         }
         Column(Modifier.fillMaxWidth().drawBehind { drawLine(Ink, Offset.Zero, Offset(size.width, 0f), 2.dp.toPx()) }.padding(start = 12.dp, end = 12.dp, top = 10.dp, bottom = 12.dp)) {
-            Row(Modifier.padding(bottom = 10.dp), Arrangement.spacedBy(10.dp), Alignment.CenterVertically) {
+            Row(Modifier.padding(bottom = 10.dp), Arrangement.spacedBy(8.dp), Alignment.CenterVertically) {
                 Column(Modifier.weight(1f)) {
                     Text(w.items(d.slip.lines.size), size = 16.sp, color = Pencil)
+                    if (d.saved > 0) Text(w.youSave(rupees(d.saved)), size = 16.sp, weight = FontWeight.SemiBold)
                     Text(rupees(d.total), size = 33.sp, weight = FontWeight.Bold)
                 }
+                if (d.total > 0) LineButton("%", { d.sheet = Sheet.Discount() }, Modifier.width(60.dp).heightIn(min = 60.dp).semantics { contentDescription = w.discount })
                 val doubt = d.doubt
                 BigButton(
                     if (doubt != null) w.fixYellow else w.makeBill,
                     { if (doubt != null) ask(d, doubt) else { d.scanning = false; d.message = null; d.page = Page.Pay } },
-                    Modifier.widthIn(max = 200.dp), enabled = doubt != null || (d.total > 0 && d.mic != Mic.LISTENING && d.mic != Mic.WRITING), fill = Night,
+                    Modifier.widthIn(max = 170.dp), enabled = doubt != null || (d.total > 0 && d.mic != Mic.LISTENING && d.mic != Mic.WRITING), fill = Night,
                 )
             }
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -143,18 +157,25 @@ private fun SlipRow(d: Desk, l: Line) {
         drawLine(Margin, Offset(MARGIN.toPx(), 0f), Offset(MARGIN.toPx(), size.height), 2.dp.toPx())
     }.ruleBelow()) {
         Row(Modifier.fillMaxWidth().heightIn(min = ROW).clickable(role = Role.Button) { ask(d, l) }, verticalAlignment = Alignment.CenterVertically) {
-            Text(if (l.worth != null) rupees(l.worth!!) else if (doubt == Doubt.SMALL_OR_BIG_UNIT) quantity(l.qty) else "${quantity(l.qty)} ${w.unit(l.unit)}".trim(), Modifier.width(MARGIN).padding(start = 12.dp, end = 6.dp), 18.sp, Ink, FontWeight.SemiBold, family = AnekNarrow)
+            Text(if (l.worth != null) rupees(l.worth!!) else if (doubt == Doubt.SMALL_OR_BIG_UNIT) quantity(l.qty) else if (l.unit == Unit_.PC && item?.let { it.alsoCounted || it.otherBase != null } == true) w.pieces(quantity(l.qty)) else "${quantity(l.qty)} ${w.unit(l.unit)}".trim(), Modifier.width(MARGIN).padding(start = 12.dp, end = 6.dp), 18.sp, Ink, FontWeight.SemiBold, family = AnekNarrow)
             Column(Modifier.weight(1f).padding(horizontal = 10.dp, vertical = 6.dp)) {
                 if (doubt == null) Text(d.nameOf(l), size = 19.sp, color = Ink) else Marked(d.nameOf(l), 19.sp)
                 val small = when {
                     doubt != null -> null
                     l.worth != null -> l.worthQty(item)?.let { q -> if (q < 1000 && l.unit.base != Base.PC) "$q ${w.unit(if (l.unit.base == Base.KG) Unit_.G else Unit_.ML)}" else "${quantity(q)} ${w.unit(Unit_.of(l.unit.base))}" }
-                    l.rate != null -> "${rupees(l.rate!!)} / ${w.base(l.unit.base)}" + if (item?.price != null) ", ${w.saidPrice}" else ""
+                    l.ourPrice(item) != l.actualPrice(item) -> "${rupees(l.ourPrice(item)!!)} / ${w.base(l.unit.base)}"
+                    l.rate != null -> "${rupees(l.rate!!)} / ${w.base(l.unit.base)}" + if (l.savedPrice(item) != null) ", ${w.saidPrice}" else ""
                     else -> null
                 }
                 if (small != null) Text(small, size = 15.sp, color = Pencil)
             }
-            if (doubt == null) Text(rupees(l.amount(item)), Modifier.padding(end = 14.dp), 19.sp, weight = FontWeight.SemiBold)
+            if (doubt == null) {
+                val ours = l.amount(item)
+                val actual = l.actualAmount(item)
+                val end = androidx.compose.ui.text.style.TextAlign.End
+                Text(rupees(actual), Modifier.width(ACTUAL), 16.sp, Pencil, align = end, family = AnekNarrow, struck = actual > ours)
+                Text(rupees(ours), Modifier.width(OURS).padding(end = 10.dp), 18.sp, weight = FontWeight.SemiBold, align = end, family = AnekNarrow)
+            }
         }
         if (doubt != null) FlowRow(Modifier.fillMaxWidth().padding(start = MARGIN + 10.dp, end = 10.dp, bottom = 10.dp), Arrangement.spacedBy(8.dp), Arrangement.spacedBy(8.dp)) {
             when (doubt) {
@@ -170,9 +191,12 @@ private fun SlipRow(d: Desk, l: Line) {
                     Choice(w.priceAsk, { d.sheet = Sheet.Row(l) })
                     if (l.itemId == null) Choice(w.whichItem, { d.sheet = Sheet.Find(Finding.ForRow(l)) })
                 }
-                Doubt.WRONG_UNIT -> Choice(w.unitAsk, { d.sheet = Sheet.Row(l) })
-                Doubt.SMALL_OR_BIG_UNIT -> for (u in if (l.unit.base == Base.KG) listOf(Unit_.G, Unit_.KG) else listOf(Unit_.ML, Unit_.L))
-                    Choice("${quantity(l.qty)} ${w.unit(u)}", { d.change(l.copy(unit = u, noUnit = false, checked = true)) })
+                Doubt.WRONG_UNIT -> Choice(if (l.unit.base == Base.L || item?.base == Base.L) w.unitAsk else w.priceFor(l.unit.base), { d.sheet = Sheet.Row(l) })
+                Doubt.SMALL_OR_BIG_UNIT -> {
+                    val units = if (l.unit.base == Base.L) listOf(Unit_.ML, Unit_.L) else listOfNotNull(Unit_.G.takeIf { l.qty >= 10_000 }, Unit_.KG, Unit_.PC.takeIf { item?.alsoCounted == true })
+                    for (u in units) Choice(if (u == Unit_.PC) w.pieces(quantity(l.qty)) else "${quantity(l.qty)} ${w.unit(u)}", { d.change(l.copy(unit = u, noUnit = false, checked = true)) })
+                    if (item?.alsoCounted == true) Choice(w.weight, { d.sheet = Sheet.Row(l) })
+                }
                 Doubt.ABOVE_MRP -> {
                     val mrp = item!!.mrp!!
                     val p = l.price(item)!!

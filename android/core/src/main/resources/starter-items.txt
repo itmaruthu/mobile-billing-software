@@ -155,7 +155,7 @@
 பூண்டு|Garlic|KG|
 இஞ்சி|Ginger|KG|
 பச்சை மிளகாய்|Green chilli|KG|
-தேங்காய்|Coconut|PC|
+தேங்காய்|Coconut|KG|
 எலுமிச்சை|Lemon|PC|எலுமிச்சம்பழம்
 கறிவேப்பிலை|Curry leaves|PC|கருவேப்பிலை
 கொத்தமல்லி|Coriander leaves|PC|மல்லி தழை
@@ -164,7 +164,7 @@
 கத்தரிக்காய்|Brinjal|KG|கத்திரிக்காய்
 வெண்டைக்காய்|Okra|KG|
 முருங்கைக்காய்|Drumstick|PC|
-வாழைப்பழம்|Banana|PC|
+வாழைப்பழம்|Banana|KG|
 வாழைக்காய்|Raw banana|PC|
 வாழை இலை|Banana leaf|PC|
 ஹமாம் சோப்பு|Hamam soap|PC|ஹமாம்
@@ -496,7 +496,7 @@
 முளைக்கீரை|Mulai keerai|PC|
 சிறுகீரை|Siru keerai|PC|
 வெங்காயத்தாள்|Spring onion|PC|
-செவ்வாழை|Red banana|PC|
+செவ்வாழை|Red banana|KG|
 நேந்திரம் பழம்|Nendran banana|KG|
 ஆப்பிள்|Apple|KG|
 ஆரஞ்சு|Orange|KG|
@@ -507,7 +507,7 @@
 தர்பூசணி|Watermelon|KG|
 மாம்பழம்|Mango|KG|
 சப்போட்டா|Sapota|KG|
-அன்னாசிப்பழம்|Pineapple|PC|
+அன்னாசிப்பழம்|Pineapple|KG|
 பச்சை திராட்சை|Green grapes|KG|
 பன்னீர் திராட்சை|Paneer grapes|KG|
 பலாப்பழம்|Jackfruit|KG|

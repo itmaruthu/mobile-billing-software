@@ -2,6 +2,13 @@
 
 From the code and business review of 1 January 2027. Grocery shops first; supermarkets only after grocery shops keep using it.
 
+## Done in 0.5
+
+- Customer by mobile number: a known number brings back the name, past bills and what is owed. One number is one customer.
+- Discount in % or ₹ on the whole bill, some rows or one; or kept on every bill for the whole shop, a list of items or one.
+- Coconut, banana, red banana and pineapple go by weight. Any item can have a price for a kilo and another for one piece.
+- Actual price (MRP, or the shop's usual price) beside our price on the slip, the receipt and the Excel file, with what the customer saves.
+
 ## Done in 0.4
 
 - Barcodes: a typed name keeps its barcode, UPC and EAN forms match, no silent moves, no double entries, typed entry, light, beep.
@@ -21,7 +28,7 @@ From the code and business review of 1 January 2027. Grocery shops first; superm
 
 - Book for any dates, day-end cash closing, reports
 - Customer statements, reminders, credit limit; returns
-- Discount, optional round-off of the bill
+- Optional round-off of the bill
 - Items and dues from Excel
 - Crash reports, support, subscription
 - GST bill, after an accountant has checked it

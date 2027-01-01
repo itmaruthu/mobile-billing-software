@@ -38,6 +38,7 @@ private fun ItemForm(
     var base by remember { mutableStateOf(start.base) }
     var mrp by remember { mutableStateOf(start.mrp?.let(::plainRupees) ?: "") }
     var price by remember { mutableStateOf(start.price?.let(::plainRupees) ?: "") }
+    var other by remember { mutableStateOf(start.otherPrice?.let(::plainRupees) ?: "") }
     var ownPrice by remember { mutableStateOf(start.price != null) } // until then the price follows the MRP
     var hsn by remember { mutableStateOf(start.hsn) }
     var gst by remember { mutableStateOf(start.gst) }
@@ -50,10 +51,12 @@ private fun ItemForm(
         same = null
         val p = money(price)
         val m = if (base == Base.PC) money(mrp) else null
+        val second = when { packet != null -> null; base == Base.KG -> Base.PC; base == Base.PC -> Base.KG; else -> null }
+        val o = if (second == null) null else money(other)
         val pack = if (packet == null || size.isBlank()) null else milli(size)?.let { Pack(it, sizeUnit) }
         error = when {
             name.isBlank() -> w.needItemName
-            (p == null && price.isNotBlank()) || (base == Base.PC && money(mrp) == null && mrp.isNotBlank()) || (packet != null && pack == null && size.isNotBlank()) -> w.badNumberField
+            (p == null && price.isNotBlank()) || (second != null && o == null && other.isNotBlank()) || (base == Base.PC && money(mrp) == null && mrp.isNotBlank()) || (packet != null && pack == null && size.isNotBlank()) -> w.badNumberField
             p != null && m != null && p > m -> w.overMrp(rupees(m))
             hsn.isNotEmpty() && hsn.length !in setOf(4, 6, 8) -> w.badHsn
             else -> null
@@ -62,7 +65,7 @@ private fun ItemForm(
         val facts = packet?.let { Packet(name.trim(), pack, brand.trim(), category) }
         val called = facts?.title ?: name.trim()
         val one = facts != null || start.ta == start.en // an item the owner added has one name for both languages
-        val i = start.copy(ta = if (tamil || one) called else start.ta, en = if (!tamil || one) called else start.en, base = base, price = p, mrp = m, packet = facts, hsn = hsn, gst = gst)
+        val i = start.copy(ta = if (tamil || one) called else start.ta, en = if (!tamil || one) called else start.en, base = base, price = p, mrp = m, packet = facts, hsn = hsn, gst = gst, otherBase = if (o == null) null else second, otherPrice = o)
         val other = d.sameName(i)
         if (other != null) same = other to i else onSave(i)
     }
@@ -87,7 +90,9 @@ private fun ItemForm(
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.Bottom) {
             if (packet != null) Field(mrp, { mrp = it.take(9); if (!ownPrice) price = mrp; error = null }, "MRP", Modifier.weight(1f), before = "₹", keyboard = KeyboardType.Decimal)
             Field(price, { price = it.take(9); ownPrice = price.isNotEmpty(); error = null }, if (packet != null) w.yourPrice else w.priceFor(base), Modifier.weight(1f), before = "₹", keyboard = KeyboardType.Decimal, onDone = ::save)
+            if (packet == null && base != Base.L) Field(other, { other = it.take(9); error = null }, w.priceFor(if (base == Base.KG) Base.PC else Base.KG), Modifier.weight(1f), before = "₹", keyboard = KeyboardType.Decimal, onDone = ::save)
         }
+        if (packet == null && base != Base.L) Text(w.twoPrices, size = 16.sp, color = Pencil)
         TextLink(if (more) w.less else w.more, { more = !more })
         if (more) Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
             if (packet != null) {
@@ -133,8 +138,8 @@ fun NewItemSheet(d: Desk, s: Sheet.NewItem) {
 @Composable
 fun EditItemSheet(d: Desk, i: Item) {
     val w = LocalWords.current
-    val codes = remember { d.shop.barcodes(i.id) }.collectAsState(null).value ?: return
-    val changes by remember { d.shop.changes(i.id) }.collectAsState(emptyList())
+    val codes = remember { d.shop.barcodes(i.id) }.onScreen(null).value ?: return
+    val changes by remember { d.shop.changes(i.id) }.onScreen(emptyList())
     // a packet added before the app kept sizes and MRP
     val packet = i.packet ?: if (i.base == Base.PC && i.ta == i.en && codes.isNotEmpty()) splitPack(i.ta).let { (n, p) -> Packet(n, p) } else null
     ItemForm(d, d.nameOf(i), i, remember { packet }, useOther = null, extra = { LineButton(w.hide, { d.hideItem(i) }, Modifier.width(150.dp), color = Night) }, below = {

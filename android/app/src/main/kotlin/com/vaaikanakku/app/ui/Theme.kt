@@ -52,10 +52,10 @@ val Corner = RoundedCornerShape(8.dp)
 @Composable
 fun Text(
     text: String, modifier: Modifier = Modifier, size: TextUnit = 18.sp, color: Color = Night, weight: FontWeight = FontWeight.Normal,
-    align: TextAlign = TextAlign.Start, family: FontFamily = Anek, maxLines: Int = Int.MAX_VALUE,
+    align: TextAlign = TextAlign.Start, family: FontFamily = Anek, maxLines: Int = Int.MAX_VALUE, struck: Boolean = false,
 ) = androidx.compose.foundation.text.BasicText(
     text, modifier, maxLines = maxLines, overflow = TextOverflow.Ellipsis,
-    style = TextStyle(color = color, fontSize = size, fontWeight = weight, textAlign = align, fontFamily = family, lineHeight = size * 1.28f, fontFeatureSettings = "tnum"),
+    style = TextStyle(color = color, fontSize = size, fontWeight = weight, textAlign = align, fontFamily = family, lineHeight = size * 1.28f, textDecoration = if (struck) androidx.compose.ui.text.style.TextDecoration.LineThrough else null, fontFeatureSettings = "tnum"),
 )
 
 @Composable
@@ -159,3 +159,7 @@ object Icons {
     val keys = of("M3 6h18v12H3zM7 10h.01M12 10h.01M17 10h.01M8 14h8")
     val close = of("M6 6l12 12M18 6L6 18")
 }
+
+/** Follows the book. Always on the screen's own thread: a phone does that anyway, the test clock does not. */
+@Composable
+fun <T> kotlinx.coroutines.flow.Flow<T>.onScreen(first: T): androidx.compose.runtime.State<T> = collectAsState(first, kotlinx.coroutines.Dispatchers.Main.immediate)

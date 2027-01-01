@@ -51,6 +51,7 @@ fun Counter(d: Desk) = CompositionLocalProvider(LocalWords provides d.words) {
             Page.Book -> BookPage(d)
             is Page.Account -> AccountPage(d, page.customer)
             Page.Prices -> PricesPage(d)
+            Page.Offers -> OffersPage(d)
             Page.Safe -> SafePage(d)
             Page.ChangeNumber -> SignInPage(d, changing = true)
         }
@@ -67,6 +68,7 @@ private fun SheetContent(d: Desk, s: Sheet) = key(s) {
         is Sheet.NewItem -> NewItemSheet(d, s)
         is Sheet.EditItem -> EditItemSheet(d, s.item)
         Sheet.Who -> WhoSheet(d)
+        is Sheet.Discount -> DiscountSheet(d, s)
         Sheet.TypeCode -> TypeCodeSheet(d)
         Sheet.SignOut -> SignOutSheet(d)
         is Sheet.Restore -> RestoreSheet(d, s)

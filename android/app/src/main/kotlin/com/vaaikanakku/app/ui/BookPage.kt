@@ -31,9 +31,9 @@ private fun Heading(t: String, right: String? = null) = Row(Modifier.fillMaxWidt
 fun BookPage(d: Desk) {
     val w = LocalWords.current
     val today = remember { startOfToday() }
-    val bills by remember { d.shop.billsSince(today) }.collectAsState(null)
-    val takings by remember { d.shop.takingsSince(today) }.collectAsState(emptyList())
-    val unsaved by remember(d.backedUpAt) { d.shop.billsAfter(d.backedUpAt) }.collectAsState(0)
+    val bills by remember { d.shop.billsSince(today) }.onScreen(null)
+    val takings by remember { d.shop.takingsSince(today) }.onScreen(emptyList())
+    val unsaved by remember(d.backedUpAt) { d.shop.billsAfter(d.backedUpAt) }.onScreen(0)
     val owing = d.customers.filter { it.owes > 0 }
     Column(Modifier.fillMaxSize()) {
         PageTop(w.book, { d.back() }, d.settings.shopName)
@@ -67,7 +67,7 @@ fun AccountPage(d: Desk, id: Long) {
     val w = LocalWords.current
     val scope = rememberCoroutineScope()
     val c = d.customers.firstOrNull { it.customer.id == id } ?: return
-    val history by remember(id) { d.shop.account(id) }.collectAsState(emptyList())
+    val history by remember(id) { d.shop.account(id) }.onScreen(emptyList())
     var text by remember { mutableStateOf("") }
     var busy by remember { mutableStateOf(false) }
     val amount = paise(text)?.takeIf { it > 0 }
@@ -113,6 +113,7 @@ fun PricesPage(d: Desk) {
                 Field(q, { q = it }, w.find, Modifier.weight(1f), showLabel = false)
                 LineButton(w.addNew, { d.sheet = Sheet.NewItem(q.trim(), null) })
             }
+            LineButton(w.discount, { d.page = Page.Offers }, Modifier.fillMaxWidth().padding(bottom = 8.dp), small = d.shopOff?.let { "${w.wholeShop}: ${percentText(it)}" }, center = true)
             LazyColumn(Modifier.weight(1f)) { items(hits, { it.id }) { i -> ItemRow(d, i) { d.sheet = Sheet.EditItem(i) } } }
         }
     }

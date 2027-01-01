@@ -24,10 +24,10 @@ class SafeTest {
     private val settings = Settings(c)
     private val book = c.getDatabasePath(ShopDb.FILE)
 
-    /** A database as version 1 of the app left it. */
-    private fun old(f: File) {
+    /** A database as an earlier version of the app left it. */
+    private fun old(f: File, version: Int = 1) {
         f.parentFile!!.mkdirs()
-        val schema = JSONObject(File("schemas/com.vaaikanakku.app.data.ShopDb/1.json").readText()).getJSONObject("database")
+        val schema = JSONObject(File("schemas/com.vaaikanakku.app.data.ShopDb/$version.json").readText()).getJSONObject("database")
         SQLiteDatabase.openOrCreateDatabase(f, null).use { d ->
             val t = schema.getJSONArray("entities")
             for (e in (0 until t.length()).map(t::getJSONObject)) {
@@ -36,24 +36,35 @@ class SafeTest {
                 e.optJSONArray("indices")?.let { i -> for (x in 0 until i.length()) d.execSQL(sql(i.getJSONObject(x))) }
             }
             val q = schema.getJSONArray("setupQueries"); for (i in 0 until q.length()) d.execSQL(q.getString(i))
-            d.execSQL("INSERT INTO item VALUES (1,'சர்க்கரை','Sugar','KG',4600,3,0),(2,'Soap','Soap','PC',1000,0,0),(3,'Soap','Soap','PC',1100,0,0)")
+            d.execSQL("INSERT INTO item (id,ta,en,base,price,sold,hidden) VALUES (1,'சர்க்கரை','Sugar','KG',4600,3,0),(2,'Soap','Soap','PC',1000,0,0),(3,'Soap','Soap','PC',1100,0,0)")
             d.execSQL("INSERT INTO barcode VALUES ('012345678905',2),('0012345678905',3),('77',1)")
             d.execSQL("INSERT INTO customer VALUES (1,'செல்வி','9876543210')")
             d.execSQL("INSERT INTO bill VALUES (1,1000,1,'செல்வி',9200,NULL,0,NULL)")
             d.execSQL("INSERT INTO bill_line VALUES (1,1,1,'சர்க்கரை','Sugar',2000,'KG',4600,9200)")
             d.execSQL("INSERT INTO payment VALUES (1,1,1,'CREDIT',9200,1000)")
-            d.version = 1
+            d.execSQL("INSERT INTO item (id,ta,en,base,price,sold,hidden) VALUES (4,'தேங்காய்','Coconut','PC',NULL,0,0),(5,'வாழைப்பழம்','Banana','PC',500,0,0)")
+            d.version = version
         }
     }
 
     @Test fun `an update keeps the book and joins double barcodes`() = runBlocking<Unit> {
         old(book)
         val db = ShopDb.open(c); val shop = Shop(db)
-        assertEquals(3, shop.items.first().size); assertEquals(4600, shop.items.first().first { it.id == 1L }.price)
+        assertEquals(5, shop.items.first().size); assertEquals(4600, shop.items.first().first { it.id == 1L }.price)
         assertEquals(9200, shop.customers.first().single().owes); assertEquals(1, shop.bill(1)!!.lines.size)
         for (code in listOf("012345678905", "0012345678905")) assertEquals(2, shop.byBarcode(code))
         assertEquals(1, shop.byBarcode("77"))
         db.close()
+    }
+
+    @Test fun `coconut goes by weight after an update, unless it has a price`() = runBlocking<Unit> {
+        for (v in 1..2) {
+            c.deleteDatabase(ShopDb.FILE); old(book, v)
+            val db = ShopDb.open(c); val shop = Shop(db)
+            assertEquals(listOf(Base.KG to null, Base.PC to 500L), shop.items.first().filter { it.id > 3 }.sortedBy { it.id }.map { it.base to it.price }, "$v")
+            val b = shop.bill(1)!!; assertEquals(9200, b.bill.total); assertNull(b.bill.customerMobile); assertNull(b.lines.single().actualRate)
+            db.close()
+        }
     }
 
     private fun backup(b: Backup, pw: String = "நோட்டு2027") = ByteArrayOutputStream().also { b.write(it, pw, 5000) }.toByteArray()
@@ -115,8 +126,8 @@ class SafeTest {
         val db = ShopDb.open(c); val shop = Shop(db)
         suspend fun text(how: suspend (java.io.Writer) -> Unit) = StringWriter().also { how(it) }.toString().trim().lines()
         val bills = text(shop::billsCsv)
-        assertEquals(2, bills.size); assertTrue(bills[0].startsWith("\uFEFFBill,")); assertTrue(bills[1].endsWith("செல்வி,சர்க்கரை,Sugar,2,kg,46,92,92,,,,92,"), bills[1])
-        assertEquals("செல்வி,9876543210,92", text(shop::duesCsv)[1]); assertEquals(4, text(shop::pricesCsv).size); assertTrue(text(shop::pricesCsv).any { it.endsWith("#12345678905") })
+        assertEquals(2, bills.size); assertTrue(bills[0].startsWith("\uFEFFBill,")); assertTrue(bills[1].endsWith("செல்வி,சர்க்கரை,Sugar,2,kg,46,92,92,,,,92,,,,,"), bills[1])
+        assertEquals("செல்வி,9876543210,92", text(shop::duesCsv)[1]); assertEquals(6, text(shop::pricesCsv).size); assertTrue(text(shop::pricesCsv).any { it.endsWith("#12345678905") })
         db.close()
     }
 }

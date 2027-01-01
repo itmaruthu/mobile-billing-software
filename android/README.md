@@ -41,6 +41,8 @@ The first build downloads the 38 MB Tamil model and checks it. The app tests sav
 - Barcodes are compared through `barcodeKey`. One barcode has one item, and moves only after the owner removes it from the old one.
 - What a packet is (`product`) is kept apart from the shop's own price, MRP and GST (`item`), so that product facts can be shared later without prices.
 - Every price, MRP, name and barcode change is noted in `change`.
+- Discounts: a row's own comes first, then the one kept on the item, then the one kept on the shop; they are never added together. A price said for this bill is not cut by a kept discount. Rupees off come after any percentage and always add up to exactly what was typed.
+- `bill_line.rate` and `amount` are what was paid; `actualRate` and `actualAmount` are the MRP or usual price at that moment. Both are empty on bills from before version 0.5.
 - One phone holds one shop's book. Only its owner's number opens it.
 - Money is whole paise, quantities are thousandths.
 
